@@ -121,7 +121,7 @@ lin_arpt_varpoord <- varpoord_arpt_calculation$lin_out$lin_arpt
 lin_arpt_convey <- attr(svyarpt( ~ eqincome , des_eusilc), "lin")
 
 # check equality
-all.equal(lin_arpt_varpoord, lin_arpt_convey)
+all.equal(lin_arpt_varpoord, unname(lin_arpt_convey))
 
 # variances do not match exactly
 attr(svyarpt( ~ eqincome , des_eusilc) , 'var')
@@ -374,7 +374,7 @@ lin_arpr_varpoord <- varpoord_arpr_calculation$lin_out$lin_arpr
 lin_arpr_convey <- attr(svyarpr( ~ eqincome , des_eusilc), "lin")
 
 # check equality
-all.equal(lin_arpr_varpoord, 100 * lin_arpr_convey)
+all.equal(lin_arpr_varpoord, 100 * unname(lin_arpr_convey))
 
 
 
@@ -386,9 +386,9 @@ varpoord_arpr_calculation$all_result$var
 varpoord_arpr_calculation$all_result$se
 SE(svyarpr( ~ eqincome , des_eusilc)) * 100
 ```
-The variance estimator and the linearized variable $z$ are both defined in [Linearization-Based Variance Estimation]. The functions `convey::svyarpr` and `vardpoor::linarpr` produce the same linearized variable $z$.
+The variance estimator and the linearized variable $z$ are both defined in [Linearization-Based Variance Estimation]. The functions `convey::svyarpr` and `vardpoor::linarpr` do not produce the same linearized variable $z$, because `convey` takes the derivative with respect to the estimated threshold, and not to the estimated quantile.
 
-However, the measures of uncertainty do not line up. One of the reasons is that `library(vardpoor)` defaults to an ultimate cluster method that can be replicated with an alternative setup of the `survey.design` object.
+This is one reason why the measures of uncertainty do not line up. Another reason is that `library(vardpoor)` defaults to an ultimate cluster method that can be replicated with an alternative setup of the `survey.design` object.
 
 ```{r}
 # within each strata, sum up the weights
@@ -777,7 +777,7 @@ lin_rmir_convey <-
   attr(svyrmir( ~ eqincome , des_eusilc, age = ~ age), "lin")
 
 # check equality
-all.equal(lin_rmir_varpoord, lin_rmir_convey[, 1])
+all.equal(lin_rmir_varpoord, unname(lin_rmir_convey))
 
 # variances do not match exactly
 attr(svyrmir( ~ eqincome , des_eusilc, age = ~ age) , 'var')
@@ -1037,7 +1037,7 @@ lin_rmpg_varpoord <- varpoord_rmpg_calculation$lin_out$lin_rmpg
 lin_rmpg_convey <- attr(svyrmpg( ~ eqincome , des_eusilc), "lin")
 
 # check equality
-all.equal(lin_rmpg_varpoord, 100 * lin_rmpg_convey[, 1])
+all.equal(lin_rmpg_varpoord, 100 * unname(lin_rmpg_convey))
 
 # variances do not match exactly
 attr(svyrmpg( ~ eqincome , des_eusilc) , 'var') * 10000

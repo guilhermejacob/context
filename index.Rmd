@@ -73,7 +73,7 @@ Therefore, basic unweighted R commands such as `mean()` or `glm()` will not prop
 
 Unlike other software, the R `convey` package does not require that the user specify these parameters throughout the analysis.  So long as the [svydesign object](http://r-survey.r-forge.r-project.org/survey/html/svydesign.html) or [svrepdesign object](http://r-survey.r-forge.r-project.org/survey/html/svrepdesign.html) has been constructed properly at the outset of the analysis, the `convey` package will incorporate the survey design automatically and produce statistics and variances that take the complex sample into account.
 
-Survey analysts familiar with the R `dplyr` syntax implemented by the `survey` library's wrapper `srvyr` package might be interested in implementing specific `convey` functions by following the [`svygini()` example](http://gdfe.co/srvyr/articles/extending-srvyr.html) published by `srvyr` author Greg Freedman Ellis.  Note that the full design stored by `convey_prep()` may in some cases complicate this extension.
+Survey analysts familiar with the R `dplyr` syntax implemented by the `survey` library's wrapper `srvyr` package might be interested in implementing specific `convey` functions by following the [`svygini()` example](http://gdfe.co/srvyr/articles/extending-srvyr.html) published by `srvyr` author Greg Freedman Ellis.  The `srvyr` functions `filter()`, `group_by()` and `summarise()` work on designs prepared with `convey_prep()`.  However, `summarise()` only gives each function the incomes of one group, so measures with a relative poverty or richness threshold stop with an error there.  For these measures, use `svyby()`.
 
 
 ## Usage Examples
@@ -98,14 +98,14 @@ des_eusilc <-
   )
 ```
 
-Right after the creation of the design object `des_eusilc`, we should use the function `convey_prep` that adds an attribute to the survey design which saves information on the design object based upon the whole sample, needed to work with subsetted design objects.
+Right after the creation of the design object `des_eusilc`, we should use the function `convey_prep`, which stores the weights of the whole sample in the survey design. A subset of this design keeps every observation, with weights of zero outside the subset, so that poverty thresholds can still be estimated from the whole sample.
 
 ```{r}
 library(convey)
 des_eusilc <- convey_prep(des_eusilc)
 ```
 
-To estimate the at-risk-of-poverty rate, we use the function `svyarpt`:
+To estimate the at-risk-of-poverty rate, we use the function `svyarpr`:
 
 ```{r comment=NA}
 svyarpr( ~ eqIncome, design = des_eusilc)
@@ -597,10 +597,13 @@ summary( glm_result )
 
 ### Household Income
 
-Limit the CPS-ASEC person-level design to the household reference person, then calculate the Gini coefficient with total household income:
+Limit the CPS-ASEC person-level design to the household reference person, then calculate the Gini coefficient with total household income. The function `convey_prep()` is used again so that relative poverty thresholds are estimated from the households, and not from every person in the sample. The [Worker Earnings] section below discusses this choice:
 
 ```{r}
 cps_household_design <- subset(cps_design , a_exprrp %in% 1:2)
+
+# re-set the population of reference for poverty threshold estimation
+cps_household_design <- convey_prep(cps_household_design)
 
 (cps_household_gini <- svygini( ~ htotval , cps_household_design))
 
@@ -645,11 +648,14 @@ stopifnot(round(coef(cps_household_atkinson), 3) == 0.207)
 
 ### Family Income
 
-Limit the CPS-ASEC person-level design to the family reference person of primary families, then calculate the Gini coefficient with total family income:
+Limit the CPS-ASEC person-level design to the family reference person of primary families, set the families as the population of reference, then calculate the Gini coefficient with total family income:
 
 ```{r}
 cps_family_design <-
   subset(cps_design , a_famrel %in% 1 & a_famtyp %in% 1)
+
+# re-set the population of reference for poverty threshold estimation
+cps_family_design <- convey_prep(cps_family_design)
 
 (cps_family_gini <- svygini( ~ ftotval , cps_family_design))
 
@@ -1047,7 +1053,7 @@ svymean( ~ vd4020n , pnadc_design , na.rm = TRUE , deff = "replace" )
 Compute confidence intervals for proportions using methods that may be more accurate near 0 and 1. See `?svyciprop` for alternatives:
 ```{r results='hide', message=FALSE, warning=FALSE}
 svyciprop( ~ male , pnadc_design ,
-	method = "likelihood" )
+	method = "beta" )
 ```
 
 Perform a design-based t-test:
@@ -1327,21 +1333,21 @@ Run the `convey_prep()` function on the full design:
 scf_design$designs <- lapply(scf_design$designs , convey_prep)
 ```
 
-This example matches the "Table 4" tab's cell Y6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2022_tables_public_nominal_historical.xlsx):
+The summary extract has all amounts in 2025 dollars. This example matches the "Table 4" tab's cell Y6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
 
 ```{r results='hide', message=FALSE, warning=FALSE}
 mean_net_worth <-
   scf_MIcombine(with(scf_design , svymean(~ networth)))
 
-stopifnot(round(coef(mean_net_worth) / 1000 , 1) == 1059.5)
+stopifnot(round(coef(mean_net_worth) / 1000 , 2) == 1159.45)
 ```
 
-This example comes within $500 of the standard error of mean net worth from Table 2 of the [Federal Reserve Bulletin](https://www.federalreserve.gov/publications/files/scf23.pdf#page=18), displaying the minor differences between the [Internal Data](https://www.federalreserve.gov/econres/files/scf2022_tables_internal_nominal_historical.xlsx) and [Public Data](https://www.federalreserve.gov/econres/files/scf2022_tables_public_nominal_historical.xlsx):
+This example comes within $500 of the standard error of mean net worth of 2022 from Table 2 of the [Federal Reserve Bulletin](https://www.federalreserve.gov/publications/files/scf26.pdf), displaying the minor differences between the [Internal Data](https://www.federalreserve.gov/econres/files/scf2025_tables_internal_real_historical.xlsx) and [Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
 ```{r results='hide', message=FALSE, warning=FALSE}
-stopifnot(abs(23.2 - round(SE(mean_net_worth) / 1000 , 1)) < 0.5)
+stopifnot(abs(25.4 - round(SE(mean_net_worth) / 1000 , 1)) < 0.5)
 ```
 
-This example matches the "Table 4" tab's cells X6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2022_tables_public_nominal_historical.xlsx):
+This example matches the "Table 4" tab's cell X6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
 
 ```{r results='hide', message=FALSE, warning=FALSE}
 # compute quantile with all five implicates stacked (not the recommended technique)
@@ -1351,7 +1357,7 @@ fake_design <-
 median_net_worth_incorrect_errors <-
   svyquantile(~ networth , fake_design , 0.5)
 
-stopifnot(round(coef(median_net_worth_incorrect_errors) / 1000 , 2) == 192.7)
+stopifnot(round(coef(median_net_worth_incorrect_errors) / 1000 , 2) == 210.89)
 ```
 
 
