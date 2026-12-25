@@ -297,12 +297,12 @@ div.csl-indent {
 <div class="col-sm-12">
 <div id="at-risk-of-poverty-ratio-svyarpr" class="section level2" number="3.2">
 <h2><span class="header-section-number">3.2</span> At Risk of Poverty Ratio (svyarpr)</h2>
-<div class="sourceCode" id="cb259"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb259-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-1" tabindex="-1"></a>✔️ EU standard like ARPT, easy to understand, interpret, and implement</span>
-<span id="cb259-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-2" tabindex="-1"></a>✔️ proportion of individuals below ARPT <span class="sc">--</span> a <span class="st">&quot;companion&quot;</span> <span class="cf">function</span> that uses <span class="fu">svyarpt</span>() internally</span>
-<span id="cb259-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-3" tabindex="-1"></a>✔️ measure is easy to understand</span>
-<span id="cb259-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-4" tabindex="-1"></a>❌ does not account <span class="cf">for</span> the intensity or inequality among the poor</span>
-<span id="cb259-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-5" tabindex="-1"></a>❌ not very common outside of the EU</span>
-<span id="cb259-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb259-6" tabindex="-1"></a>❌ just another name <span class="cf">for</span> the <span class="st">`</span><span class="at">svyfgt( g = 0 , thresh = &quot;relq&quot; )</span><span class="st">`</span></span></code></pre></div>
+<div class="sourceCode" id="cb260"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb260-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-1" tabindex="-1"></a>✔️ EU standard like ARPT, easy to understand, interpret, and implement</span>
+<span id="cb260-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-2" tabindex="-1"></a>✔️ proportion of individuals below ARPT <span class="sc">--</span> a <span class="st">&quot;companion&quot;</span> <span class="cf">function</span> that uses <span class="fu">svyarpt</span>() internally</span>
+<span id="cb260-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-3" tabindex="-1"></a>✔️ measure is easy to understand</span>
+<span id="cb260-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-4" tabindex="-1"></a>❌ does not account <span class="cf">for</span> the intensity or inequality among the poor</span>
+<span id="cb260-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-5" tabindex="-1"></a>❌ not very common outside of the EU</span>
+<span id="cb260-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-6" tabindex="-1"></a>❌ just another name <span class="cf">for</span> the <span class="st">`</span><span class="at">svyfgt( g = 0 , thresh = &quot;relq&quot; )</span><span class="st">`</span></span></code></pre></div>
 <p>The at-risk-of-poverty rate (ARPR) is the share of persons with an income below the at-risk-of-poverty threshold (ARPT). The logic behind this measure is that although most people below the ARPT cannot be considered “poor”, they are the ones most vulnerable to becoming poor in the event of a negative economic phenomenon like a recession.</p>
 <p>The ARPR estimator is a composite estimator, taking into account both the sampling error in the proportion itself and that in the ARPT estimate. The details of the linearization of the ARPR are discussed by <span class="citation">Deville (<label for="tufte-mn-30" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-30" class="margin-toggle">1999<span class="marginnote">Deville, Jean-Claude. 1999. <span>“Variance Estimation for Complex Statistics and Estimators: Linearization and Residual Techniques.”</span> <em>Survey Methodology</em> 25 (2): 193–203. <a href="http://www.statcan.gc.ca/pub/12-001-x/1999002/article/4882-eng.pdf">http://www.statcan.gc.ca/pub/12-001-x/1999002/article/4882-eng.pdf</a>.</span>)</span> and <span class="citation">Osier (<label for="tufte-mn-31" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-31" class="margin-toggle">2009<span class="marginnote">Osier, Guillaume. 2009. <span>“Variance Estimation for Complex Indicators of Poverty and Inequality.”</span> <em>Journal of the European Survey Research Association</em> 3 (3): 167–95. <a href="http://ojs.ub.uni-konstanz.de/srm/article/view/369">http://ojs.ub.uni-konstanz.de/srm/article/view/369</a>.</span>)</span>.</p>
 <hr />
@@ -310,274 +310,275 @@ div.csl-indent {
 <h3><span class="header-section-number">3.2.1</span> Replication Example</h3>
 <p>The <code>R</code> <code>vardpoor</code> package <span class="citation">(<label for="tufte-mn-32" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-32" class="margin-toggle">Breidaks, Liberts, and Ivanova 2016<span class="marginnote">Breidaks, Juris, Martins Liberts, and Santa Ivanova. 2016. <span>“Vardpoor: Estimation of Indicators on Social Exclusion and Poverty and Its Linearization, Variance Estimation.”</span> Riga, Latvia: CSB.</span>)</span>, created by researchers at the Central Statistical Bureau of Latvia, includes a ARPR coefficient calculation using the ultimate cluster method. The example below reproduces those statistics.</p>
 <p>Load and prepare the same data set:</p>
-<div class="sourceCode" id="cb260"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb260-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
-<span id="cb260-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
-<span id="cb260-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-3" tabindex="-1"></a></span>
-<span id="cb260-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
-<span id="cb260-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb260-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-6" tabindex="-1"></a></span>
-<span id="cb260-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-7" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
-<span id="cb260-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-8" tabindex="-1"></a><span class="fu">library</span>(vardpoor)</span>
-<span id="cb260-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-9" tabindex="-1"></a></span>
-<span id="cb260-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-10" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
-<span id="cb260-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-11" tabindex="-1"></a><span class="fu">library</span>(laeken)</span>
-<span id="cb260-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-12" tabindex="-1"></a></span>
-<span id="cb260-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-13" tabindex="-1"></a><span class="co"># load the synthetic EU statistics on income &amp; living conditions</span></span>
-<span id="cb260-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-14" tabindex="-1"></a><span class="fu">data</span>(eusilc)</span>
-<span id="cb260-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-15" tabindex="-1"></a></span>
-<span id="cb260-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-16" tabindex="-1"></a><span class="co"># make all column names lowercase</span></span>
-<span id="cb260-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-17" tabindex="-1"></a><span class="fu">names</span>(eusilc) <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">names</span>(eusilc))</span>
-<span id="cb260-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-18" tabindex="-1"></a></span>
-<span id="cb260-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-19" tabindex="-1"></a><span class="co"># add a column with the row number</span></span>
-<span id="cb260-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-20" tabindex="-1"></a>dati <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">data.table</span>(<span class="at">IDd =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(eusilc), eusilc)</span>
-<span id="cb260-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-21" tabindex="-1"></a></span>
-<span id="cb260-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-22" tabindex="-1"></a><span class="co"># calculate the arpr coefficient</span></span>
-<span id="cb260-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-23" tabindex="-1"></a><span class="co"># using the R vardpoor library</span></span>
-<span id="cb260-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-24" tabindex="-1"></a>varpoord_arpr_calculation <span class="ot">&lt;-</span></span>
-<span id="cb260-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-25" tabindex="-1"></a>  <span class="fu">varpoord</span>(</span>
-<span id="cb260-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-26" tabindex="-1"></a>    <span class="co"># analysis variable</span></span>
-<span id="cb260-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-27" tabindex="-1"></a>    <span class="at">Y =</span> <span class="st">&quot;eqincome&quot;</span>,</span>
-<span id="cb260-28"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-28" tabindex="-1"></a>    </span>
-<span id="cb260-29"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-29" tabindex="-1"></a>    <span class="co"># weights variable</span></span>
-<span id="cb260-30"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-30" tabindex="-1"></a>    <span class="at">w_final =</span> <span class="st">&quot;rb050&quot;</span>,</span>
-<span id="cb260-31"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-31" tabindex="-1"></a>    </span>
-<span id="cb260-32"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-32" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
-<span id="cb260-33"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-33" tabindex="-1"></a>    <span class="at">ID_level1 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
-<span id="cb260-34"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-34" tabindex="-1"></a>    </span>
-<span id="cb260-35"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-35" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
-<span id="cb260-36"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-36" tabindex="-1"></a>    <span class="at">ID_level2 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
-<span id="cb260-37"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-37" tabindex="-1"></a>    </span>
-<span id="cb260-38"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-38" tabindex="-1"></a>    <span class="co"># strata variable</span></span>
-<span id="cb260-39"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-39" tabindex="-1"></a>    <span class="at">H =</span> <span class="st">&quot;db040&quot;</span>,</span>
-<span id="cb260-40"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-40" tabindex="-1"></a>    </span>
-<span id="cb260-41"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-41" tabindex="-1"></a>    <span class="at">N_h =</span> <span class="cn">NULL</span> ,</span>
-<span id="cb260-42"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-42" tabindex="-1"></a>    </span>
-<span id="cb260-43"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-43" tabindex="-1"></a>    <span class="co"># clustering variable</span></span>
-<span id="cb260-44"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-44" tabindex="-1"></a>    <span class="at">PSU =</span> <span class="st">&quot;rb030&quot;</span>,</span>
-<span id="cb260-45"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-45" tabindex="-1"></a>    </span>
-<span id="cb260-46"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-46" tabindex="-1"></a>    <span class="co"># data.table</span></span>
-<span id="cb260-47"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-47" tabindex="-1"></a>    <span class="at">dataset =</span> dati,</span>
-<span id="cb260-48"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-48" tabindex="-1"></a>    </span>
-<span id="cb260-49"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-49" tabindex="-1"></a>    <span class="co"># arpr coefficient function</span></span>
-<span id="cb260-50"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-50" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;linarpr&quot;</span>,</span>
-<span id="cb260-51"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-51" tabindex="-1"></a>    </span>
-<span id="cb260-52"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-52" tabindex="-1"></a>    <span class="co"># get linearized variable</span></span>
-<span id="cb260-53"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-53" tabindex="-1"></a>    <span class="at">outp_lin =</span> <span class="cn">TRUE</span></span>
-<span id="cb260-54"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-54" tabindex="-1"></a>    </span>
-<span id="cb260-55"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-55" tabindex="-1"></a>  )</span>
-<span id="cb260-56"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-56" tabindex="-1"></a></span>
-<span id="cb260-57"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-57" tabindex="-1"></a></span>
-<span id="cb260-58"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-58" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
-<span id="cb260-59"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-59" tabindex="-1"></a><span class="co"># using our recommended setup</span></span>
-<span id="cb260-60"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-60" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span></span>
-<span id="cb260-61"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-61" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
-<span id="cb260-62"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-62" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
-<span id="cb260-63"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-63" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
-<span id="cb260-64"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-64" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
-<span id="cb260-65"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-65" tabindex="-1"></a>    <span class="at">data =</span> eusilc</span>
-<span id="cb260-66"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-66" tabindex="-1"></a>  )</span>
-<span id="cb260-67"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-67" tabindex="-1"></a></span>
-<span id="cb260-68"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-68" tabindex="-1"></a><span class="co"># immediately run the convey_prep function on it</span></span>
-<span id="cb260-69"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-69" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_eusilc)</span>
-<span id="cb260-70"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-70" tabindex="-1"></a></span>
-<span id="cb260-71"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-71" tabindex="-1"></a><span class="co"># coefficients do match</span></span>
-<span id="cb260-72"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb260-72" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>value</span></code></pre></div>
+<div class="sourceCode" id="cb261"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb261-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
+<span id="cb261-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
+<span id="cb261-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-3" tabindex="-1"></a></span>
+<span id="cb261-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
+<span id="cb261-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb261-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-6" tabindex="-1"></a></span>
+<span id="cb261-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-7" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
+<span id="cb261-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-8" tabindex="-1"></a><span class="fu">library</span>(vardpoor)</span>
+<span id="cb261-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-9" tabindex="-1"></a></span>
+<span id="cb261-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-10" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
+<span id="cb261-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-11" tabindex="-1"></a><span class="fu">library</span>(laeken)</span>
+<span id="cb261-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-12" tabindex="-1"></a></span>
+<span id="cb261-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-13" tabindex="-1"></a><span class="co"># load the synthetic EU statistics on income &amp; living conditions</span></span>
+<span id="cb261-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-14" tabindex="-1"></a><span class="fu">data</span>(eusilc)</span>
+<span id="cb261-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-15" tabindex="-1"></a></span>
+<span id="cb261-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-16" tabindex="-1"></a><span class="co"># make all column names lowercase</span></span>
+<span id="cb261-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-17" tabindex="-1"></a><span class="fu">names</span>(eusilc) <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">names</span>(eusilc))</span>
+<span id="cb261-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-18" tabindex="-1"></a></span>
+<span id="cb261-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-19" tabindex="-1"></a><span class="co"># add a column with the row number</span></span>
+<span id="cb261-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-20" tabindex="-1"></a>dati <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">data.table</span>(<span class="at">IDd =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(eusilc), eusilc)</span>
+<span id="cb261-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-21" tabindex="-1"></a></span>
+<span id="cb261-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-22" tabindex="-1"></a><span class="co"># calculate the arpr coefficient</span></span>
+<span id="cb261-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-23" tabindex="-1"></a><span class="co"># using the R vardpoor library</span></span>
+<span id="cb261-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-24" tabindex="-1"></a>varpoord_arpr_calculation <span class="ot">&lt;-</span></span>
+<span id="cb261-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-25" tabindex="-1"></a>  <span class="fu">varpoord</span>(</span>
+<span id="cb261-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-26" tabindex="-1"></a>    <span class="co"># analysis variable</span></span>
+<span id="cb261-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-27" tabindex="-1"></a>    <span class="at">Y =</span> <span class="st">&quot;eqincome&quot;</span>,</span>
+<span id="cb261-28"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-28" tabindex="-1"></a>    </span>
+<span id="cb261-29"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-29" tabindex="-1"></a>    <span class="co"># weights variable</span></span>
+<span id="cb261-30"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-30" tabindex="-1"></a>    <span class="at">w_final =</span> <span class="st">&quot;rb050&quot;</span>,</span>
+<span id="cb261-31"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-31" tabindex="-1"></a>    </span>
+<span id="cb261-32"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-32" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
+<span id="cb261-33"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-33" tabindex="-1"></a>    <span class="at">ID_level1 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
+<span id="cb261-34"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-34" tabindex="-1"></a>    </span>
+<span id="cb261-35"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-35" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
+<span id="cb261-36"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-36" tabindex="-1"></a>    <span class="at">ID_level2 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
+<span id="cb261-37"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-37" tabindex="-1"></a>    </span>
+<span id="cb261-38"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-38" tabindex="-1"></a>    <span class="co"># strata variable</span></span>
+<span id="cb261-39"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-39" tabindex="-1"></a>    <span class="at">H =</span> <span class="st">&quot;db040&quot;</span>,</span>
+<span id="cb261-40"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-40" tabindex="-1"></a>    </span>
+<span id="cb261-41"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-41" tabindex="-1"></a>    <span class="at">N_h =</span> <span class="cn">NULL</span> ,</span>
+<span id="cb261-42"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-42" tabindex="-1"></a>    </span>
+<span id="cb261-43"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-43" tabindex="-1"></a>    <span class="co"># clustering variable</span></span>
+<span id="cb261-44"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-44" tabindex="-1"></a>    <span class="at">PSU =</span> <span class="st">&quot;rb030&quot;</span>,</span>
+<span id="cb261-45"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-45" tabindex="-1"></a>    </span>
+<span id="cb261-46"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-46" tabindex="-1"></a>    <span class="co"># data.table</span></span>
+<span id="cb261-47"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-47" tabindex="-1"></a>    <span class="at">dataset =</span> dati,</span>
+<span id="cb261-48"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-48" tabindex="-1"></a>    </span>
+<span id="cb261-49"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-49" tabindex="-1"></a>    <span class="co"># arpr coefficient function</span></span>
+<span id="cb261-50"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-50" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;linarpr&quot;</span>,</span>
+<span id="cb261-51"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-51" tabindex="-1"></a>    </span>
+<span id="cb261-52"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-52" tabindex="-1"></a>    <span class="co"># get linearized variable</span></span>
+<span id="cb261-53"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-53" tabindex="-1"></a>    <span class="at">outp_lin =</span> <span class="cn">TRUE</span></span>
+<span id="cb261-54"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-54" tabindex="-1"></a>    </span>
+<span id="cb261-55"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-55" tabindex="-1"></a>  )</span>
+<span id="cb261-56"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-56" tabindex="-1"></a></span>
+<span id="cb261-57"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-57" tabindex="-1"></a></span>
+<span id="cb261-58"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-58" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
+<span id="cb261-59"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-59" tabindex="-1"></a><span class="co"># using our recommended setup</span></span>
+<span id="cb261-60"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-60" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span></span>
+<span id="cb261-61"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-61" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
+<span id="cb261-62"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-62" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
+<span id="cb261-63"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-63" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
+<span id="cb261-64"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-64" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
+<span id="cb261-65"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-65" tabindex="-1"></a>    <span class="at">data =</span> eusilc</span>
+<span id="cb261-66"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-66" tabindex="-1"></a>  )</span>
+<span id="cb261-67"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-67" tabindex="-1"></a></span>
+<span id="cb261-68"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-68" tabindex="-1"></a><span class="co"># immediately run the convey_prep function on it</span></span>
+<span id="cb261-69"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-69" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_eusilc)</span>
+<span id="cb261-70"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-70" tabindex="-1"></a></span>
+<span id="cb261-71"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-71" tabindex="-1"></a><span class="co"># coefficients do match</span></span>
+<span id="cb261-72"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb261-72" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>value</span></code></pre></div>
 <pre><code>## [1] 14.44422</code></pre>
-<div class="sourceCode" id="cb262"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb262-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb262-1" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb263"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb263-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb263-1" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>## eqincome 
 ## 14.44422</code></pre>
-<div class="sourceCode" id="cb264"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb264-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-1" tabindex="-1"></a><span class="co"># linearized variables do not match</span></span>
-<span id="cb264-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-2" tabindex="-1"></a><span class="co"># because Fprime is the derivative wrt</span></span>
-<span id="cb264-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-3" tabindex="-1"></a><span class="co"># to the estimated threshold, not the estimated quantile</span></span>
-<span id="cb264-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-4" tabindex="-1"></a><span class="co"># for more details, see</span></span>
-<span id="cb264-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-5" tabindex="-1"></a><span class="co"># https://github.com/ajdamico/convey/issues/372#issuecomment-1656264143</span></span>
-<span id="cb264-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-6" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb264-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-7" tabindex="-1"></a><span class="co"># vardpoor</span></span>
-<span id="cb264-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-8" tabindex="-1"></a>lin_arpr_varpoord <span class="ot">&lt;-</span> varpoord_arpr_calculation<span class="sc">$</span>lin_out<span class="sc">$</span>lin_arpr</span>
-<span id="cb264-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-9" tabindex="-1"></a><span class="co"># convey</span></span>
-<span id="cb264-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-10" tabindex="-1"></a>lin_arpr_convey <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc), <span class="st">&quot;lin&quot;</span>)</span>
-<span id="cb264-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-11" tabindex="-1"></a></span>
-<span id="cb264-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-12" tabindex="-1"></a><span class="co"># check equality</span></span>
-<span id="cb264-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb264-13" tabindex="-1"></a><span class="fu">all.equal</span>(lin_arpr_varpoord, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">unname</span>(lin_arpr_convey))</span></code></pre></div>
+<div class="sourceCode" id="cb265"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb265-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-1" tabindex="-1"></a><span class="co"># linearized variables do not match</span></span>
+<span id="cb265-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-2" tabindex="-1"></a><span class="co"># because Fprime is the derivative wrt</span></span>
+<span id="cb265-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-3" tabindex="-1"></a><span class="co"># to the estimated threshold, not the estimated quantile</span></span>
+<span id="cb265-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-4" tabindex="-1"></a><span class="co"># for more details, see</span></span>
+<span id="cb265-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-5" tabindex="-1"></a><span class="co"># https://github.com/ajdamico/convey/issues/372#issuecomment-1656264143</span></span>
+<span id="cb265-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-6" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb265-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-7" tabindex="-1"></a><span class="co"># vardpoor</span></span>
+<span id="cb265-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-8" tabindex="-1"></a>lin_arpr_varpoord <span class="ot">&lt;-</span> varpoord_arpr_calculation<span class="sc">$</span>lin_out<span class="sc">$</span>lin_arpr</span>
+<span id="cb265-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-9" tabindex="-1"></a><span class="co"># convey</span></span>
+<span id="cb265-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-10" tabindex="-1"></a>lin_arpr_convey <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc), <span class="st">&quot;lin&quot;</span>)</span>
+<span id="cb265-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-11" tabindex="-1"></a></span>
+<span id="cb265-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-12" tabindex="-1"></a><span class="co"># check equality</span></span>
+<span id="cb265-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb265-13" tabindex="-1"></a><span class="fu">all.equal</span>(lin_arpr_varpoord, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">unname</span>(lin_arpr_convey))</span></code></pre></div>
 <pre><code>## [1] &quot;Mean relative difference: 0.2264738&quot;</code></pre>
-<div class="sourceCode" id="cb266"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb266-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb266-1" tabindex="-1"></a><span class="co"># variances do not match exactly</span></span>
-<span id="cb266-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb266-2" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
+<div class="sourceCode" id="cb267"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb267-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb267-1" tabindex="-1"></a><span class="co"># variances do not match exactly</span></span>
+<span id="cb267-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb267-2" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
 <pre><code>##            eqincome
 ## eqincome 0.07599778</code></pre>
-<div class="sourceCode" id="cb268"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb268-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb268-1" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
+<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb269-1" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
 <pre><code>## [1] 0.08718569</code></pre>
-<div class="sourceCode" id="cb270"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb270-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb270-1" tabindex="-1"></a><span class="co"># standard errors do not match exactly</span></span>
-<span id="cb270-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb270-2" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
+<div class="sourceCode" id="cb271"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb271-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb271-1" tabindex="-1"></a><span class="co"># standard errors do not match exactly</span></span>
+<span id="cb271-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb271-2" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
 <pre><code>## [1] 0.2952722</code></pre>
-<div class="sourceCode" id="cb272"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb272-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb272-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb273"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb273-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb273-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.2756769</code></pre>
 <p>The variance estimator and the linearized variable <span class="math inline">\(z\)</span> are both defined in <a href="2.1-linearization-based-variance-estimation.html#linearization-based-variance-estimation">Linearization-Based Variance Estimation</a>. The functions <code>convey::svyarpr</code> and <code>vardpoor::linarpr</code> do not produce the same linearized variable <span class="math inline">\(z\)</span>, because <code>convey</code> takes the derivative with respect to the estimated threshold, and not to the estimated quantile.</p>
 <p>This is one reason why the measures of uncertainty do not line up. Another reason is that <code>library(vardpoor)</code> defaults to an ultimate cluster method that can be replicated with an alternative setup of the <code>survey.design</code> object.</p>
-<div class="sourceCode" id="cb274"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb274-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-1" tabindex="-1"></a><span class="co"># within each strata, sum up the weights</span></span>
-<span id="cb274-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-2" tabindex="-1"></a>cluster_sums <span class="ot">&lt;-</span></span>
-<span id="cb274-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-3" tabindex="-1"></a>  <span class="fu">aggregate</span>(eusilc<span class="sc">$</span>rb050 , <span class="fu">list</span>(eusilc<span class="sc">$</span>db040) , sum)</span>
-<span id="cb274-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-4" tabindex="-1"></a></span>
-<span id="cb274-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-5" tabindex="-1"></a><span class="co"># name the within-strata sums of weights the `cluster_sum`</span></span>
-<span id="cb274-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-6" tabindex="-1"></a><span class="fu">names</span>(cluster_sums) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;db040&quot;</span> , <span class="st">&quot;cluster_sum&quot;</span>)</span>
-<span id="cb274-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-7" tabindex="-1"></a></span>
-<span id="cb274-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-8" tabindex="-1"></a><span class="co"># merge this column back onto the data.frame</span></span>
-<span id="cb274-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-9" tabindex="-1"></a>eusilc <span class="ot">&lt;-</span> <span class="fu">merge</span>(eusilc , cluster_sums)</span>
-<span id="cb274-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-10" tabindex="-1"></a></span>
-<span id="cb274-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-11" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
-<span id="cb274-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-12" tabindex="-1"></a><span class="co"># with the fpc using the cluster sum</span></span>
-<span id="cb274-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-13" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
-<span id="cb274-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-14" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
-<span id="cb274-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-15" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
-<span id="cb274-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-16" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
-<span id="cb274-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-17" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
-<span id="cb274-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-18" tabindex="-1"></a>    <span class="at">data =</span> eusilc ,</span>
-<span id="cb274-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-19" tabindex="-1"></a>    <span class="at">fpc =</span> <span class="sc">~</span> cluster_sum</span>
-<span id="cb274-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-20" tabindex="-1"></a>  )</span>
-<span id="cb274-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-21" tabindex="-1"></a></span>
-<span id="cb274-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-22" tabindex="-1"></a><span class="co"># again, immediately run the convey_prep function on the `survey.design`</span></span>
-<span id="cb274-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-23" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
-<span id="cb274-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-24" tabindex="-1"></a>  <span class="fu">convey_prep</span>(des_eusilc_ultimate_cluster)</span>
-<span id="cb274-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-25" tabindex="-1"></a></span>
-<span id="cb274-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-26" tabindex="-1"></a><span class="co"># does not match</span></span>
-<span id="cb274-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb274-27" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
+<div class="sourceCode" id="cb275"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb275-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-1" tabindex="-1"></a><span class="co"># within each strata, sum up the weights</span></span>
+<span id="cb275-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-2" tabindex="-1"></a>cluster_sums <span class="ot">&lt;-</span></span>
+<span id="cb275-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-3" tabindex="-1"></a>  <span class="fu">aggregate</span>(eusilc<span class="sc">$</span>rb050 , <span class="fu">list</span>(eusilc<span class="sc">$</span>db040) , sum)</span>
+<span id="cb275-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-4" tabindex="-1"></a></span>
+<span id="cb275-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-5" tabindex="-1"></a><span class="co"># name the within-strata sums of weights the `cluster_sum`</span></span>
+<span id="cb275-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-6" tabindex="-1"></a><span class="fu">names</span>(cluster_sums) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;db040&quot;</span> , <span class="st">&quot;cluster_sum&quot;</span>)</span>
+<span id="cb275-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-7" tabindex="-1"></a></span>
+<span id="cb275-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-8" tabindex="-1"></a><span class="co"># merge this column back onto the data.frame</span></span>
+<span id="cb275-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-9" tabindex="-1"></a>eusilc <span class="ot">&lt;-</span> <span class="fu">merge</span>(eusilc , cluster_sums)</span>
+<span id="cb275-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-10" tabindex="-1"></a></span>
+<span id="cb275-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-11" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
+<span id="cb275-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-12" tabindex="-1"></a><span class="co"># with the fpc using the cluster sum</span></span>
+<span id="cb275-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-13" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
+<span id="cb275-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-14" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
+<span id="cb275-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-15" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
+<span id="cb275-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-16" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
+<span id="cb275-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-17" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
+<span id="cb275-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-18" tabindex="-1"></a>    <span class="at">data =</span> eusilc ,</span>
+<span id="cb275-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-19" tabindex="-1"></a>    <span class="at">fpc =</span> <span class="sc">~</span> cluster_sum</span>
+<span id="cb275-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-20" tabindex="-1"></a>  )</span>
+<span id="cb275-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-21" tabindex="-1"></a></span>
+<span id="cb275-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-22" tabindex="-1"></a><span class="co"># again, immediately run the convey_prep function on the `survey.design`</span></span>
+<span id="cb275-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-23" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
+<span id="cb275-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-24" tabindex="-1"></a>  <span class="fu">convey_prep</span>(des_eusilc_ultimate_cluster)</span>
+<span id="cb275-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-25" tabindex="-1"></a></span>
+<span id="cb275-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-26" tabindex="-1"></a><span class="co"># does not match</span></span>
+<span id="cb275-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb275-27" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
 <pre><code>##            eqincome
 ## eqincome 0.07586194</code></pre>
-<div class="sourceCode" id="cb276"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb276-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb276-1" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
+<div class="sourceCode" id="cb277"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb277-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb277-1" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
 <pre><code>## [1] 0.08718569</code></pre>
-<div class="sourceCode" id="cb278"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb278-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb278-1" tabindex="-1"></a><span class="co"># does not match</span></span>
-<span id="cb278-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb278-2" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
+<div class="sourceCode" id="cb279"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb279-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb279-1" tabindex="-1"></a><span class="co"># does not match</span></span>
+<span id="cb279-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb279-2" tabindex="-1"></a>varpoord_arpr_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
 <pre><code>## [1] 0.2952722</code></pre>
-<div class="sourceCode" id="cb280"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb280-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb280-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb281"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb281-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb281-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svyarpr</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.2754305</code></pre>
 <p>Still, there is a difference in the estimates. This is discussed in detail in <a href="https://github.com/ajdamico/convey/issues/372">this issue</a>.
 In order to still provide additional examples for our code, we proceed with a Monte Carlo experiment.</p>
 <p>Using the <code>eusilcP</code> data from the <code>simPop</code> package <span class="citation">(<label for="tufte-mn-33" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-33" class="margin-toggle">Templ et al. 2017<span class="marginnote">Templ, Matthias, Bernhard Meindl, Alexander Kowarik, and Olivier Dupriez. 2017. <span>“Simulation of Synthetic Complex Data: The <span>R</span> Package <span class="nocase">simPop</span>.”</span> <em>Journal of Statistical Software</em> 79 (10): 1–38. <a href="https://doi.org/10.18637/jss.v079.i10">https://doi.org/10.18637/jss.v079.i10</a>.</span>)</span>, we can compute the actual value of the at risk of poverty rate for that population:</p>
-<div class="sourceCode" id="cb282"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb282-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb282-1" tabindex="-1"></a><span class="co"># load libraries</span></span>
-<span id="cb282-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb282-2" tabindex="-1"></a><span class="fu">library</span>(sampling)</span></code></pre></div>
+<div class="sourceCode" id="cb283"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb283-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb283-1" tabindex="-1"></a><span class="co"># load libraries</span></span>
+<span id="cb283-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb283-2" tabindex="-1"></a><span class="fu">library</span>(sampling)</span></code></pre></div>
 <pre><code>## 
 ## Attaching package: &#39;sampling&#39;</code></pre>
 <pre><code>## The following objects are masked from &#39;package:survival&#39;:
 ## 
 ##     cluster, strata</code></pre>
-<div class="sourceCode" id="cb285"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb285-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-1" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb285-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
-<span id="cb285-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-3" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
-<span id="cb285-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-4" tabindex="-1"></a><span class="co"># load pseudo population data</span></span>
-<span id="cb285-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-5" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
-<span id="cb285-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-6" tabindex="-1"></a></span>
-<span id="cb285-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-7" tabindex="-1"></a><span class="co"># compute population median</span></span>
-<span id="cb285-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-8" tabindex="-1"></a>q50.pop <span class="ot">&lt;-</span></span>
-<span id="cb285-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-9" tabindex="-1"></a>  convey<span class="sc">:::</span><span class="fu">computeQuantiles</span>(eusilcP<span class="sc">$</span>eqIncome , <span class="fu">rep</span>(<span class="dv">1</span> , <span class="fu">length</span>(eusilcP<span class="sc">$</span>eqIncome)) , .<span class="dv">50</span>)</span>
-<span id="cb285-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-10" tabindex="-1"></a></span>
-<span id="cb285-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-11" tabindex="-1"></a><span class="co"># compute population poverty threshold</span></span>
-<span id="cb285-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-12" tabindex="-1"></a><span class="co"># as 60% of the median</span></span>
-<span id="cb285-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-13" tabindex="-1"></a>thresh.pop <span class="ot">&lt;-</span> .<span class="dv">60</span> <span class="sc">*</span> q50.pop</span>
-<span id="cb285-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-14" tabindex="-1"></a></span>
-<span id="cb285-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-15" tabindex="-1"></a><span class="co"># compute population at risk of poverty rate</span></span>
-<span id="cb285-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-16" tabindex="-1"></a>(theta.pop <span class="ot">&lt;-</span></span>
-<span id="cb285-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb285-17" tabindex="-1"></a>    <span class="fu">mean</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&lt;=</span> thresh.pop , <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb286"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb286-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-1" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb286-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
+<span id="cb286-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-3" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
+<span id="cb286-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-4" tabindex="-1"></a></span>
+<span id="cb286-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-5" tabindex="-1"></a><span class="co"># load pseudo population data</span></span>
+<span id="cb286-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-6" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
+<span id="cb286-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-7" tabindex="-1"></a></span>
+<span id="cb286-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-8" tabindex="-1"></a><span class="co"># compute population median</span></span>
+<span id="cb286-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-9" tabindex="-1"></a>q50.pop <span class="ot">&lt;-</span></span>
+<span id="cb286-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-10" tabindex="-1"></a>  convey<span class="sc">:::</span><span class="fu">computeQuantiles</span>(eusilcP<span class="sc">$</span>eqIncome , <span class="fu">rep</span>(<span class="dv">1</span> , <span class="fu">length</span>(eusilcP<span class="sc">$</span>eqIncome)) , .<span class="dv">50</span>)</span>
+<span id="cb286-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-11" tabindex="-1"></a></span>
+<span id="cb286-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-12" tabindex="-1"></a><span class="co"># compute population poverty threshold</span></span>
+<span id="cb286-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-13" tabindex="-1"></a><span class="co"># as 60% of the median</span></span>
+<span id="cb286-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-14" tabindex="-1"></a>thresh.pop <span class="ot">&lt;-</span> .<span class="dv">60</span> <span class="sc">*</span> q50.pop</span>
+<span id="cb286-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-15" tabindex="-1"></a></span>
+<span id="cb286-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-16" tabindex="-1"></a><span class="co"># compute population at risk of poverty rate</span></span>
+<span id="cb286-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-17" tabindex="-1"></a>(theta.pop <span class="ot">&lt;-</span></span>
+<span id="cb286-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb286-18" tabindex="-1"></a>    <span class="fu">mean</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&lt;=</span> thresh.pop , <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
 <pre><code>## [1] 0.1469295</code></pre>
 <p>Now, to study the distribution of the estimator under a particular sampling design, we select 5000 samples under one-stage cluster sampling of 100 households using the <code>cluster</code> function from the <code>sampling</code> package <span class="citation">(<label for="tufte-mn-34" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-34" class="margin-toggle">Tillé and Matei 2021<span class="marginnote">Tillé, Yves, and Alina Matei. 2021. <em>Sampling: Survey Sampling</em>. <a href="https://CRAN.R-project.org/package=sampling">https://CRAN.R-project.org/package=sampling</a>.</span>)</span>, and use the <code>svyarpr</code> function to estimate the ARPR for each of those samples:</p>
-<div class="sourceCode" id="cb287"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb287-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-1" tabindex="-1"></a><span class="co"># define the number of monte carlo replicates</span></span>
-<span id="cb287-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-2" tabindex="-1"></a>mc.rep <span class="ot">&lt;-</span> <span class="dv">5000</span><span class="dt">L</span></span>
-<span id="cb287-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-3" tabindex="-1"></a></span>
-<span id="cb287-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-4" tabindex="-1"></a><span class="co"># simulation function</span></span>
-<span id="cb287-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-5" tabindex="-1"></a>arpr_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
-<span id="cb287-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-6" tabindex="-1"></a>  </span>
-<span id="cb287-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-7" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
-<span id="cb287-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-8" tabindex="-1"></a>  </span>
-<span id="cb287-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-9" tabindex="-1"></a>  </span>
-<span id="cb287-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-10" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
-<span id="cb287-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-11" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
-<span id="cb287-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-12" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
-<span id="cb287-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-13" tabindex="-1"></a>  </span>
-<span id="cb287-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-14" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
-<span id="cb287-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-15" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
-<span id="cb287-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-16" tabindex="-1"></a>  </span>
-<span id="cb287-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-17" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
-<span id="cb287-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-18" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
-<span id="cb287-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-19" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
-<span id="cb287-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-20" tabindex="-1"></a>  </span>
-<span id="cb287-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-21" tabindex="-1"></a>  </span>
-<span id="cb287-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-22" tabindex="-1"></a>  <span class="co"># select sample</span></span>
-<span id="cb287-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-23" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
-<span id="cb287-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-24" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
-<span id="cb287-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-25" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) , ] ,</span>
-<span id="cb287-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-26" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
-<span id="cb287-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-27" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
-<span id="cb287-28"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-28" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
-<span id="cb287-29"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-29" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
-<span id="cb287-30"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-30" tabindex="-1"></a>    )</span>
-<span id="cb287-31"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-31" tabindex="-1"></a>  </span>
-<span id="cb287-32"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-32" tabindex="-1"></a>  <span class="co"># collect data</span></span>
-<span id="cb287-33"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-33" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
-<span id="cb287-34"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-34" tabindex="-1"></a>  </span>
-<span id="cb287-35"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-35" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
-<span id="cb287-36"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-36" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
-<span id="cb287-37"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-37" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
-<span id="cb287-38"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-38" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
-<span id="cb287-39"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-39" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
-<span id="cb287-40"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-40" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
-<span id="cb287-41"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-41" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
-<span id="cb287-42"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-42" tabindex="-1"></a>    )</span>
-<span id="cb287-43"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-43" tabindex="-1"></a>  </span>
-<span id="cb287-44"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-44" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
-<span id="cb287-45"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-45" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
-<span id="cb287-46"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-46" tabindex="-1"></a>  </span>
-<span id="cb287-47"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-47" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
-<span id="cb287-48"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-48" tabindex="-1"></a>  <span class="fu">svyarpr</span>( <span class="sc">~</span> eqIncome , this.desobj)</span>
-<span id="cb287-49"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-49" tabindex="-1"></a>  </span>
-<span id="cb287-50"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-50" tabindex="-1"></a>}</span>
-<span id="cb287-51"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-51" tabindex="-1"></a></span>
-<span id="cb287-52"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-52" tabindex="-1"></a><span class="co"># run replications</span></span>
-<span id="cb287-53"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-53" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb287-54"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-54" tabindex="-1"></a></span>
-<span id="cb287-55"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-55" tabindex="-1"></a>arpr.estimate.list <span class="ot">&lt;-</span></span>
-<span id="cb287-56"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-56" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , arpr_sim_fun)</span>
-<span id="cb287-57"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-57" tabindex="-1"></a></span>
-<span id="cb287-58"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb287-58" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
+<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-1" tabindex="-1"></a><span class="co"># define the number of monte carlo replicates</span></span>
+<span id="cb288-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-2" tabindex="-1"></a>mc.rep <span class="ot">&lt;-</span> <span class="dv">5000</span><span class="dt">L</span></span>
+<span id="cb288-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-3" tabindex="-1"></a></span>
+<span id="cb288-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-4" tabindex="-1"></a><span class="co"># simulation function</span></span>
+<span id="cb288-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-5" tabindex="-1"></a>arpr_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
+<span id="cb288-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-6" tabindex="-1"></a>  </span>
+<span id="cb288-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-7" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
+<span id="cb288-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-8" tabindex="-1"></a>  </span>
+<span id="cb288-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-9" tabindex="-1"></a>  </span>
+<span id="cb288-10"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-10" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
+<span id="cb288-11"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-11" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
+<span id="cb288-12"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-12" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
+<span id="cb288-13"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-13" tabindex="-1"></a>  </span>
+<span id="cb288-14"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-14" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
+<span id="cb288-15"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-15" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
+<span id="cb288-16"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-16" tabindex="-1"></a>  </span>
+<span id="cb288-17"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-17" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
+<span id="cb288-18"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-18" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
+<span id="cb288-19"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-19" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
+<span id="cb288-20"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-20" tabindex="-1"></a>  </span>
+<span id="cb288-21"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-21" tabindex="-1"></a>  </span>
+<span id="cb288-22"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-22" tabindex="-1"></a>  <span class="co"># select sample</span></span>
+<span id="cb288-23"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-23" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
+<span id="cb288-24"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-24" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
+<span id="cb288-25"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-25" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) , ] ,</span>
+<span id="cb288-26"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-26" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
+<span id="cb288-27"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-27" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
+<span id="cb288-28"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-28" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
+<span id="cb288-29"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-29" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
+<span id="cb288-30"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-30" tabindex="-1"></a>    )</span>
+<span id="cb288-31"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-31" tabindex="-1"></a>  </span>
+<span id="cb288-32"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-32" tabindex="-1"></a>  <span class="co"># collect data</span></span>
+<span id="cb288-33"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-33" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
+<span id="cb288-34"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-34" tabindex="-1"></a>  </span>
+<span id="cb288-35"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-35" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
+<span id="cb288-36"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-36" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
+<span id="cb288-37"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-37" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
+<span id="cb288-38"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-38" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
+<span id="cb288-39"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-39" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
+<span id="cb288-40"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-40" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
+<span id="cb288-41"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-41" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
+<span id="cb288-42"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-42" tabindex="-1"></a>    )</span>
+<span id="cb288-43"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-43" tabindex="-1"></a>  </span>
+<span id="cb288-44"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-44" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
+<span id="cb288-45"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-45" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
+<span id="cb288-46"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-46" tabindex="-1"></a>  </span>
+<span id="cb288-47"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-47" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
+<span id="cb288-48"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-48" tabindex="-1"></a>  <span class="fu">svyarpr</span>( <span class="sc">~</span> eqIncome , this.desobj)</span>
+<span id="cb288-49"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-49" tabindex="-1"></a>  </span>
+<span id="cb288-50"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-50" tabindex="-1"></a>}</span>
+<span id="cb288-51"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-51" tabindex="-1"></a></span>
+<span id="cb288-52"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-52" tabindex="-1"></a><span class="co"># run replications</span></span>
+<span id="cb288-53"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-53" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb288-54"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-54" tabindex="-1"></a></span>
+<span id="cb288-55"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-55" tabindex="-1"></a>arpr.estimate.list <span class="ot">&lt;-</span></span>
+<span id="cb288-56"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-56" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , arpr_sim_fun)</span>
+<span id="cb288-57"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-57" tabindex="-1"></a></span>
+<span id="cb288-58"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-58" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
 <p>Then, we evaluate the Percentage Relative Bias (PRB) of the ARPR estimator. Under this scenario, the PRB of the ARPR estimator is -0.19830%.</p>
-<div class="sourceCode" id="cb288"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb288-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-1" tabindex="-1"></a><span class="co"># estimate the expected value of the ARPR estimator</span></span>
-<span id="cb288-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
-<span id="cb288-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb288-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(arpr.estimate.list , coef)))</span></code></pre></div>
+<div class="sourceCode" id="cb289"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb289-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb289-1" tabindex="-1"></a><span class="co"># estimate the expected value of the ARPR estimator</span></span>
+<span id="cb289-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb289-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
+<span id="cb289-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb289-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(arpr.estimate.list , coef)))</span></code></pre></div>
 <pre><code>## [1] 0.1466381</code></pre>
-<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb290-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
-<span id="cb290-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb290-2" tabindex="-1"></a>(percentage_relative_bias_arpr <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb291"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb291-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb291-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
+<span id="cb291-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb291-2" tabindex="-1"></a>(percentage_relative_bias_arpr <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
 <pre><code>## [1] -0.1982981</code></pre>
-<div class="sourceCode" id="cb292"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb292-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb292-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(percentage_relative_bias_arpr , <span class="dv">4</span>) <span class="sc">==</span> <span class="sc">-</span><span class="fl">0.19830</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb293"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb293-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb293-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(percentage_relative_bias_arpr , <span class="dv">4</span>) <span class="sc">==</span> <span class="sc">-</span><span class="fl">0.19830</span>)</span></code></pre></div>
 <p>For the variance estimator, we have:</p>
-<div class="sourceCode" id="cb293"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb293-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb293-1" tabindex="-1"></a><span class="co"># estimate the variance of the ARPR estimator</span></span>
-<span id="cb293-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb293-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
-<span id="cb293-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb293-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">sapply</span>(arpr.estimate.list , coef)))</span></code></pre></div>
+<div class="sourceCode" id="cb294"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb294-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb294-1" tabindex="-1"></a><span class="co"># estimate the variance of the ARPR estimator</span></span>
+<span id="cb294-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb294-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
+<span id="cb294-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb294-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">sapply</span>(arpr.estimate.list , coef)))</span></code></pre></div>
 <pre><code>## [1] 0.0001048728</code></pre>
-<div class="sourceCode" id="cb295"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb295-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb295-1" tabindex="-1"></a><span class="co"># estimate the expected value of the ARPR variance estimator</span></span>
-<span id="cb295-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb295-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
-<span id="cb295-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb295-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(arpr.estimate.list , vcov)))</span></code></pre></div>
+<div class="sourceCode" id="cb296"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb296-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb296-1" tabindex="-1"></a><span class="co"># estimate the expected value of the ARPR variance estimator</span></span>
+<span id="cb296-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb296-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
+<span id="cb296-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb296-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(arpr.estimate.list , vcov)))</span></code></pre></div>
 <pre><code>## [1] 0.0001081994</code></pre>
-<div class="sourceCode" id="cb297"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb297-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb297-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimator</span></span>
-<span id="cb297-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb297-2" tabindex="-1"></a>( percentage_relative_bias_variance <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>) )</span></code></pre></div>
+<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb298-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimator</span></span>
+<span id="cb298-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb298-2" tabindex="-1"></a>( percentage_relative_bias_variance <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>) )</span></code></pre></div>
 <pre><code>## [1] 3.172023</code></pre>
-<div class="sourceCode" id="cb299"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb299-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb299-1" tabindex="-1"></a><span class="fu">stopifnot</span>( <span class="fu">round</span>( percentage_relative_bias_variance , <span class="dv">4</span> ) <span class="sc">==</span> <span class="fl">3.1720</span> ) </span></code></pre></div>
+<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb300-1" tabindex="-1"></a><span class="fu">stopifnot</span>( <span class="fu">round</span>( percentage_relative_bias_variance , <span class="dv">4</span> ) <span class="sc">==</span> <span class="fl">3.1720</span> ) </span></code></pre></div>
 <p>Under this scenario, the PRB of the ARPR variance estimator is 3.1720%.</p>
 <p>Our simulation shows that the Bias Ratio of this estimator is approximately 2%:</p>
-<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb300-1" tabindex="-1"></a><span class="co"># compute bias ratio</span></span>
-<span id="cb300-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb300-2" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> <span class="fu">abs</span>( theta.exp <span class="sc">-</span> theta.pop ) <span class="sc">/</span> <span class="fu">sqrt</span>( vartheta.popest )</span></code></pre></div>
+<div class="sourceCode" id="cb301"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb301-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb301-1" tabindex="-1"></a><span class="co"># compute bias ratio</span></span>
+<span id="cb301-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb301-2" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> <span class="fu">abs</span>( theta.exp <span class="sc">-</span> theta.pop ) <span class="sc">/</span> <span class="fu">sqrt</span>( vartheta.popest )</span></code></pre></div>
 <pre><code>## [1] 2.84509</code></pre>
 <p>if the normal approximation holds, a small bias ratio still allows for approximately valid estimates of the confidence intervals.</p>
 <p>Next, we evaluate the Percentage Coverage Rate (PCR). In theory, under repeated sampling, the estimated 95% CIs should cover the population parameter approximately 95% of the time. We can evaluate that using:</p>
-<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the ARPR</span></span>
-<span id="cb302-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
-<span id="cb302-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
-<span id="cb302-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-4" tabindex="-1"></a>  <span class="fu">sapply</span>(arpr.estimate.list, <span class="cf">function</span>(this.stat)</span>
-<span id="cb302-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
-<span id="cb302-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
-<span id="cb302-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-7" tabindex="-1"></a></span>
-<span id="cb302-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
-<span id="cb302-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb302-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">mean</span>(est.coverage))</span></code></pre></div>
+<div class="sourceCode" id="cb303"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb303-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the ARPR</span></span>
+<span id="cb303-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
+<span id="cb303-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
+<span id="cb303-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-4" tabindex="-1"></a>  <span class="fu">sapply</span>(arpr.estimate.list, <span class="cf">function</span>(this.stat)</span>
+<span id="cb303-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
+<span id="cb303-6"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
+<span id="cb303-7"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-7" tabindex="-1"></a></span>
+<span id="cb303-8"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
+<span id="cb303-9"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb303-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">mean</span>(est.coverage))</span></code></pre></div>
 <pre><code>## [1] 0.9516</code></pre>
-<div class="sourceCode" id="cb304"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb304-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb304-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(empirical_coverage , <span class="dv">2</span>) <span class="sc">==</span> <span class="fl">0.95</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb305"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb305-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb305-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(empirical_coverage , <span class="dv">2</span>) <span class="sc">==</span> <span class="fl">0.95</span>)</span></code></pre></div>
 <p>Our coverages are not too far from the nominal coverage level of 95%.</p>
 <p>For additional usage examples of <code>svyarpr</code>, type <code>?convey::svyarpr</code> in the <code>R</code> console.</p>
 </div>
@@ -587,89 +588,89 @@ In order to still provide additional examples for our code, we proceed with a Mo
 <p>To understand the construction of each survey design object and respective variables of interest, please refer to <a href="https://www.convey-r.org/1.4-current-population-survey---annual-social-and-economic-supplement-cps-asec.html">section 1.4</a> for CPS-ASEC, <a href="https://www.convey-r.org/1.5-pesquisa-nacional-por-amostra-de-domic%C3%ADlios-cont%C3%ADnua-pnad-cont%C3%ADnua.html">section 1.5</a> for PNAD Contínua, and <a href="https://www.convey-r.org/1.6-survey-of-consumer-finances-scf.html">section 1.6</a> for SCF.</p>
 <div id="cps-asec-household-income-2" class="section level4" number="3.2.2.1">
 <h4><span class="header-section-number">3.2.2.1</span> CPS-ASEC Household Income</h4>
-<div class="sourceCode" id="cb305"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb305-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb305-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> htotval , cps_household_design)</span></code></pre></div>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb306-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> htotval , cps_household_design)</span></code></pre></div>
 <pre><code>##            arpr     SE
 ## htotval 0.30477 0.0019</code></pre>
-<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb307-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> sex , cps_household_design , svyarpr)</span></code></pre></div>
+<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb308-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> sex , cps_household_design , svyarpr)</span></code></pre></div>
 <pre><code>##           sex   htotval  se.htotval
 ## male     male 0.2569898 0.002699161
 ## female female 0.3530735 0.002753344</code></pre>
 </div>
 <div id="cps-asec-family-income-2" class="section level4" number="3.2.2.2">
 <h4><span class="header-section-number">3.2.2.2</span> CPS-ASEC Family Income</h4>
-<div class="sourceCode" id="cb309"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb309-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb309-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> ftotval , cps_family_design)</span></code></pre></div>
+<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb310-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> ftotval , cps_family_design)</span></code></pre></div>
 <pre><code>##            arpr     SE
 ## ftotval 0.28481 0.0023</code></pre>
-<div class="sourceCode" id="cb311"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb311-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb311-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> sex , cps_family_design , svyarpr)</span></code></pre></div>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb312-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> sex , cps_family_design , svyarpr)</span></code></pre></div>
 <pre><code>##           sex   ftotval  se.ftotval
 ## male     male 0.2370883 0.003391766
 ## female female 0.3353347 0.003773429</code></pre>
 </div>
 <div id="cps-asec-worker-earnings-2" class="section level4" number="3.2.2.3">
 <h4><span class="header-section-number">3.2.2.3</span> CPS-ASEC Worker Earnings</h4>
-<div class="sourceCode" id="cb313"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb313-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb313-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> pearnval , cps_ftfy_worker_design)</span></code></pre></div>
+<div class="sourceCode" id="cb314"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb314-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb314-1" tabindex="-1"></a><span class="fu">svyarpr</span>(<span class="sc">~</span> pearnval , cps_ftfy_worker_design)</span></code></pre></div>
 <pre><code>##             arpr     SE
 ## pearnval 0.22889 0.0063</code></pre>
-<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb315-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> pearnval , <span class="sc">~</span> sex , cps_ftfy_worker_design , svyarpr)</span></code></pre></div>
+<div class="sourceCode" id="cb316"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb316-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb316-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> pearnval , <span class="sc">~</span> sex , cps_ftfy_worker_design , svyarpr)</span></code></pre></div>
 <pre><code>##           sex  pearnval se.pearnval
 ## male     male 0.1957581 0.005582147
 ## female female 0.2719207 0.007937258</code></pre>
 </div>
 <div id="pnad-contínua-per-capita-income-2" class="section level4" number="3.2.2.4">
 <h4><span class="header-section-number">3.2.2.4</span> PNAD Contínua Per Capita Income</h4>
-<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb317-1" tabindex="-1"></a><span class="fu">svyarpr</span>( <span class="sc">~</span> deflated_per_capita_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb318"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb318-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb318-1" tabindex="-1"></a><span class="fu">svyarpr</span>( <span class="sc">~</span> deflated_per_capita_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>##                               arpr     SE
 ## deflated_per_capita_income 0.27631 0.0032</code></pre>
-<div class="sourceCode" id="cb319"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb319-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb319-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb319-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb319-2" tabindex="-1"></a>      <span class="sc">~</span> sex ,</span>
-<span id="cb319-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb319-3" tabindex="-1"></a>      pnadc_design ,</span>
-<span id="cb319-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb319-4" tabindex="-1"></a>      svyarpr ,</span>
-<span id="cb319-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb319-5" tabindex="-1"></a>      <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb320"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb320-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb320-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb320-2"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb320-2" tabindex="-1"></a>      <span class="sc">~</span> sex ,</span>
+<span id="cb320-3"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb320-3" tabindex="-1"></a>      pnadc_design ,</span>
+<span id="cb320-4"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb320-4" tabindex="-1"></a>      svyarpr ,</span>
+<span id="cb320-5"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb320-5" tabindex="-1"></a>      <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>##           sex deflated_per_capita_income se.deflated_per_capita_income
 ## male     male                  0.2701060                   0.003319110
 ## female female                  0.2822165                   0.003184434</code></pre>
 </div>
 <div id="pnad-contínua-worker-earnings-2" class="section level4" number="3.2.2.5">
 <h4><span class="header-section-number">3.2.2.5</span> PNAD Contínua Worker Earnings</h4>
-<div class="sourceCode" id="cb321"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb321-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb321-1" tabindex="-1"></a><span class="fu">svyarpr</span>( <span class="sc">~</span> deflated_labor_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb322"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb322-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb322-1" tabindex="-1"></a><span class="fu">svyarpr</span>( <span class="sc">~</span> deflated_labor_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>##                          arpr     SE
 ## deflated_labor_income 0.15635 0.0015</code></pre>
-<div class="sourceCode" id="cb323"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb323-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb323-1" tabindex="-1"></a><span class="fu">svyby</span>( <span class="sc">~</span> deflated_labor_income , <span class="sc">~</span> sex , pnadc_design , svyarpr , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb324"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb324-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb324-1" tabindex="-1"></a><span class="fu">svyby</span>( <span class="sc">~</span> deflated_labor_income , <span class="sc">~</span> sex , pnadc_design , svyarpr , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>##           sex deflated_labor_income se.deflated_labor_income
 ## male     male             0.1296315              0.001681161
 ## female female             0.1924034              0.002148382</code></pre>
 </div>
 <div id="scf-family-net-worth-2" class="section level4" number="3.2.2.6">
 <h4><span class="header-section-number">3.2.2.6</span> SCF Family Net Worth</h4>
-<div class="sourceCode" id="cb325"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb325-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb325-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyarpr</span>( <span class="sc">~</span> networth)))</span></code></pre></div>
+<div class="sourceCode" id="cb326"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb326-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb326-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyarpr</span>( <span class="sc">~</span> networth)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyarpr(~networth))
 ##       scf_MIcombine(with(scf_design, svyarpr(~networth)))
-##            results          se
-## networth 0.4070338 0.005283427</code></pre>
-<div class="sourceCode" id="cb327"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb327-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb327-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> networth, <span class="sc">~</span> hhsex , svyarpr)))</span></code></pre></div>
+##           results          se
+## networth 0.409584 0.004579568</code></pre>
+<div class="sourceCode" id="cb328"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb328-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb328-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> networth, <span class="sc">~</span> hhsex , svyarpr)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~networth, ~hhsex, svyarpr))
 ##       scf_MIcombine(with(scf_design, svyby(~networth, ~hhsex, svyarpr)))
-##          results          se
-## male   0.3430431 0.008217069
-## female 0.5726547 0.015546012</code></pre>
+##          results         se
+## male   0.3363920 0.00605879
+## female 0.5873278 0.01429120</code></pre>
 </div>
 <div id="scf-family-income-2" class="section level4" number="3.2.2.7">
 <h4><span class="header-section-number">3.2.2.7</span> SCF Family Income</h4>
-<div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb329-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyarpr</span>( <span class="sc">~</span> income)))</span></code></pre></div>
+<div class="sourceCode" id="cb330"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb330-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb330-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyarpr</span>( <span class="sc">~</span> income)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyarpr(~income))
 ##       scf_MIcombine(with(scf_design, svyarpr(~income)))
-##          results       se
-## income 0.2914078 0.007607</code></pre>
-<div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb331-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> income, <span class="sc">~</span> hhsex , svyarpr)))</span></code></pre></div>
+##          results          se
+## income 0.2944444 0.006547077</code></pre>
+<div class="sourceCode" id="cb332"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb332-1"><a href="3.2-at-risk-of-poverty-ratio-svyarpr.html#cb332-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> income, <span class="sc">~</span> hhsex , svyarpr)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~income, ~hhsex, svyarpr))
 ##       scf_MIcombine(with(scf_design, svyby(~income, ~hhsex, svyarpr)))
-##          results         se
-## male   0.2045722 0.00678204
-## female 0.5161620 0.01932679</code></pre>
+##          results          se
+## male   0.1988178 0.007227814
+## female 0.5266421 0.015797746</code></pre>
 </div>
 </div>
 </div>

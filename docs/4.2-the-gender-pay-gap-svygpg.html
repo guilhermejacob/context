@@ -297,12 +297,12 @@ div.csl-indent {
 <div class="col-sm-12">
 <div id="the-gender-pay-gap-svygpg" class="section level2" number="4.2">
 <h2><span class="header-section-number">4.2</span> The Gender Pay Gap (svygpg)</h2>
-<div class="sourceCode" id="cb614"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb614-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-1" tabindex="-1"></a>✔️ easy to understand</span>
-<span id="cb614-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-2" tabindex="-1"></a>✔️ the difference of men and women average wages expressed as a fraction of average men wages</span>
-<span id="cb614-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-3" tabindex="-1"></a>✔️ alternatively<span class="sc">:</span> the average women wage is <span class="st">`</span><span class="at">( 1 - GPG ) x average men wage</span><span class="st">`</span></span>
-<span id="cb614-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-4" tabindex="-1"></a>❌ not an inequality measure <span class="cf">in</span> the Pigou<span class="sc">-</span>Dalton Principle sense</span>
-<span id="cb614-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-5" tabindex="-1"></a>❌ ignores within<span class="sc">-</span>inequality among men and among women</span>
-<span id="cb614-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb614-6" tabindex="-1"></a>❌ binary gender only</span></code></pre></div>
+<div class="sourceCode" id="cb615"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb615-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-1" tabindex="-1"></a>✔️ easy to understand</span>
+<span id="cb615-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-2" tabindex="-1"></a>✔️ the difference of men and women average wages expressed as a fraction of average men wages</span>
+<span id="cb615-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-3" tabindex="-1"></a>✔️ alternatively<span class="sc">:</span> the average women wage is <span class="st">`</span><span class="at">( 1 - GPG ) x average men wage</span><span class="st">`</span></span>
+<span id="cb615-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-4" tabindex="-1"></a>❌ not an inequality measure <span class="cf">in</span> the Pigou<span class="sc">-</span>Dalton Principle sense</span>
+<span id="cb615-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-5" tabindex="-1"></a>❌ ignores within<span class="sc">-</span>inequality among men and among women</span>
+<span id="cb615-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-6" tabindex="-1"></a>❌ binary gender only</span></code></pre></div>
 <p>Although the Gender Pay Gap (GPG) is not an inequality measure in the usual sense<label for="tufte-sn-10" class="margin-toggle sidenote-number">10</label><input type="checkbox" id="tufte-sn-10" class="margin-toggle"><span class="sidenote"><span class="sidenote-number">10</span> That is, with respect to the Pigou-Dalton principle.</span>, it can still be a useful instrument to evaluate the effects of gender discrimination. Put simply, it expresses the relative difference between the average hourly earnings of men and women, presenting this difference as a percentage of the average of hourly earnings of men. Like some other functions described in this text, the GPG can also be calculated using wealth or assets in place of earnings.</p>
 <p>In mathematical terms, this index can be described as,</p>
 <p><span class="math display">\[ GPG = \frac{ \bar{y}_{male} - \bar{y}_{female} }{ \bar{y}_{male} } \]</span></p>
@@ -314,148 +314,148 @@ div.csl-indent {
 <h3><span class="header-section-number">4.2.1</span> Replication Example</h3>
 <p>The R <code>vardpoor</code> package <span class="citation">(<label for="tufte-mn-68" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-68" class="margin-toggle">Breidaks, Liberts, and Ivanova 2016<span class="marginnote">Breidaks, Juris, Martins Liberts, and Santa Ivanova. 2016. <span>“Vardpoor: Estimation of Indicators on Social Exclusion and Poverty and Its Linearization, Variance Estimation.”</span> Riga, Latvia: CSB.</span>)</span>, created by researchers at the Central Statistical Bureau of Latvia, includes a GPG coefficient calculation using the ultimate cluster method. The example below reproduces those statistics.</p>
 <p>Load and prepare the same data set:</p>
-<div class="sourceCode" id="cb615"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb615-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
-<span id="cb615-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
-<span id="cb615-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-3" tabindex="-1"></a></span>
-<span id="cb615-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
-<span id="cb615-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb615-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-6" tabindex="-1"></a></span>
-<span id="cb615-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-7" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
-<span id="cb615-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-8" tabindex="-1"></a><span class="fu">library</span>(vardpoor)</span>
-<span id="cb615-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-9" tabindex="-1"></a></span>
-<span id="cb615-10"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-10" tabindex="-1"></a><span class="co"># load the laeken library</span></span>
-<span id="cb615-11"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-11" tabindex="-1"></a><span class="fu">library</span>(laeken)</span>
-<span id="cb615-12"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-12" tabindex="-1"></a></span>
-<span id="cb615-13"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-13" tabindex="-1"></a><span class="co"># load the synthetic EU statistics on income &amp; living conditions</span></span>
-<span id="cb615-14"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-14" tabindex="-1"></a><span class="fu">data</span>(eusilc)</span>
-<span id="cb615-15"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-15" tabindex="-1"></a></span>
-<span id="cb615-16"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-16" tabindex="-1"></a><span class="co"># make all column names lowercase</span></span>
-<span id="cb615-17"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-17" tabindex="-1"></a><span class="fu">names</span>(eusilc) <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">names</span>(eusilc))</span>
-<span id="cb615-18"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-18" tabindex="-1"></a></span>
-<span id="cb615-19"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-19" tabindex="-1"></a><span class="co"># coerce the gender variable to numeric 1 or 2</span></span>
-<span id="cb615-20"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-20" tabindex="-1"></a>eusilc<span class="sc">$</span>one_two <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(eusilc<span class="sc">$</span>rb090 <span class="sc">==</span> <span class="st">&quot;female&quot;</span>) <span class="sc">+</span> <span class="dv">1</span></span>
-<span id="cb615-21"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-21" tabindex="-1"></a></span>
-<span id="cb615-22"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-22" tabindex="-1"></a><span class="co"># add a column with the row number</span></span>
-<span id="cb615-23"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-23" tabindex="-1"></a>dati <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">data.table</span>(<span class="at">IDd =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(eusilc), eusilc)</span>
-<span id="cb615-24"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-24" tabindex="-1"></a></span>
-<span id="cb615-25"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-25" tabindex="-1"></a><span class="co"># calculate the gpg coefficient</span></span>
-<span id="cb615-26"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-26" tabindex="-1"></a><span class="co"># using the R vardpoor library</span></span>
-<span id="cb615-27"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-27" tabindex="-1"></a>varpoord_gpg_calculation <span class="ot">&lt;-</span></span>
-<span id="cb615-28"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-28" tabindex="-1"></a>  <span class="fu">varpoord</span>(</span>
-<span id="cb615-29"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-29" tabindex="-1"></a>    <span class="co"># analysis variable</span></span>
-<span id="cb615-30"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-30" tabindex="-1"></a>    <span class="at">Y =</span> <span class="st">&quot;eqincome&quot;</span>,</span>
-<span id="cb615-31"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-31" tabindex="-1"></a>    </span>
-<span id="cb615-32"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-32" tabindex="-1"></a>    <span class="co"># weights variable</span></span>
-<span id="cb615-33"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-33" tabindex="-1"></a>    <span class="at">w_final =</span> <span class="st">&quot;rb050&quot;</span>,</span>
-<span id="cb615-34"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-34" tabindex="-1"></a>    </span>
-<span id="cb615-35"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-35" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
-<span id="cb615-36"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-36" tabindex="-1"></a>    <span class="at">ID_level1 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
-<span id="cb615-37"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-37" tabindex="-1"></a>    </span>
-<span id="cb615-38"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-38" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
-<span id="cb615-39"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-39" tabindex="-1"></a>    <span class="at">ID_level2 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
-<span id="cb615-40"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-40" tabindex="-1"></a>    </span>
-<span id="cb615-41"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-41" tabindex="-1"></a>    <span class="co"># strata variable</span></span>
-<span id="cb615-42"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-42" tabindex="-1"></a>    <span class="at">H =</span> <span class="st">&quot;db040&quot;</span>,</span>
-<span id="cb615-43"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-43" tabindex="-1"></a>    </span>
-<span id="cb615-44"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-44" tabindex="-1"></a>    <span class="at">N_h =</span> <span class="cn">NULL</span> ,</span>
-<span id="cb615-45"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-45" tabindex="-1"></a>    </span>
-<span id="cb615-46"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-46" tabindex="-1"></a>    <span class="co"># clustering variable</span></span>
-<span id="cb615-47"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-47" tabindex="-1"></a>    <span class="at">PSU =</span> <span class="st">&quot;rb030&quot;</span>,</span>
-<span id="cb615-48"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-48" tabindex="-1"></a>    </span>
-<span id="cb615-49"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-49" tabindex="-1"></a>    <span class="co"># data.table</span></span>
-<span id="cb615-50"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-50" tabindex="-1"></a>    <span class="at">dataset =</span> dati,</span>
-<span id="cb615-51"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-51" tabindex="-1"></a>    </span>
-<span id="cb615-52"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-52" tabindex="-1"></a>    <span class="co"># gpg coefficient function</span></span>
-<span id="cb615-53"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-53" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;lingpg&quot;</span> ,</span>
-<span id="cb615-54"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-54" tabindex="-1"></a>    </span>
-<span id="cb615-55"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-55" tabindex="-1"></a>    <span class="co"># gender variable</span></span>
-<span id="cb615-56"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-56" tabindex="-1"></a>    <span class="at">gender =</span> <span class="st">&quot;one_two&quot;</span>,</span>
-<span id="cb615-57"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-57" tabindex="-1"></a>    </span>
-<span id="cb615-58"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-58" tabindex="-1"></a>    <span class="co"># get linearized variable</span></span>
-<span id="cb615-59"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-59" tabindex="-1"></a>    <span class="at">outp_lin =</span> <span class="cn">TRUE</span></span>
-<span id="cb615-60"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-60" tabindex="-1"></a>  )</span>
-<span id="cb615-61"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-61" tabindex="-1"></a></span>
-<span id="cb615-62"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-62" tabindex="-1"></a></span>
-<span id="cb615-63"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-63" tabindex="-1"></a></span>
-<span id="cb615-64"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-64" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
-<span id="cb615-65"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-65" tabindex="-1"></a><span class="co"># using our recommended setup</span></span>
-<span id="cb615-66"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-66" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span></span>
-<span id="cb615-67"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-67" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
-<span id="cb615-68"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-68" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
-<span id="cb615-69"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-69" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
-<span id="cb615-70"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-70" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
-<span id="cb615-71"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-71" tabindex="-1"></a>    <span class="at">data =</span> eusilc</span>
-<span id="cb615-72"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-72" tabindex="-1"></a>  )</span>
-<span id="cb615-73"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-73" tabindex="-1"></a></span>
-<span id="cb615-74"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-74" tabindex="-1"></a><span class="co"># immediately run the convey_prep function on it</span></span>
-<span id="cb615-75"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-75" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_eusilc)</span>
-<span id="cb615-76"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-76" tabindex="-1"></a></span>
-<span id="cb615-77"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-77" tabindex="-1"></a><span class="co"># coefficients do match</span></span>
-<span id="cb615-78"><a href="4.2-the-gender-pay-gap-svygpg.html#cb615-78" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>value</span></code></pre></div>
+<div class="sourceCode" id="cb616"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb616-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
+<span id="cb616-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
+<span id="cb616-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-3" tabindex="-1"></a></span>
+<span id="cb616-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
+<span id="cb616-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb616-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-6" tabindex="-1"></a></span>
+<span id="cb616-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-7" tabindex="-1"></a><span class="co"># load the vardpoor library</span></span>
+<span id="cb616-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-8" tabindex="-1"></a><span class="fu">library</span>(vardpoor)</span>
+<span id="cb616-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-9" tabindex="-1"></a></span>
+<span id="cb616-10"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-10" tabindex="-1"></a><span class="co"># load the laeken library</span></span>
+<span id="cb616-11"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-11" tabindex="-1"></a><span class="fu">library</span>(laeken)</span>
+<span id="cb616-12"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-12" tabindex="-1"></a></span>
+<span id="cb616-13"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-13" tabindex="-1"></a><span class="co"># load the synthetic EU statistics on income &amp; living conditions</span></span>
+<span id="cb616-14"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-14" tabindex="-1"></a><span class="fu">data</span>(eusilc)</span>
+<span id="cb616-15"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-15" tabindex="-1"></a></span>
+<span id="cb616-16"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-16" tabindex="-1"></a><span class="co"># make all column names lowercase</span></span>
+<span id="cb616-17"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-17" tabindex="-1"></a><span class="fu">names</span>(eusilc) <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">names</span>(eusilc))</span>
+<span id="cb616-18"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-18" tabindex="-1"></a></span>
+<span id="cb616-19"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-19" tabindex="-1"></a><span class="co"># coerce the gender variable to numeric 1 or 2</span></span>
+<span id="cb616-20"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-20" tabindex="-1"></a>eusilc<span class="sc">$</span>one_two <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(eusilc<span class="sc">$</span>rb090 <span class="sc">==</span> <span class="st">&quot;female&quot;</span>) <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb616-21"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-21" tabindex="-1"></a></span>
+<span id="cb616-22"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-22" tabindex="-1"></a><span class="co"># add a column with the row number</span></span>
+<span id="cb616-23"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-23" tabindex="-1"></a>dati <span class="ot">&lt;-</span> data.table<span class="sc">::</span><span class="fu">data.table</span>(<span class="at">IDd =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(eusilc), eusilc)</span>
+<span id="cb616-24"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-24" tabindex="-1"></a></span>
+<span id="cb616-25"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-25" tabindex="-1"></a><span class="co"># calculate the gpg coefficient</span></span>
+<span id="cb616-26"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-26" tabindex="-1"></a><span class="co"># using the R vardpoor library</span></span>
+<span id="cb616-27"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-27" tabindex="-1"></a>varpoord_gpg_calculation <span class="ot">&lt;-</span></span>
+<span id="cb616-28"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-28" tabindex="-1"></a>  <span class="fu">varpoord</span>(</span>
+<span id="cb616-29"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-29" tabindex="-1"></a>    <span class="co"># analysis variable</span></span>
+<span id="cb616-30"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-30" tabindex="-1"></a>    <span class="at">Y =</span> <span class="st">&quot;eqincome&quot;</span>,</span>
+<span id="cb616-31"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-31" tabindex="-1"></a>    </span>
+<span id="cb616-32"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-32" tabindex="-1"></a>    <span class="co"># weights variable</span></span>
+<span id="cb616-33"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-33" tabindex="-1"></a>    <span class="at">w_final =</span> <span class="st">&quot;rb050&quot;</span>,</span>
+<span id="cb616-34"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-34" tabindex="-1"></a>    </span>
+<span id="cb616-35"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-35" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
+<span id="cb616-36"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-36" tabindex="-1"></a>    <span class="at">ID_level1 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
+<span id="cb616-37"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-37" tabindex="-1"></a>    </span>
+<span id="cb616-38"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-38" tabindex="-1"></a>    <span class="co"># row number variable</span></span>
+<span id="cb616-39"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-39" tabindex="-1"></a>    <span class="at">ID_level2 =</span> <span class="st">&quot;IDd&quot;</span>,</span>
+<span id="cb616-40"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-40" tabindex="-1"></a>    </span>
+<span id="cb616-41"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-41" tabindex="-1"></a>    <span class="co"># strata variable</span></span>
+<span id="cb616-42"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-42" tabindex="-1"></a>    <span class="at">H =</span> <span class="st">&quot;db040&quot;</span>,</span>
+<span id="cb616-43"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-43" tabindex="-1"></a>    </span>
+<span id="cb616-44"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-44" tabindex="-1"></a>    <span class="at">N_h =</span> <span class="cn">NULL</span> ,</span>
+<span id="cb616-45"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-45" tabindex="-1"></a>    </span>
+<span id="cb616-46"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-46" tabindex="-1"></a>    <span class="co"># clustering variable</span></span>
+<span id="cb616-47"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-47" tabindex="-1"></a>    <span class="at">PSU =</span> <span class="st">&quot;rb030&quot;</span>,</span>
+<span id="cb616-48"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-48" tabindex="-1"></a>    </span>
+<span id="cb616-49"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-49" tabindex="-1"></a>    <span class="co"># data.table</span></span>
+<span id="cb616-50"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-50" tabindex="-1"></a>    <span class="at">dataset =</span> dati,</span>
+<span id="cb616-51"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-51" tabindex="-1"></a>    </span>
+<span id="cb616-52"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-52" tabindex="-1"></a>    <span class="co"># gpg coefficient function</span></span>
+<span id="cb616-53"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-53" tabindex="-1"></a>    <span class="at">type =</span> <span class="st">&quot;lingpg&quot;</span> ,</span>
+<span id="cb616-54"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-54" tabindex="-1"></a>    </span>
+<span id="cb616-55"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-55" tabindex="-1"></a>    <span class="co"># gender variable</span></span>
+<span id="cb616-56"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-56" tabindex="-1"></a>    <span class="at">gender =</span> <span class="st">&quot;one_two&quot;</span>,</span>
+<span id="cb616-57"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-57" tabindex="-1"></a>    </span>
+<span id="cb616-58"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-58" tabindex="-1"></a>    <span class="co"># get linearized variable</span></span>
+<span id="cb616-59"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-59" tabindex="-1"></a>    <span class="at">outp_lin =</span> <span class="cn">TRUE</span></span>
+<span id="cb616-60"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-60" tabindex="-1"></a>  )</span>
+<span id="cb616-61"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-61" tabindex="-1"></a></span>
+<span id="cb616-62"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-62" tabindex="-1"></a></span>
+<span id="cb616-63"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-63" tabindex="-1"></a></span>
+<span id="cb616-64"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-64" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
+<span id="cb616-65"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-65" tabindex="-1"></a><span class="co"># using our recommended setup</span></span>
+<span id="cb616-66"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-66" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span></span>
+<span id="cb616-67"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-67" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
+<span id="cb616-68"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-68" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
+<span id="cb616-69"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-69" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
+<span id="cb616-70"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-70" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
+<span id="cb616-71"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-71" tabindex="-1"></a>    <span class="at">data =</span> eusilc</span>
+<span id="cb616-72"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-72" tabindex="-1"></a>  )</span>
+<span id="cb616-73"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-73" tabindex="-1"></a></span>
+<span id="cb616-74"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-74" tabindex="-1"></a><span class="co"># immediately run the convey_prep function on it</span></span>
+<span id="cb616-75"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-75" tabindex="-1"></a>des_eusilc <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_eusilc)</span>
+<span id="cb616-76"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-76" tabindex="-1"></a></span>
+<span id="cb616-77"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-77" tabindex="-1"></a><span class="co"># coefficients do match</span></span>
+<span id="cb616-78"><a href="4.2-the-gender-pay-gap-svygpg.html#cb616-78" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>value</span></code></pre></div>
 <pre><code>## [1] 7.645389</code></pre>
-<div class="sourceCode" id="cb617"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb617-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb617-1" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb618"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb618-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb618-1" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>## eqincome 
 ## 7.645389</code></pre>
-<div class="sourceCode" id="cb619"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb619-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-1" tabindex="-1"></a><span class="co"># linearized variables do match</span></span>
-<span id="cb619-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-2" tabindex="-1"></a><span class="co"># vardpoor</span></span>
-<span id="cb619-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-3" tabindex="-1"></a>lin_gpg_varpoord <span class="ot">&lt;-</span> varpoord_gpg_calculation<span class="sc">$</span>lin_out<span class="sc">$</span>lin_gpg</span>
-<span id="cb619-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-4" tabindex="-1"></a><span class="co"># convey</span></span>
-<span id="cb619-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-5" tabindex="-1"></a>lin_gpg_convey <span class="ot">&lt;-</span></span>
-<span id="cb619-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-6" tabindex="-1"></a>  <span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc, <span class="at">sex =</span> <span class="sc">~</span> rb090), <span class="st">&quot;lin&quot;</span>)</span>
-<span id="cb619-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-7" tabindex="-1"></a></span>
-<span id="cb619-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-8" tabindex="-1"></a><span class="co"># check equality</span></span>
-<span id="cb619-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb619-9" tabindex="-1"></a><span class="fu">all.equal</span>(lin_gpg_varpoord, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">unname</span>(lin_gpg_convey))</span></code></pre></div>
+<div class="sourceCode" id="cb620"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb620-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-1" tabindex="-1"></a><span class="co"># linearized variables do match</span></span>
+<span id="cb620-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-2" tabindex="-1"></a><span class="co"># vardpoor</span></span>
+<span id="cb620-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-3" tabindex="-1"></a>lin_gpg_varpoord <span class="ot">&lt;-</span> varpoord_gpg_calculation<span class="sc">$</span>lin_out<span class="sc">$</span>lin_gpg</span>
+<span id="cb620-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-4" tabindex="-1"></a><span class="co"># convey</span></span>
+<span id="cb620-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-5" tabindex="-1"></a>lin_gpg_convey <span class="ot">&lt;-</span></span>
+<span id="cb620-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-6" tabindex="-1"></a>  <span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc, <span class="at">sex =</span> <span class="sc">~</span> rb090), <span class="st">&quot;lin&quot;</span>)</span>
+<span id="cb620-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-7" tabindex="-1"></a></span>
+<span id="cb620-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-8" tabindex="-1"></a><span class="co"># check equality</span></span>
+<span id="cb620-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb620-9" tabindex="-1"></a><span class="fu">all.equal</span>(lin_gpg_varpoord, <span class="dv">100</span> <span class="sc">*</span> <span class="fu">unname</span>(lin_gpg_convey))</span></code></pre></div>
 <pre><code>## [1] TRUE</code></pre>
-<div class="sourceCode" id="cb621"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb621-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb621-1" tabindex="-1"></a><span class="co"># variances do not match exactly</span></span>
-<span id="cb621-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb621-2" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
+<div class="sourceCode" id="cb622"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb622-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb622-1" tabindex="-1"></a><span class="co"># variances do not match exactly</span></span>
+<span id="cb622-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb622-2" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090) , <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.6493911</code></pre>
-<div class="sourceCode" id="cb623"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb623-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb623-1" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
+<div class="sourceCode" id="cb624"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb624-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb624-1" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
 <pre><code>## [1] 0.6482346</code></pre>
-<div class="sourceCode" id="cb625"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb625-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb625-1" tabindex="-1"></a><span class="co"># standard errors do not match exactly</span></span>
-<span id="cb625-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb625-2" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
+<div class="sourceCode" id="cb626"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb626-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb626-1" tabindex="-1"></a><span class="co"># standard errors do not match exactly</span></span>
+<span id="cb626-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb626-2" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
 <pre><code>## [1] 0.8051301</code></pre>
-<div class="sourceCode" id="cb627"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb627-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb627-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb628"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb628-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb628-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.8058481</code></pre>
 <p>the variance estimator and the linearized variable <span class="math inline">\(z\)</span> are both defined in <a href="2.1-linearization-based-variance-estimation.html#linearization-based-variance-estimation">Linearization-Based Variance Estimation</a>. The functions <code>convey::svygpg</code> and <code>vardpoor::lingpg</code> produce the same linearized variable <span class="math inline">\(z\)</span>.</p>
 <p>However, the measures of uncertainty do not line up, because <code>library(vardpoor)</code> defaults to an ultimate cluster method that can be replicated with an alternative setup of the <code>survey.design</code> object.</p>
-<div class="sourceCode" id="cb629"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb629-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-1" tabindex="-1"></a><span class="co"># within each strata, sum up the weights</span></span>
-<span id="cb629-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-2" tabindex="-1"></a>cluster_sums <span class="ot">&lt;-</span></span>
-<span id="cb629-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-3" tabindex="-1"></a>  <span class="fu">aggregate</span>(eusilc<span class="sc">$</span>rb050 , <span class="fu">list</span>(eusilc<span class="sc">$</span>db040) , sum)</span>
-<span id="cb629-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-4" tabindex="-1"></a></span>
-<span id="cb629-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-5" tabindex="-1"></a><span class="co"># name the within-strata sums of weights the `cluster_sum`</span></span>
-<span id="cb629-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-6" tabindex="-1"></a><span class="fu">names</span>(cluster_sums) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;db040&quot;</span> , <span class="st">&quot;cluster_sum&quot;</span>)</span>
-<span id="cb629-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-7" tabindex="-1"></a></span>
-<span id="cb629-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-8" tabindex="-1"></a><span class="co"># merge this column back onto the data.frame</span></span>
-<span id="cb629-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-9" tabindex="-1"></a>eusilc <span class="ot">&lt;-</span> <span class="fu">merge</span>(eusilc , cluster_sums)</span>
-<span id="cb629-10"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-10" tabindex="-1"></a></span>
-<span id="cb629-11"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-11" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
-<span id="cb629-12"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-12" tabindex="-1"></a><span class="co"># with the fpc using the cluster sum</span></span>
-<span id="cb629-13"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-13" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
-<span id="cb629-14"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-14" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
-<span id="cb629-15"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-15" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
-<span id="cb629-16"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-16" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
-<span id="cb629-17"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-17" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
-<span id="cb629-18"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-18" tabindex="-1"></a>    <span class="at">data =</span> eusilc ,</span>
-<span id="cb629-19"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-19" tabindex="-1"></a>    <span class="at">fpc =</span> <span class="sc">~</span> cluster_sum</span>
-<span id="cb629-20"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-20" tabindex="-1"></a>  )</span>
-<span id="cb629-21"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-21" tabindex="-1"></a></span>
-<span id="cb629-22"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-22" tabindex="-1"></a><span class="co"># again, immediately run the convey_prep function on the `survey.design`</span></span>
-<span id="cb629-23"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-23" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
-<span id="cb629-24"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-24" tabindex="-1"></a>  <span class="fu">convey_prep</span>(des_eusilc_ultimate_cluster)</span>
-<span id="cb629-25"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-25" tabindex="-1"></a></span>
-<span id="cb629-26"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-26" tabindex="-1"></a><span class="co"># matches</span></span>
-<span id="cb629-27"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-27" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster , <span class="at">sex =</span> <span class="sc">~</span> rb090) ,</span>
-<span id="cb629-28"><a href="4.2-the-gender-pay-gap-svygpg.html#cb629-28" tabindex="-1"></a>     <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
+<div class="sourceCode" id="cb630"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb630-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-1" tabindex="-1"></a><span class="co"># within each strata, sum up the weights</span></span>
+<span id="cb630-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-2" tabindex="-1"></a>cluster_sums <span class="ot">&lt;-</span></span>
+<span id="cb630-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-3" tabindex="-1"></a>  <span class="fu">aggregate</span>(eusilc<span class="sc">$</span>rb050 , <span class="fu">list</span>(eusilc<span class="sc">$</span>db040) , sum)</span>
+<span id="cb630-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-4" tabindex="-1"></a></span>
+<span id="cb630-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-5" tabindex="-1"></a><span class="co"># name the within-strata sums of weights the `cluster_sum`</span></span>
+<span id="cb630-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-6" tabindex="-1"></a><span class="fu">names</span>(cluster_sums) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;db040&quot;</span> , <span class="st">&quot;cluster_sum&quot;</span>)</span>
+<span id="cb630-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-7" tabindex="-1"></a></span>
+<span id="cb630-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-8" tabindex="-1"></a><span class="co"># merge this column back onto the data.frame</span></span>
+<span id="cb630-9"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-9" tabindex="-1"></a>eusilc <span class="ot">&lt;-</span> <span class="fu">merge</span>(eusilc , cluster_sums)</span>
+<span id="cb630-10"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-10" tabindex="-1"></a></span>
+<span id="cb630-11"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-11" tabindex="-1"></a><span class="co"># construct a survey.design</span></span>
+<span id="cb630-12"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-12" tabindex="-1"></a><span class="co"># with the fpc using the cluster sum</span></span>
+<span id="cb630-13"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-13" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
+<span id="cb630-14"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-14" tabindex="-1"></a>  <span class="fu">svydesign</span>(</span>
+<span id="cb630-15"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-15" tabindex="-1"></a>    <span class="at">ids =</span> <span class="sc">~</span> rb030 ,</span>
+<span id="cb630-16"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-16" tabindex="-1"></a>    <span class="at">strata =</span> <span class="sc">~</span> db040 ,</span>
+<span id="cb630-17"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-17" tabindex="-1"></a>    <span class="at">weights =</span> <span class="sc">~</span> rb050 ,</span>
+<span id="cb630-18"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-18" tabindex="-1"></a>    <span class="at">data =</span> eusilc ,</span>
+<span id="cb630-19"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-19" tabindex="-1"></a>    <span class="at">fpc =</span> <span class="sc">~</span> cluster_sum</span>
+<span id="cb630-20"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-20" tabindex="-1"></a>  )</span>
+<span id="cb630-21"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-21" tabindex="-1"></a></span>
+<span id="cb630-22"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-22" tabindex="-1"></a><span class="co"># again, immediately run the convey_prep function on the `survey.design`</span></span>
+<span id="cb630-23"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-23" tabindex="-1"></a>des_eusilc_ultimate_cluster <span class="ot">&lt;-</span></span>
+<span id="cb630-24"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-24" tabindex="-1"></a>  <span class="fu">convey_prep</span>(des_eusilc_ultimate_cluster)</span>
+<span id="cb630-25"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-25" tabindex="-1"></a></span>
+<span id="cb630-26"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-26" tabindex="-1"></a><span class="co"># matches</span></span>
+<span id="cb630-27"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-27" tabindex="-1"></a><span class="fu">attr</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster , <span class="at">sex =</span> <span class="sc">~</span> rb090) ,</span>
+<span id="cb630-28"><a href="4.2-the-gender-pay-gap-svygpg.html#cb630-28" tabindex="-1"></a>     <span class="st">&#39;var&#39;</span>) <span class="sc">*</span> <span class="dv">10000</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.6482346</code></pre>
-<div class="sourceCode" id="cb631"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb631-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb631-1" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
+<div class="sourceCode" id="cb632"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb632-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb632-1" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>var</span></code></pre></div>
 <pre><code>## [1] 0.6482346</code></pre>
-<div class="sourceCode" id="cb633"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb633-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb633-1" tabindex="-1"></a><span class="co"># matches</span></span>
-<span id="cb633-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb633-2" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
+<div class="sourceCode" id="cb634"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb634-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb634-1" tabindex="-1"></a><span class="co"># matches</span></span>
+<span id="cb634-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb634-2" tabindex="-1"></a>varpoord_gpg_calculation<span class="sc">$</span>all_result<span class="sc">$</span>se</span></code></pre></div>
 <pre><code>## [1] 0.8051301</code></pre>
-<div class="sourceCode" id="cb635"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb635-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb635-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb636"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb636-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb636-1" tabindex="-1"></a><span class="fu">SE</span>(<span class="fu">svygpg</span>( <span class="sc">~</span> eqincome , des_eusilc_ultimate_cluster , <span class="at">sex =</span> <span class="sc">~</span> rb090)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>##           eqincome
 ## eqincome 0.8051301</code></pre>
 <p>For additional usage examples of <code>svygpg</code>, type <code>?convey::svygpg</code> in the R console.</p>
@@ -466,10 +466,10 @@ div.csl-indent {
 <p>To understand the construction of each survey design object and respective variables of interest, please refer to <a href="https://www.convey-r.org/1.4-current-population-survey---annual-social-and-economic-supplement-cps-asec.html">section 1.4</a> for CPS-ASEC, <a href="https://www.convey-r.org/1.5-pesquisa-nacional-por-amostra-de-domic%C3%ADlios-cont%C3%ADnua-pnad-cont%C3%ADnua.html">section 1.5</a> for PNAD Contínua, and <a href="https://www.convey-r.org/1.6-survey-of-consumer-finances-scf.html">section 1.6</a> for SCF.</p>
 <div id="cps-asec-household-income-8" class="section level4" number="4.2.2.1">
 <h4><span class="header-section-number">4.2.2.1</span> CPS-ASEC Household Income</h4>
-<div class="sourceCode" id="cb637"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb637-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb637-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> htotval , cps_household_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb638"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb638-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb638-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> htotval , cps_household_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##             gpg     SE
 ## htotval 0.18006 0.0087</code></pre>
-<div class="sourceCode" id="cb639"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb639-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb639-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> a_maritl , cps_household_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb640"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb640-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb640-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> a_maritl , cps_household_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##                                                            a_maritl    htotval
 ## married - civilian spouse present married - civilian spouse present 0.03083085
 ## married - AF spouse present             married - AF spouse present 0.24711529
@@ -489,10 +489,10 @@ div.csl-indent {
 </div>
 <div id="cps-asec-family-income-8" class="section level4" number="4.2.2.2">
 <h4><span class="header-section-number">4.2.2.2</span> CPS-ASEC Family Income</h4>
-<div class="sourceCode" id="cb641"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb641-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb641-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> ftotval , cps_family_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb642"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb642-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb642-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> ftotval , cps_family_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##             gpg     SE
 ## ftotval 0.16168 0.0099</code></pre>
-<div class="sourceCode" id="cb643"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb643-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb643-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> a_maritl , cps_family_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb644"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb644-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb644-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> a_maritl , cps_family_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##                                                            a_maritl    ftotval
 ## married - civilian spouse present married - civilian spouse present 0.03043087
 ## married - AF spouse present             married - AF spouse present 0.24711529
@@ -512,10 +512,10 @@ div.csl-indent {
 </div>
 <div id="cps-asec-worker-earnings-8" class="section level4" number="4.2.2.3">
 <h4><span class="header-section-number">4.2.2.3</span> CPS-ASEC Worker Earnings</h4>
-<div class="sourceCode" id="cb645"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb645-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb645-1" tabindex="-1"></a><span class="fu">svygpg</span>( <span class="sc">~</span> pearnval , cps_ftfy_worker_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb646"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb646-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb646-1" tabindex="-1"></a><span class="fu">svygpg</span>( <span class="sc">~</span> pearnval , cps_ftfy_worker_design , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##              gpg    SE
 ## pearnval 0.20723 0.009</code></pre>
-<div class="sourceCode" id="cb647"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb647-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb647-1" tabindex="-1"></a><span class="fu">svyby</span>( <span class="sc">~</span> pearnval , <span class="sc">~</span> a_maritl , cps_ftfy_worker_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb648"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb648-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb648-1" tabindex="-1"></a><span class="fu">svyby</span>( <span class="sc">~</span> pearnval , <span class="sc">~</span> a_maritl , cps_ftfy_worker_design , svygpg , <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##                                                            a_maritl
 ## married - civilian spouse present married - civilian spouse present
 ## married - AF spouse present             married - AF spouse present
@@ -535,20 +535,20 @@ div.csl-indent {
 </div>
 <div id="pnad-contínua-per-capita-income-8" class="section level4" number="4.2.2.4">
 <h4><span class="header-section-number">4.2.2.4</span> PNAD Contínua Per Capita Income</h4>
-<div class="sourceCode" id="cb649"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb649-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb649-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb649-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb649-2" tabindex="-1"></a>        pnadc_design ,</span>
-<span id="cb649-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb649-3" tabindex="-1"></a>        <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb649-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb649-4" tabindex="-1"></a>        <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb650"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb650-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb650-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb650-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb650-2" tabindex="-1"></a>        pnadc_design ,</span>
+<span id="cb650-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb650-3" tabindex="-1"></a>        <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb650-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb650-4" tabindex="-1"></a>        <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##                                 gpg     SE
 ## deflated_per_capita_income 0.040467 0.0051</code></pre>
-<div class="sourceCode" id="cb651"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb651-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb651-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb651-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-3" tabindex="-1"></a>  <span class="sc">~</span> age_categories ,</span>
-<span id="cb651-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-4" tabindex="-1"></a>  pnadc_design ,</span>
-<span id="cb651-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-5" tabindex="-1"></a>  svygpg ,</span>
-<span id="cb651-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb651-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-7" tabindex="-1"></a>  <span class="at">sex =</span> <span class="sc">~</span> sex</span>
-<span id="cb651-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb651-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb652"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb652-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb652-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb652-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-3" tabindex="-1"></a>  <span class="sc">~</span> age_categories ,</span>
+<span id="cb652-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-4" tabindex="-1"></a>  pnadc_design ,</span>
+<span id="cb652-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-5" tabindex="-1"></a>  svygpg ,</span>
+<span id="cb652-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb652-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-7" tabindex="-1"></a>  <span class="at">sex =</span> <span class="sc">~</span> sex</span>
+<span id="cb652-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb652-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##    age_categories deflated_per_capita_income se.deflated_per_capita_income
 ## 1               1                0.025941552                    0.02988525
 ## 2               2               -0.011390955                    0.03202873
@@ -566,20 +566,20 @@ div.csl-indent {
 </div>
 <div id="pnad-contínua-worker-earnings-8" class="section level4" number="4.2.2.5">
 <h4><span class="header-section-number">4.2.2.5</span> PNAD Contínua Worker Earnings</h4>
-<div class="sourceCode" id="cb653"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb653-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb653-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> deflated_labor_income ,</span>
-<span id="cb653-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb653-2" tabindex="-1"></a>        pnadc_design ,</span>
-<span id="cb653-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb653-3" tabindex="-1"></a>        <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb653-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb653-4" tabindex="-1"></a>        <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
+<div class="sourceCode" id="cb654"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb654-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb654-1" tabindex="-1"></a><span class="fu">svygpg</span>(<span class="sc">~</span> deflated_labor_income ,</span>
+<span id="cb654-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb654-2" tabindex="-1"></a>        pnadc_design ,</span>
+<span id="cb654-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb654-3" tabindex="-1"></a>        <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb654-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb654-4" tabindex="-1"></a>        <span class="at">sex =</span> <span class="sc">~</span> sex)</span></code></pre></div>
 <pre><code>##                           gpg     SE
 ## deflated_labor_income 0.21261 0.0061</code></pre>
-<div class="sourceCode" id="cb655"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb655-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb655-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
-<span id="cb655-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-3" tabindex="-1"></a>  <span class="sc">~</span> age_categories ,</span>
-<span id="cb655-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-4" tabindex="-1"></a>  pnadc_design ,</span>
-<span id="cb655-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-5" tabindex="-1"></a>  svygpg ,</span>
-<span id="cb655-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb655-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-7" tabindex="-1"></a>  <span class="at">sex =</span> <span class="sc">~</span> sex</span>
-<span id="cb655-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb655-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb656"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb656-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb656-2"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
+<span id="cb656-3"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-3" tabindex="-1"></a>  <span class="sc">~</span> age_categories ,</span>
+<span id="cb656-4"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-4" tabindex="-1"></a>  pnadc_design ,</span>
+<span id="cb656-5"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-5" tabindex="-1"></a>  svygpg ,</span>
+<span id="cb656-6"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb656-7"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-7" tabindex="-1"></a>  <span class="at">sex =</span> <span class="sc">~</span> sex</span>
+<span id="cb656-8"><a href="4.2-the-gender-pay-gap-svygpg.html#cb656-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##    age_categories deflated_labor_income se.deflated_labor_income
 ## 1               1                   NaN                       NA
 ## 2               2                   NaN                       NA
@@ -597,41 +597,41 @@ div.csl-indent {
 </div>
 <div id="scf-family-net-worth-8" class="section level4" number="4.2.2.6">
 <h4><span class="header-section-number">4.2.2.6</span> SCF Family Net Worth</h4>
-<div class="sourceCode" id="cb657"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb657-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb657-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svygpg</span>( <span class="sc">~</span> networth , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
+<div class="sourceCode" id="cb658"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb658-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb658-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svygpg</span>( <span class="sc">~</span> networth , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svygpg(~networth, sex = ~hhsex))
 ##       scf_MIcombine(with(scf_design, svygpg(~networth, sex = ~hhsex)))
 ##            results         se
-## networth 0.7307914 0.02136164</code></pre>
-<div class="sourceCode" id="cb659"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb659-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb659-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> networth, <span class="sc">~</span> edcl , svygpg , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
+## networth 0.7048328 0.02507365</code></pre>
+<div class="sourceCode" id="cb660"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb660-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb660-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> networth, <span class="sc">~</span> edcl , svygpg , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~networth, ~edcl, svygpg, sex = ~hhsex))
 ##       scf_MIcombine(with(scf_design, svyby(~networth, ~edcl, svygpg, 
 ##     sex = ~hhsex)))
 ##                         results         se
-## less than high school 0.6116160 0.11983780
-## high school or GED    0.5462421 0.07665340
-## some college          0.7080564 0.04053713
-## college degree        0.7090680 0.03344408</code></pre>
+## less than high school 0.7495766 0.15444814
+## high school or GED    0.4349600 0.16176365
+## some college          0.5815387 0.06371591
+## college degree        0.7178098 0.02875547</code></pre>
 </div>
 <div id="scf-family-income-8" class="section level4" number="4.2.2.7">
 <h4><span class="header-section-number">4.2.2.7</span> SCF Family Income</h4>
-<div class="sourceCode" id="cb661"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb661-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb661-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svygpg</span>( <span class="sc">~</span> income , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
+<div class="sourceCode" id="cb662"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb662-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb662-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svygpg</span>( <span class="sc">~</span> income , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svygpg(~income, sex = ~hhsex))
 ##       scf_MIcombine(with(scf_design, svygpg(~income, sex = ~hhsex)))
 ##          results         se
-## income 0.6669494 0.01541356</code></pre>
-<div class="sourceCode" id="cb663"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb663-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb663-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> income, <span class="sc">~</span> edcl , svygpg , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
+## income 0.6405931 0.01281007</code></pre>
+<div class="sourceCode" id="cb664"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb664-1"><a href="4.2-the-gender-pay-gap-svygpg.html#cb664-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>( <span class="sc">~</span> income, <span class="sc">~</span> edcl , svygpg , <span class="at">sex =</span> <span class="sc">~</span> hhsex)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~income, ~edcl, svygpg, sex = ~hhsex))
 ##       scf_MIcombine(with(scf_design, svyby(~income, ~edcl, svygpg, 
 ##     sex = ~hhsex)))
 ##                         results         se
-## less than high school 0.4297855 0.05350362
-## high school or GED    0.5386385 0.02351971
-## some college          0.5551229 0.02317459
-## college degree        0.6853931 0.02136329</code></pre>
+## less than high school 0.5847131 0.03045075
+## high school or GED    0.5600967 0.02784548
+## some college          0.5399012 0.02485317
+## college degree        0.6472595 0.01637472</code></pre>
 </div>
 </div>
 </div>

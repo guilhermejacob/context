@@ -297,13 +297,13 @@ div.csl-indent {
 <div class="col-sm-12">
 <div id="lorenz-curve-svylorenz" class="section level2" number="4.5">
 <h2><span class="header-section-number">4.5</span> Lorenz Curve (svylorenz)</h2>
-<div class="sourceCode" id="cb722"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb722-1"><a href="4.5-lorenz-curve-svylorenz.html#cb722-1" tabindex="-1"></a>✔️ graphical device <span class="cf">for</span> understanding inequality measurement</span>
-<span id="cb722-2"><a href="4.5-lorenz-curve-svylorenz.html#cb722-2" tabindex="-1"></a>✔️ simple to understand</span>
-<span id="cb722-3"><a href="4.5-lorenz-curve-svylorenz.html#cb722-3" tabindex="-1"></a>✔️ conveys information about inequality across the entire income distribution</span>
-<span id="cb722-4"><a href="4.5-lorenz-curve-svylorenz.html#cb722-4" tabindex="-1"></a>✔️ Lorenz dominance and inequality measure ordering</span>
-<span id="cb722-5"><a href="4.5-lorenz-curve-svylorenz.html#cb722-5" tabindex="-1"></a>❌ testing Lorenz dominance is difficult</span>
-<span id="cb722-6"><a href="4.5-lorenz-curve-svylorenz.html#cb722-6" tabindex="-1"></a>❌ can hide inequality <span class="cf">in</span> the top or bottom</span>
-<span id="cb722-7"><a href="4.5-lorenz-curve-svylorenz.html#cb722-7" tabindex="-1"></a>❌ cannot be summarised into a single number</span></code></pre></div>
+<div class="sourceCode" id="cb723"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb723-1"><a href="4.5-lorenz-curve-svylorenz.html#cb723-1" tabindex="-1"></a>✔️ graphical device <span class="cf">for</span> understanding inequality measurement</span>
+<span id="cb723-2"><a href="4.5-lorenz-curve-svylorenz.html#cb723-2" tabindex="-1"></a>✔️ simple to understand</span>
+<span id="cb723-3"><a href="4.5-lorenz-curve-svylorenz.html#cb723-3" tabindex="-1"></a>✔️ conveys information about inequality across the entire income distribution</span>
+<span id="cb723-4"><a href="4.5-lorenz-curve-svylorenz.html#cb723-4" tabindex="-1"></a>✔️ Lorenz dominance and inequality measure ordering</span>
+<span id="cb723-5"><a href="4.5-lorenz-curve-svylorenz.html#cb723-5" tabindex="-1"></a>❌ testing Lorenz dominance is difficult</span>
+<span id="cb723-6"><a href="4.5-lorenz-curve-svylorenz.html#cb723-6" tabindex="-1"></a>❌ can hide inequality <span class="cf">in</span> the top or bottom</span>
+<span id="cb723-7"><a href="4.5-lorenz-curve-svylorenz.html#cb723-7" tabindex="-1"></a>❌ cannot be summarised into a single number</span></code></pre></div>
 <p>Though not an inequality measure in itself, the Lorenz curve is a classic instrument of distribution analysis. This function associates a cumulative share of the population to the cumulative share of the total income earned. In mathematical terms,</p>
 <p><span class="math display">\[
 L(p) = \frac{\int_{-\infty}^{Q_p}yf(y)dy}{\int_{-\infty}^{+\infty}yf(y)dy}
@@ -340,57 +340,57 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 <div id="replication-example-8" class="section level3" number="4.5.1">
 <h3><span class="header-section-number">4.5.1</span> Replication Example</h3>
 <p>In October 2016, <span class="citation">(<label for="tufte-mn-75" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-75" class="margin-toggle">Jann 2016<span class="marginnote">Jann, Ben. 2016. <span>“<span class="nocase">Estimating Lorenz and concentration curves in Stata</span>.”</span> University of Bern Social Sciences Working Papers 15. University of Bern, Department of Social Sciences. <a href="https://ideas.repec.org/p/bss/wpaper/15.html">https://ideas.repec.org/p/bss/wpaper/15.html</a>.</span>)</span> released a pre-publication working paper to estimate Lorenz and concentration curves using Stata. The example below reproduces the statistics presented in his Section 4.1.</p>
-<div class="sourceCode" id="cb723"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb723-1"><a href="4.5-lorenz-curve-svylorenz.html#cb723-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
-<span id="cb723-2"><a href="4.5-lorenz-curve-svylorenz.html#cb723-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
-<span id="cb723-3"><a href="4.5-lorenz-curve-svylorenz.html#cb723-3" tabindex="-1"></a></span>
-<span id="cb723-4"><a href="4.5-lorenz-curve-svylorenz.html#cb723-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
-<span id="cb723-5"><a href="4.5-lorenz-curve-svylorenz.html#cb723-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb723-6"><a href="4.5-lorenz-curve-svylorenz.html#cb723-6" tabindex="-1"></a></span>
-<span id="cb723-7"><a href="4.5-lorenz-curve-svylorenz.html#cb723-7" tabindex="-1"></a><span class="co"># load the stata-style webuse library</span></span>
-<span id="cb723-8"><a href="4.5-lorenz-curve-svylorenz.html#cb723-8" tabindex="-1"></a><span class="fu">library</span>(webuse)</span>
-<span id="cb723-9"><a href="4.5-lorenz-curve-svylorenz.html#cb723-9" tabindex="-1"></a></span>
-<span id="cb723-10"><a href="4.5-lorenz-curve-svylorenz.html#cb723-10" tabindex="-1"></a><span class="co"># load the NLSW 1988 data</span></span>
-<span id="cb723-11"><a href="4.5-lorenz-curve-svylorenz.html#cb723-11" tabindex="-1"></a><span class="fu">webuse</span>(<span class="st">&quot;nlsw88&quot;</span>)</span>
-<span id="cb723-12"><a href="4.5-lorenz-curve-svylorenz.html#cb723-12" tabindex="-1"></a></span>
-<span id="cb723-13"><a href="4.5-lorenz-curve-svylorenz.html#cb723-13" tabindex="-1"></a><span class="co"># coerce that `tbl_df` to a standard R `data.frame`</span></span>
-<span id="cb723-14"><a href="4.5-lorenz-curve-svylorenz.html#cb723-14" tabindex="-1"></a>nlsw88 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(nlsw88)</span>
-<span id="cb723-15"><a href="4.5-lorenz-curve-svylorenz.html#cb723-15" tabindex="-1"></a></span>
-<span id="cb723-16"><a href="4.5-lorenz-curve-svylorenz.html#cb723-16" tabindex="-1"></a><span class="co"># initiate a linearized survey design object</span></span>
-<span id="cb723-17"><a href="4.5-lorenz-curve-svylorenz.html#cb723-17" tabindex="-1"></a>des_nlsw88 <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span> <span class="dv">1</span> , <span class="at">data =</span> nlsw88)</span></code></pre></div>
+<div class="sourceCode" id="cb724"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb724-1"><a href="4.5-lorenz-curve-svylorenz.html#cb724-1" tabindex="-1"></a><span class="co"># load the convey package</span></span>
+<span id="cb724-2"><a href="4.5-lorenz-curve-svylorenz.html#cb724-2" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
+<span id="cb724-3"><a href="4.5-lorenz-curve-svylorenz.html#cb724-3" tabindex="-1"></a></span>
+<span id="cb724-4"><a href="4.5-lorenz-curve-svylorenz.html#cb724-4" tabindex="-1"></a><span class="co"># load the survey library</span></span>
+<span id="cb724-5"><a href="4.5-lorenz-curve-svylorenz.html#cb724-5" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb724-6"><a href="4.5-lorenz-curve-svylorenz.html#cb724-6" tabindex="-1"></a></span>
+<span id="cb724-7"><a href="4.5-lorenz-curve-svylorenz.html#cb724-7" tabindex="-1"></a><span class="co"># load the stata-style webuse library</span></span>
+<span id="cb724-8"><a href="4.5-lorenz-curve-svylorenz.html#cb724-8" tabindex="-1"></a><span class="fu">library</span>(webuse)</span>
+<span id="cb724-9"><a href="4.5-lorenz-curve-svylorenz.html#cb724-9" tabindex="-1"></a></span>
+<span id="cb724-10"><a href="4.5-lorenz-curve-svylorenz.html#cb724-10" tabindex="-1"></a><span class="co"># load the NLSW 1988 data</span></span>
+<span id="cb724-11"><a href="4.5-lorenz-curve-svylorenz.html#cb724-11" tabindex="-1"></a><span class="fu">webuse</span>(<span class="st">&quot;nlsw88&quot;</span>)</span>
+<span id="cb724-12"><a href="4.5-lorenz-curve-svylorenz.html#cb724-12" tabindex="-1"></a></span>
+<span id="cb724-13"><a href="4.5-lorenz-curve-svylorenz.html#cb724-13" tabindex="-1"></a><span class="co"># coerce that `tbl_df` to a standard R `data.frame`</span></span>
+<span id="cb724-14"><a href="4.5-lorenz-curve-svylorenz.html#cb724-14" tabindex="-1"></a>nlsw88 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(nlsw88)</span>
+<span id="cb724-15"><a href="4.5-lorenz-curve-svylorenz.html#cb724-15" tabindex="-1"></a></span>
+<span id="cb724-16"><a href="4.5-lorenz-curve-svylorenz.html#cb724-16" tabindex="-1"></a><span class="co"># initiate a linearized survey design object</span></span>
+<span id="cb724-17"><a href="4.5-lorenz-curve-svylorenz.html#cb724-17" tabindex="-1"></a>des_nlsw88 <span class="ot">&lt;-</span> <span class="fu">svydesign</span>(<span class="at">ids =</span> <span class="sc">~</span> <span class="dv">1</span> , <span class="at">data =</span> nlsw88)</span></code></pre></div>
 <pre><code>## Warning in svydesign.default(ids = ~1, data = nlsw88): No weights or
 ## probabilities supplied, assuming equal probability</code></pre>
-<div class="sourceCode" id="cb725"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb725-1"><a href="4.5-lorenz-curve-svylorenz.html#cb725-1" tabindex="-1"></a><span class="co"># immediately run the `convey_prep` function on the survey design</span></span>
-<span id="cb725-2"><a href="4.5-lorenz-curve-svylorenz.html#cb725-2" tabindex="-1"></a>des_nlsw88 <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_nlsw88)</span>
-<span id="cb725-3"><a href="4.5-lorenz-curve-svylorenz.html#cb725-3" tabindex="-1"></a></span>
-<span id="cb725-4"><a href="4.5-lorenz-curve-svylorenz.html#cb725-4" tabindex="-1"></a><span class="co"># estimates lorenz curve</span></span>
-<span id="cb725-5"><a href="4.5-lorenz-curve-svylorenz.html#cb725-5" tabindex="-1"></a>result.lin <span class="ot">&lt;-</span></span>
-<span id="cb725-6"><a href="4.5-lorenz-curve-svylorenz.html#cb725-6" tabindex="-1"></a>  <span class="fu">svylorenz</span>( <span class="sc">~</span> wage,</span>
-<span id="cb725-7"><a href="4.5-lorenz-curve-svylorenz.html#cb725-7" tabindex="-1"></a>             des_nlsw88,</span>
-<span id="cb725-8"><a href="4.5-lorenz-curve-svylorenz.html#cb725-8" tabindex="-1"></a>             <span class="at">quantiles =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, .<span class="dv">05</span>),</span>
-<span id="cb725-9"><a href="4.5-lorenz-curve-svylorenz.html#cb725-9" tabindex="-1"></a>             <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-257-1.png" alt="" width="672"  /></p>
-<div class="sourceCode" id="cb726"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb726-1"><a href="4.5-lorenz-curve-svylorenz.html#cb726-1" tabindex="-1"></a><span class="co"># note: most survey commands in R use Inf degrees of freedom by default</span></span>
-<span id="cb726-2"><a href="4.5-lorenz-curve-svylorenz.html#cb726-2" tabindex="-1"></a><span class="co"># stata generally uses the degrees of freedom of the survey design.</span></span>
-<span id="cb726-3"><a href="4.5-lorenz-curve-svylorenz.html#cb726-3" tabindex="-1"></a><span class="co"># therefore, while the degf() parameters passed to qt()</span></span>
-<span id="cb726-4"><a href="4.5-lorenz-curve-svylorenz.html#cb726-4" tabindex="-1"></a><span class="co"># serve to prove a precise replication of stata,</span></span>
-<span id="cb726-5"><a href="4.5-lorenz-curve-svylorenz.html#cb726-5" tabindex="-1"></a><span class="co"># it is generally not necessary</span></span>
-<span id="cb726-6"><a href="4.5-lorenz-curve-svylorenz.html#cb726-6" tabindex="-1"></a>section_four_one <span class="ot">&lt;-</span></span>
-<span id="cb726-7"><a href="4.5-lorenz-curve-svylorenz.html#cb726-7" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb726-8"><a href="4.5-lorenz-curve-svylorenz.html#cb726-8" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">coef</span>(result.lin) ,</span>
-<span id="cb726-9"><a href="4.5-lorenz-curve-svylorenz.html#cb726-9" tabindex="-1"></a>    <span class="at">standard_error =</span> <span class="fu">SE</span>(result.lin) ,</span>
-<span id="cb726-10"><a href="4.5-lorenz-curve-svylorenz.html#cb726-10" tabindex="-1"></a>    <span class="at">ci_lower_bound =</span></span>
-<span id="cb726-11"><a href="4.5-lorenz-curve-svylorenz.html#cb726-11" tabindex="-1"></a>      <span class="fu">coef</span>(result.lin) <span class="sc">+</span></span>
-<span id="cb726-12"><a href="4.5-lorenz-curve-svylorenz.html#cb726-12" tabindex="-1"></a>      <span class="fu">SE</span>(result.lin) <span class="sc">*</span></span>
-<span id="cb726-13"><a href="4.5-lorenz-curve-svylorenz.html#cb726-13" tabindex="-1"></a>      <span class="fu">qt</span>(<span class="fl">0.025</span> , <span class="fu">degf</span>(<span class="fu">subset</span>(</span>
-<span id="cb726-14"><a href="4.5-lorenz-curve-svylorenz.html#cb726-14" tabindex="-1"></a>        des_nlsw88 , <span class="sc">!</span><span class="fu">is.na</span>(wage)</span>
-<span id="cb726-15"><a href="4.5-lorenz-curve-svylorenz.html#cb726-15" tabindex="-1"></a>      ))) ,</span>
-<span id="cb726-16"><a href="4.5-lorenz-curve-svylorenz.html#cb726-16" tabindex="-1"></a>    <span class="at">ci_upper_bound =</span></span>
-<span id="cb726-17"><a href="4.5-lorenz-curve-svylorenz.html#cb726-17" tabindex="-1"></a>      <span class="fu">coef</span>(result.lin) <span class="sc">+</span></span>
-<span id="cb726-18"><a href="4.5-lorenz-curve-svylorenz.html#cb726-18" tabindex="-1"></a>      <span class="fu">SE</span>(result.lin) <span class="sc">*</span></span>
-<span id="cb726-19"><a href="4.5-lorenz-curve-svylorenz.html#cb726-19" tabindex="-1"></a>      <span class="fu">qt</span>(<span class="fl">0.975</span> , <span class="fu">degf</span>(<span class="fu">subset</span>(</span>
-<span id="cb726-20"><a href="4.5-lorenz-curve-svylorenz.html#cb726-20" tabindex="-1"></a>        des_nlsw88 , <span class="sc">!</span><span class="fu">is.na</span>(wage)</span>
-<span id="cb726-21"><a href="4.5-lorenz-curve-svylorenz.html#cb726-21" tabindex="-1"></a>      )))</span>
-<span id="cb726-22"><a href="4.5-lorenz-curve-svylorenz.html#cb726-22" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb726"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb726-1"><a href="4.5-lorenz-curve-svylorenz.html#cb726-1" tabindex="-1"></a><span class="co"># immediately run the `convey_prep` function on the survey design</span></span>
+<span id="cb726-2"><a href="4.5-lorenz-curve-svylorenz.html#cb726-2" tabindex="-1"></a>des_nlsw88 <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(des_nlsw88)</span>
+<span id="cb726-3"><a href="4.5-lorenz-curve-svylorenz.html#cb726-3" tabindex="-1"></a></span>
+<span id="cb726-4"><a href="4.5-lorenz-curve-svylorenz.html#cb726-4" tabindex="-1"></a><span class="co"># estimates lorenz curve</span></span>
+<span id="cb726-5"><a href="4.5-lorenz-curve-svylorenz.html#cb726-5" tabindex="-1"></a>result.lin <span class="ot">&lt;-</span></span>
+<span id="cb726-6"><a href="4.5-lorenz-curve-svylorenz.html#cb726-6" tabindex="-1"></a>  <span class="fu">svylorenz</span>( <span class="sc">~</span> wage,</span>
+<span id="cb726-7"><a href="4.5-lorenz-curve-svylorenz.html#cb726-7" tabindex="-1"></a>             des_nlsw88,</span>
+<span id="cb726-8"><a href="4.5-lorenz-curve-svylorenz.html#cb726-8" tabindex="-1"></a>             <span class="at">quantiles =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, .<span class="dv">05</span>),</span>
+<span id="cb726-9"><a href="4.5-lorenz-curve-svylorenz.html#cb726-9" tabindex="-1"></a>             <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-261-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb727"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb727-1"><a href="4.5-lorenz-curve-svylorenz.html#cb727-1" tabindex="-1"></a><span class="co"># note: most survey commands in R use Inf degrees of freedom by default</span></span>
+<span id="cb727-2"><a href="4.5-lorenz-curve-svylorenz.html#cb727-2" tabindex="-1"></a><span class="co"># stata generally uses the degrees of freedom of the survey design.</span></span>
+<span id="cb727-3"><a href="4.5-lorenz-curve-svylorenz.html#cb727-3" tabindex="-1"></a><span class="co"># therefore, while the degf() parameters passed to qt()</span></span>
+<span id="cb727-4"><a href="4.5-lorenz-curve-svylorenz.html#cb727-4" tabindex="-1"></a><span class="co"># serve to prove a precise replication of stata,</span></span>
+<span id="cb727-5"><a href="4.5-lorenz-curve-svylorenz.html#cb727-5" tabindex="-1"></a><span class="co"># it is generally not necessary</span></span>
+<span id="cb727-6"><a href="4.5-lorenz-curve-svylorenz.html#cb727-6" tabindex="-1"></a>section_four_one <span class="ot">&lt;-</span></span>
+<span id="cb727-7"><a href="4.5-lorenz-curve-svylorenz.html#cb727-7" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb727-8"><a href="4.5-lorenz-curve-svylorenz.html#cb727-8" tabindex="-1"></a>    <span class="at">estimate =</span> <span class="fu">coef</span>(result.lin) ,</span>
+<span id="cb727-9"><a href="4.5-lorenz-curve-svylorenz.html#cb727-9" tabindex="-1"></a>    <span class="at">standard_error =</span> <span class="fu">SE</span>(result.lin) ,</span>
+<span id="cb727-10"><a href="4.5-lorenz-curve-svylorenz.html#cb727-10" tabindex="-1"></a>    <span class="at">ci_lower_bound =</span></span>
+<span id="cb727-11"><a href="4.5-lorenz-curve-svylorenz.html#cb727-11" tabindex="-1"></a>      <span class="fu">coef</span>(result.lin) <span class="sc">+</span></span>
+<span id="cb727-12"><a href="4.5-lorenz-curve-svylorenz.html#cb727-12" tabindex="-1"></a>      <span class="fu">SE</span>(result.lin) <span class="sc">*</span></span>
+<span id="cb727-13"><a href="4.5-lorenz-curve-svylorenz.html#cb727-13" tabindex="-1"></a>      <span class="fu">qt</span>(<span class="fl">0.025</span> , <span class="fu">degf</span>(<span class="fu">subset</span>(</span>
+<span id="cb727-14"><a href="4.5-lorenz-curve-svylorenz.html#cb727-14" tabindex="-1"></a>        des_nlsw88 , <span class="sc">!</span><span class="fu">is.na</span>(wage)</span>
+<span id="cb727-15"><a href="4.5-lorenz-curve-svylorenz.html#cb727-15" tabindex="-1"></a>      ))) ,</span>
+<span id="cb727-16"><a href="4.5-lorenz-curve-svylorenz.html#cb727-16" tabindex="-1"></a>    <span class="at">ci_upper_bound =</span></span>
+<span id="cb727-17"><a href="4.5-lorenz-curve-svylorenz.html#cb727-17" tabindex="-1"></a>      <span class="fu">coef</span>(result.lin) <span class="sc">+</span></span>
+<span id="cb727-18"><a href="4.5-lorenz-curve-svylorenz.html#cb727-18" tabindex="-1"></a>      <span class="fu">SE</span>(result.lin) <span class="sc">*</span></span>
+<span id="cb727-19"><a href="4.5-lorenz-curve-svylorenz.html#cb727-19" tabindex="-1"></a>      <span class="fu">qt</span>(<span class="fl">0.975</span> , <span class="fu">degf</span>(<span class="fu">subset</span>(</span>
+<span id="cb727-20"><a href="4.5-lorenz-curve-svylorenz.html#cb727-20" tabindex="-1"></a>        des_nlsw88 , <span class="sc">!</span><span class="fu">is.na</span>(wage)</span>
+<span id="cb727-21"><a href="4.5-lorenz-curve-svylorenz.html#cb727-21" tabindex="-1"></a>      )))</span>
+<span id="cb727-22"><a href="4.5-lorenz-curve-svylorenz.html#cb727-22" tabindex="-1"></a>  )</span></code></pre></div>
 <table>
 <thead>
 <tr class="header">
@@ -559,8 +559,8 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 <p>To understand the construction of each survey design object and respective variables of interest, please refer to <a href="https://www.convey-r.org/1.4-current-population-survey---annual-social-and-economic-supplement-cps-asec.html">section 1.4</a> for CPS-ASEC, <a href="https://www.convey-r.org/1.5-pesquisa-nacional-por-amostra-de-domic%C3%ADlios-cont%C3%ADnua-pnad-cont%C3%ADnua.html">section 1.5</a> for PNAD Contínua, and <a href="https://www.convey-r.org/1.6-survey-of-consumer-finances-scf.html">section 1.6</a> for SCF.</p>
 <div id="cps-asec-household-income-10" class="section level4" number="4.5.2.1">
 <h4><span class="header-section-number">4.5.2.1</span> CPS-ASEC Household Income</h4>
-<div class="sourceCode" id="cb727"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb727-1"><a href="4.5-lorenz-curve-svylorenz.html#cb727-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> htotval , cps_household_design)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-259-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb728"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb728-1"><a href="4.5-lorenz-curve-svylorenz.html#cb728-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> htotval , cps_household_design)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-263-1.png" alt="" width="672" /></p>
 <pre><code>##           lorenz     SE
 ## L(0)   0.0000000 0.0000
 ## L(0.1) 0.0078835 0.0002
@@ -573,7 +573,7 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ## L(0.8) 0.4782876 0.0020
 ## L(0.9) 0.6477196 0.0024
 ## L(1)   1.0000000 0.0000</code></pre>
-<div class="sourceCode" id="cb729"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb729-1"><a href="4.5-lorenz-curve-svylorenz.html#cb729-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> sex , cps_household_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb730"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb730-1"><a href="4.5-lorenz-curve-svylorenz.html#cb730-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> htotval , <span class="sc">~</span> sex , cps_household_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <pre><code>##           sex L(0)      L(0.1)     L(0.2)     L(0.3)    L(0.4)    L(0.5)
 ## male     male    0 0.008711198 0.03299882 0.07003943 0.1201793 0.1846340
 ## female female    0 0.007491401 0.02865454 0.06153436 0.1075468 0.1674756
@@ -589,8 +589,8 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 </div>
 <div id="cps-asec-family-income-10" class="section level4" number="4.5.2.2">
 <h4><span class="header-section-number">4.5.2.2</span> CPS-ASEC Family Income</h4>
-<div class="sourceCode" id="cb731"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb731-1"><a href="4.5-lorenz-curve-svylorenz.html#cb731-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> ftotval , cps_family_design)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-260-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb732"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb732-1"><a href="4.5-lorenz-curve-svylorenz.html#cb732-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> ftotval , cps_family_design)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-264-1.png" alt="" width="672" /></p>
 <pre><code>##          lorenz     SE
 ## L(0)   0.000000 0.0000
 ## L(0.1) 0.010217 0.0002
@@ -603,7 +603,7 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ## L(0.8) 0.501083 0.0022
 ## L(0.9) 0.664871 0.0027
 ## L(1)   1.000000 0.0000</code></pre>
-<div class="sourceCode" id="cb733"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb733-1"><a href="4.5-lorenz-curve-svylorenz.html#cb733-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> sex , cps_family_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb734"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb734-1"><a href="4.5-lorenz-curve-svylorenz.html#cb734-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> ftotval , <span class="sc">~</span> sex , cps_family_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <pre><code>##           sex L(0)      L(0.1)     L(0.2)     L(0.3)    L(0.4)    L(0.5)
 ## male     male    0 0.013010580 0.04273925 0.08482919 0.1396230 0.2076537
 ## female female    0 0.008151338 0.03302541 0.07077188 0.1210426 0.1847682
@@ -619,8 +619,8 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 </div>
 <div id="cps-asec-worker-earnings-10" class="section level4" number="4.5.2.3">
 <h4><span class="header-section-number">4.5.2.3</span> CPS-ASEC Worker Earnings</h4>
-<div class="sourceCode" id="cb735"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb735-1"><a href="4.5-lorenz-curve-svylorenz.html#cb735-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> pearnval , cps_ftfy_worker_design)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-261-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb736"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb736-1"><a href="4.5-lorenz-curve-svylorenz.html#cb736-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> pearnval , cps_ftfy_worker_design)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-265-1.png" alt="" width="672" /></p>
 <pre><code>##          lorenz     SE
 ## L(0)   0.000000 0.0000
 ## L(0.1) 0.023301 0.0002
@@ -633,7 +633,7 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ## L(0.8) 0.521016 0.0025
 ## L(0.9) 0.670788 0.0028
 ## L(1)   1.000000 0.0000</code></pre>
-<div class="sourceCode" id="cb737"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb737-1"><a href="4.5-lorenz-curve-svylorenz.html#cb737-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> pearnval , <span class="sc">~</span> sex , cps_ftfy_worker_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb738"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb738-1"><a href="4.5-lorenz-curve-svylorenz.html#cb738-1" tabindex="-1"></a><span class="fu">svyby</span>(<span class="sc">~</span> pearnval , <span class="sc">~</span> sex , cps_ftfy_worker_design , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
 <pre><code>##           sex L(0)     L(0.1)     L(0.2)    L(0.3)    L(0.4)    L(0.5)
 ## male     male    0 0.02260676 0.05964067 0.1065089 0.1628242 0.2286733
 ## female female    0 0.02507904 0.06552037 0.1157527 0.1755577 0.2457090
@@ -649,8 +649,8 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 </div>
 <div id="pnad-contínua-per-capita-income-10" class="section level4" number="4.5.2.4">
 <h4><span class="header-section-number">4.5.2.4</span> PNAD Contínua Per Capita Income</h4>
-<div class="sourceCode" id="cb739"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb739-1"><a href="4.5-lorenz-curve-svylorenz.html#cb739-1" tabindex="-1"></a><span class="fu">svylorenz</span>( <span class="sc">~</span> deflated_per_capita_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-262-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb740"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb740-1"><a href="4.5-lorenz-curve-svylorenz.html#cb740-1" tabindex="-1"></a><span class="fu">svylorenz</span>( <span class="sc">~</span> deflated_per_capita_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-266-1.png" alt="" width="672" /></p>
 <pre><code>##          lorenz     SE
 ## L(0)   0.000000 0.0000
 ## L(0.1) 0.010355 0.0002
@@ -663,14 +663,14 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ## L(0.8) 0.435482 0.0031
 ## L(0.9) 0.594365 0.0036
 ## L(1)   1.000000 0.0000</code></pre>
-<div class="sourceCode" id="cb741"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb741-1"><a href="4.5-lorenz-curve-svylorenz.html#cb741-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb741-2"><a href="4.5-lorenz-curve-svylorenz.html#cb741-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb741-3"><a href="4.5-lorenz-curve-svylorenz.html#cb741-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb741-4"><a href="4.5-lorenz-curve-svylorenz.html#cb741-4" tabindex="-1"></a>  pnadc_design ,</span>
-<span id="cb741-5"><a href="4.5-lorenz-curve-svylorenz.html#cb741-5" tabindex="-1"></a>  svylorenz ,</span>
-<span id="cb741-6"><a href="4.5-lorenz-curve-svylorenz.html#cb741-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb741-7"><a href="4.5-lorenz-curve-svylorenz.html#cb741-7" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span></span>
-<span id="cb741-8"><a href="4.5-lorenz-curve-svylorenz.html#cb741-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb742"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb742-1"><a href="4.5-lorenz-curve-svylorenz.html#cb742-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb742-2"><a href="4.5-lorenz-curve-svylorenz.html#cb742-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb742-3"><a href="4.5-lorenz-curve-svylorenz.html#cb742-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb742-4"><a href="4.5-lorenz-curve-svylorenz.html#cb742-4" tabindex="-1"></a>  pnadc_design ,</span>
+<span id="cb742-5"><a href="4.5-lorenz-curve-svylorenz.html#cb742-5" tabindex="-1"></a>  svylorenz ,</span>
+<span id="cb742-6"><a href="4.5-lorenz-curve-svylorenz.html#cb742-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb742-7"><a href="4.5-lorenz-curve-svylorenz.html#cb742-7" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span></span>
+<span id="cb742-8"><a href="4.5-lorenz-curve-svylorenz.html#cb742-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex L(0)     L(0.1)     L(0.2)     L(0.3)    L(0.4)    L(0.5)
 ## male     male    0 0.01041041 0.03432277 0.06873920 0.1130310 0.1691266
 ## female female    0 0.01030358 0.03436833 0.06914642 0.1136341 0.1701576
@@ -686,8 +686,8 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 </div>
 <div id="pnad-contínua-worker-earnings-10" class="section level4" number="4.5.2.5">
 <h4><span class="header-section-number">4.5.2.5</span> PNAD Contínua Worker Earnings</h4>
-<div class="sourceCode" id="cb743"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb743-1"><a href="4.5-lorenz-curve-svylorenz.html#cb743-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> deflated_labor_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-263-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb744"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb744-1"><a href="4.5-lorenz-curve-svylorenz.html#cb744-1" tabindex="-1"></a><span class="fu">svylorenz</span>(<span class="sc">~</span> deflated_labor_income , pnadc_design , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-267-1.png" alt="" width="672" /></p>
 <pre><code>##          lorenz     SE
 ## L(0)   0.000000 0.0000
 ## L(0.1) 0.013771 0.0002
@@ -700,14 +700,14 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ## L(0.8) 0.450783 0.0034
 ## L(0.9) 0.603040 0.0039
 ## L(1)   1.000000 0.0000</code></pre>
-<div class="sourceCode" id="cb745"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb745-1"><a href="4.5-lorenz-curve-svylorenz.html#cb745-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb745-2"><a href="4.5-lorenz-curve-svylorenz.html#cb745-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
-<span id="cb745-3"><a href="4.5-lorenz-curve-svylorenz.html#cb745-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb745-4"><a href="4.5-lorenz-curve-svylorenz.html#cb745-4" tabindex="-1"></a>  pnadc_design ,</span>
-<span id="cb745-5"><a href="4.5-lorenz-curve-svylorenz.html#cb745-5" tabindex="-1"></a>  svylorenz ,</span>
-<span id="cb745-6"><a href="4.5-lorenz-curve-svylorenz.html#cb745-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb745-7"><a href="4.5-lorenz-curve-svylorenz.html#cb745-7" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span></span>
-<span id="cb745-8"><a href="4.5-lorenz-curve-svylorenz.html#cb745-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb746"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb746-1"><a href="4.5-lorenz-curve-svylorenz.html#cb746-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb746-2"><a href="4.5-lorenz-curve-svylorenz.html#cb746-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
+<span id="cb746-3"><a href="4.5-lorenz-curve-svylorenz.html#cb746-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb746-4"><a href="4.5-lorenz-curve-svylorenz.html#cb746-4" tabindex="-1"></a>  pnadc_design ,</span>
+<span id="cb746-5"><a href="4.5-lorenz-curve-svylorenz.html#cb746-5" tabindex="-1"></a>  svylorenz ,</span>
+<span id="cb746-6"><a href="4.5-lorenz-curve-svylorenz.html#cb746-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb746-7"><a href="4.5-lorenz-curve-svylorenz.html#cb746-7" tabindex="-1"></a>  <span class="at">plot =</span> <span class="cn">FALSE</span></span>
+<span id="cb746-8"><a href="4.5-lorenz-curve-svylorenz.html#cb746-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex L(0)     L(0.1)     L(0.2)     L(0.3)    L(0.4)    L(0.5)
 ## male     male    0 0.01478015 0.04971012 0.09123382 0.1380415 0.1935919
 ## female female    0 0.01314052 0.04462733 0.09454324 0.1474964 0.2060079
@@ -723,70 +723,70 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 </div>
 <div id="scf-family-net-worth-10" class="section level4" number="4.5.2.6">
 <h4><span class="header-section-number">4.5.2.6</span> SCF Family Net Worth</h4>
-<div class="sourceCode" id="cb747"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb747-1"><a href="4.5-lorenz-curve-svylorenz.html#cb747-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svylorenz</span>(<span class="sc">~</span> networth, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb748"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb748-1"><a href="4.5-lorenz-curve-svylorenz.html#cb748-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svylorenz</span>(<span class="sc">~</span> networth, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svylorenz(~networth, plot = FALSE))
 ##       scf_MIcombine(with(scf_design, svylorenz(~networth, plot = FALSE)))
 ##              results           se
 ## L(0)    0.0000000000 0.0000000000
-## L(0.1) -0.0028734129 0.0003317225
-## L(0.2) -0.0022553736 0.0003521751
-## L(0.3)  0.0004460049 0.0004064248
-## L(0.4)  0.0079303398 0.0005754919
-## L(0.5)  0.0219997341 0.0009274517
-## L(0.6)  0.0456156257 0.0015512735
-## L(0.7)  0.0832923433 0.0025171564
-## L(0.8)  0.1464726450 0.0042766431
-## L(0.9)  0.2664552977 0.0090201535
+## L(0.1) -0.0020362802 0.0001966829
+## L(0.2) -0.0015982818 0.0002220796
+## L(0.3)  0.0008562252 0.0003188610
+## L(0.4)  0.0077365300 0.0005417809
+## L(0.5)  0.0213465818 0.0009098942
+## L(0.6)  0.0436221825 0.0015137161
+## L(0.7)  0.0809688781 0.0028112879
+## L(0.8)  0.1476076885 0.0047259066
+## L(0.9)  0.2793142896 0.0071236317
 ## L(1)    1.0000000000 0.0000000000</code></pre>
-<div class="sourceCode" id="cb749"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb749-1"><a href="4.5-lorenz-curve-svylorenz.html#cb749-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>(<span class="sc">~</span> networth, <span class="sc">~</span> hhsex , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb750"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb750-1"><a href="4.5-lorenz-curve-svylorenz.html#cb750-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>(<span class="sc">~</span> networth, <span class="sc">~</span> hhsex , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~networth, ~hhsex, svylorenz, plot = FALSE))
 ##       scf_MIcombine(with(scf_design, svyby(~networth, ~hhsex, svylorenz, 
 ##     plot = FALSE)))
 ##                     results           se
-## male:L(0)      0.0000000000 0.0000000000
-## female:L(0)    0.0000000000 0.0000000000
-## male:L(0.1)   -0.0014388990 0.0003105966
-## female:L(0.1) -0.0156915253 0.0021418263
-## male:L(0.2)   -0.0003156916 0.0003470718
-## female:L(0.2) -0.0160060633 0.0022679870
-## male:L(0.3)    0.0038653834 0.0004742894
-## female:L(0.3) -0.0144539779 0.0023506694
-## male:L(0.4)    0.0129279409 0.0007101786
-## female:L(0.4) -0.0094633182 0.0025455825
-## male:L(0.5)    0.0283871044 0.0011793642
-## female:L(0.5)  0.0051366417 0.0032232188
-## male:L(0.6)    0.0532819999 0.0020126038
-## female:L(0.6)  0.0336959667 0.0052755192
-## male:L(0.7)    0.0927320073 0.0033675075
-## female:L(0.7)  0.0854633293 0.0091126395
-## male:L(0.8)    0.1587244685 0.0058895857
-## female:L(0.8)  0.1741705589 0.0148817415
-## male:L(0.9)    0.2805041614 0.0107208810
-## female:L(0.9)  0.3181424720 0.0213043386
-## male:L(1)      1.0000000000 0.0000000000
-## female:L(1)    1.0000000000 0.0000000000</code></pre>
+## male:L(0)      0.000000e+00 0.0000000000
+## female:L(0)    0.000000e+00 0.0000000000
+## male:L(0.1)   -1.117085e-03 0.0001686958
+## female:L(0.1) -8.864530e-03 0.0012685324
+## male:L(0.2)    4.291147e-05 0.0002326909
+## female:L(0.2) -9.044354e-03 0.0013444795
+## male:L(0.3)    4.241041e-03 0.0003977754
+## female:L(0.3) -8.456000e-03 0.0013988563
+## male:L(0.4)    1.354039e-02 0.0007219629
+## female:L(0.4) -5.639233e-03 0.0015805754
+## male:L(0.5)    2.921204e-02 0.0011673473
+## female:L(0.5)  4.939843e-03 0.0024546553
+## male:L(0.6)    5.360589e-02 0.0020133309
+## female:L(0.6)  2.770057e-02 0.0039304141
+## male:L(0.7)    9.453525e-02 0.0036941079
+## female:L(0.7)  6.686062e-02 0.0066729997
+## male:L(0.8)    1.650110e-01 0.0054709875
+## female:L(0.8)  1.398265e-01 0.0119890626
+## male:L(0.9)    3.037013e-01 0.0078726375
+## female:L(0.9)  2.820669e-01 0.0196815650
+## male:L(1)      1.000000e+00 0.0000000000
+## female:L(1)    1.000000e+00 0.0000000000</code></pre>
 </div>
 <div id="scf-family-income-10" class="section level4" number="4.5.2.7">
 <h4><span class="header-section-number">4.5.2.7</span> SCF Family Income</h4>
-<div class="sourceCode" id="cb751"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb751-1"><a href="4.5-lorenz-curve-svylorenz.html#cb751-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svylorenz</span>(<span class="sc">~</span> income, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb752"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb752-1"><a href="4.5-lorenz-curve-svylorenz.html#cb752-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svylorenz</span>(<span class="sc">~</span> income, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svylorenz(~income, plot = FALSE))
 ##       scf_MIcombine(with(scf_design, svylorenz(~income, plot = FALSE)))
-##            results           se
-## L(0)   0.000000000 0.0000000000
-## L(0.1) 0.009149892 0.0003962855
-## L(0.2) 0.027057203 0.0009739769
-## L(0.3) 0.053251482 0.0017801215
-## L(0.4) 0.087721136 0.0028237652
-## L(0.5) 0.131979820 0.0041400465
-## L(0.6) 0.188512068 0.0057224925
-## L(0.7) 0.261121844 0.0076180016
-## L(0.8) 0.353912112 0.0098771597
-## L(0.9) 0.490308571 0.0130945459
-## L(1)   1.000000000 0.0000000000</code></pre>
-<div class="sourceCode" id="cb753"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb753-1"><a href="4.5-lorenz-curve-svylorenz.html#cb753-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>(<span class="sc">~</span> income, <span class="sc">~</span> hhsex , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
+##           results           se
+## L(0)   0.00000000 0.0000000000
+## L(0.1) 0.01062966 0.0003213103
+## L(0.2) 0.03102903 0.0008346810
+## L(0.3) 0.06061871 0.0014199869
+## L(0.4) 0.09952667 0.0020812421
+## L(0.5) 0.15005209 0.0029320732
+## L(0.6) 0.21389867 0.0038821283
+## L(0.7) 0.29450757 0.0048984920
+## L(0.8) 0.39845749 0.0060947938
+## L(0.9) 0.54145784 0.0075233950
+## L(1)   1.00000000 0.0000000000</code></pre>
+<div class="sourceCode" id="cb754"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb754-1"><a href="4.5-lorenz-curve-svylorenz.html#cb754-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(scf_design , <span class="fu">svyby</span>(<span class="sc">~</span> income, <span class="sc">~</span> hhsex , svylorenz, <span class="at">plot =</span> <span class="cn">FALSE</span>)))</span></code></pre></div>
 <pre><code>## Multiple imputation results:
 ##       with(scf_design, svyby(~income, ~hhsex, svylorenz, plot = FALSE))
 ##       scf_MIcombine(with(scf_design, svyby(~income, ~hhsex, svylorenz, 
@@ -794,24 +794,24 @@ L(p) = \frac{ \sum_{i \in S} w_i \cdot y_i \cdot \delta \{ y_i \le \widehat{Q}_p
 ##                  results           se
 ## male:L(0)     0.00000000 0.0000000000
 ## female:L(0)   0.00000000 0.0000000000
-## male:L(0.1)   0.00948675 0.0004726471
-## female:L(0.1) 0.01692949 0.0009243037
-## male:L(0.2)   0.02900880 0.0011814607
-## female:L(0.2) 0.04671699 0.0018049663
-## male:L(0.3)   0.05674917 0.0021028392
-## female:L(0.3) 0.08586459 0.0029703935
-## male:L(0.4)   0.09302095 0.0033111887
-## female:L(0.4) 0.13620491 0.0043963871
-## male:L(0.5)   0.13914162 0.0047701207
-## female:L(0.5) 0.19907819 0.0060951209
-## male:L(0.6)   0.19719993 0.0065432620
-## female:L(0.6) 0.27616636 0.0080723852
-## male:L(0.7)   0.26787270 0.0085423020
-## female:L(0.7) 0.36922890 0.0100822063
-## male:L(0.8)   0.35882343 0.0111241200
-## female:L(0.8) 0.48710887 0.0123136647
-## male:L(0.9)   0.49330923 0.0147548654
-## female:L(0.9) 0.64326768 0.0143913274
+## male:L(0.1)   0.01142259 0.0004754979
+## female:L(0.1) 0.01842585 0.0006939007
+## male:L(0.2)   0.03425277 0.0010357415
+## female:L(0.2) 0.04825567 0.0014434590
+## male:L(0.3)   0.06662721 0.0017121239
+## female:L(0.3) 0.08858578 0.0027624874
+## male:L(0.4)   0.10917207 0.0024984667
+## female:L(0.4) 0.14148187 0.0039665125
+## male:L(0.5)   0.16220127 0.0034310483
+## female:L(0.5) 0.20647197 0.0052008957
+## male:L(0.6)   0.22765985 0.0044794470
+## female:L(0.6) 0.28553436 0.0065841875
+## male:L(0.7)   0.30785457 0.0055933973
+## female:L(0.7) 0.38054919 0.0081113673
+## male:L(0.8)   0.40972688 0.0069345249
+## female:L(0.8) 0.50108698 0.0096938445
+## male:L(0.9)   0.54492293 0.0082658633
+## female:L(0.9) 0.66098112 0.0112884340
 ## male:L(1)     1.00000000 0.0000000000
 ## female:L(1)   1.00000000 0.0000000000</code></pre>
 </div>

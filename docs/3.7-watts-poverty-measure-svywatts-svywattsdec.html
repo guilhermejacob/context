@@ -297,12 +297,12 @@ div.csl-indent {
 <div class="col-sm-12">
 <div id="watts-poverty-measure-svywatts-svywattsdec" class="section level2" number="3.7">
 <h2><span class="header-section-number">3.7</span> Watts poverty measure (svywatts, svywattsdec)</h2>
-<div class="sourceCode" id="cb534"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb534-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-1" tabindex="-1"></a>✔️ time to exit poverty interpretation<span class="sc">:</span> watts score divided by a growth rate</span>
-<span id="cb534-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-2" tabindex="-1"></a>✔️ sensitive to intensity and inequality among the poor</span>
-<span id="cb534-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-3" tabindex="-1"></a>✔️ can be decomposed into interpretable measures</span>
-<span id="cb534-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-4" tabindex="-1"></a>❌ not defined <span class="cf">for</span> individuals with zero or negative incomes</span>
-<span id="cb534-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-5" tabindex="-1"></a>❌ interpretation is not very straightforward</span>
-<span id="cb534-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb534-6" tabindex="-1"></a>❌ less common than the FGT measures nowadays</span></code></pre></div>
+<div class="sourceCode" id="cb535"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb535-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-1" tabindex="-1"></a>✔️ time to exit poverty interpretation<span class="sc">:</span> watts score divided by a growth rate</span>
+<span id="cb535-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-2" tabindex="-1"></a>✔️ sensitive to intensity and inequality among the poor</span>
+<span id="cb535-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-3" tabindex="-1"></a>✔️ can be decomposed into interpretable measures</span>
+<span id="cb535-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-4" tabindex="-1"></a>❌ not defined <span class="cf">for</span> individuals with zero or negative incomes</span>
+<span id="cb535-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-5" tabindex="-1"></a>❌ interpretation is not very straightforward</span>
+<span id="cb535-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-6" tabindex="-1"></a>❌ less common than the FGT measures nowadays</span></code></pre></div>
 <p>The measure proposed in <span class="citation">Watts (<label for="tufte-mn-51" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-51" class="margin-toggle">1968<span class="marginnote">Watts, Harold W. 1968. <span>“An Economic Definition of Poverty.”</span> Discussion Papers 5. Institute For Research on Poverty. <a href="https://www.irp.wisc.edu/publications/dps/pdfs/dp568.pdf">https://www.irp.wisc.edu/publications/dps/pdfs/dp568.pdf</a>.</span>)</span> satisfies a number of desirable poverty measurement axioms and is known to be one of the first distribution-sensitive poverty measures, as noted by <span class="citation">Haughton and Khandker (<label for="tufte-mn-52" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-52" class="margin-toggle">2009<span class="marginnote">Haughton, Jonathan, and Shahidur Khandker. 2009. <em>Handbook on Poverty and Inequality</em>. World Bank Training Series. World Bank Publications. <a href="https://openknowledge.worldbank.org/bitstream/handle/10986/11985/9780821376133.pdf">https://openknowledge.worldbank.org/bitstream/handle/10986/11985/9780821376133.pdf</a>.</span>)</span>. It is defined as:</p>
 <p><span class="math display">\[
 Watts = \frac{1}{N} \sum_{i \in U} \log{ \bigg( \frac{y_i}{\theta} \bigg) \delta ( y_i \leqslant \theta) }.
@@ -329,294 +329,295 @@ T_\theta &amp;= \frac{Watts}{g} \\
 <h3><span class="header-section-number">3.7.1</span> Monte Carlo Simulation</h3>
 <p>To provide a example for our code, we proceed with a Monte Carlo experiment.
 Using the <code>eusilcP</code> data from the <code>simPop</code> package <span class="citation">(<label for="tufte-mn-56" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-56" class="margin-toggle">Templ et al. 2017<span class="marginnote">Templ, Matthias, Bernhard Meindl, Alexander Kowarik, and Olivier Dupriez. 2017. <span>“Simulation of Synthetic Complex Data: The <span>R</span> Package <span class="nocase">simPop</span>.”</span> <em>Journal of Statistical Software</em> 79 (10): 1–38. <a href="https://doi.org/10.18637/jss.v079.i10">https://doi.org/10.18637/jss.v079.i10</a>.</span>)</span>, we can compute the actual value of the Watts index for that population:</p>
-<div class="sourceCode" id="cb535"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb535-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-1" tabindex="-1"></a><span class="co"># load libraries</span></span>
-<span id="cb535-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-2" tabindex="-1"></a><span class="fu">library</span>(sampling)</span>
-<span id="cb535-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-3" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
-<span id="cb535-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-4" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
-<span id="cb535-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-5" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
-<span id="cb535-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-6" tabindex="-1"></a><span class="co"># load pseudo population data</span></span>
-<span id="cb535-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-7" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
-<span id="cb535-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-8" tabindex="-1"></a></span>
-<span id="cb535-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-9" tabindex="-1"></a><span class="co"># compute population value of the Watts index decomposition</span></span>
-<span id="cb535-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-10" tabindex="-1"></a>inc.pos <span class="ot">&lt;-</span> eusilcP<span class="sc">$</span>eqIncome[eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
-<span id="cb535-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-11" tabindex="-1"></a>(theta.pop <span class="ot">&lt;-</span></span>
-<span id="cb535-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb535-12" tabindex="-1"></a>    <span class="fu">mean</span>(<span class="fu">ifelse</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span>  inc.pos) , <span class="dv">0</span>) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb536"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb536-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-1" tabindex="-1"></a><span class="co"># load libraries</span></span>
+<span id="cb536-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-2" tabindex="-1"></a><span class="fu">library</span>(sampling)</span>
+<span id="cb536-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-3" tabindex="-1"></a><span class="fu">library</span>(survey)</span>
+<span id="cb536-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-4" tabindex="-1"></a><span class="fu">library</span>(convey)</span>
+<span id="cb536-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-5" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
+<span id="cb536-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-6" tabindex="-1"></a></span>
+<span id="cb536-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-7" tabindex="-1"></a><span class="co"># load pseudo population data</span></span>
+<span id="cb536-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-8" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
+<span id="cb536-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-9" tabindex="-1"></a></span>
+<span id="cb536-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-10" tabindex="-1"></a><span class="co"># compute population value of the Watts index decomposition</span></span>
+<span id="cb536-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-11" tabindex="-1"></a>inc.pos <span class="ot">&lt;-</span> eusilcP<span class="sc">$</span>eqIncome[eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb536-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-12" tabindex="-1"></a>(theta.pop <span class="ot">&lt;-</span></span>
+<span id="cb536-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb536-13" tabindex="-1"></a>    <span class="fu">mean</span>(<span class="fu">ifelse</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span>  inc.pos) , <span class="dv">0</span>) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span></code></pre></div>
 <pre><code>## [1] 0.05025374</code></pre>
 <p>Now, to study the distribution of the estimator under a particular sampling design, we select 5000 samples under one-stage cluster sampling of 100 households using the <code>cluster</code> function from the <code>sampling</code> package <span class="citation">(<label for="tufte-mn-57" class="margin-toggle">&#8853;</label><input type="checkbox" id="tufte-mn-57" class="margin-toggle">Tillé and Matei 2021<span class="marginnote">Tillé, Yves, and Alina Matei. 2021. <em>Sampling: Survey Sampling</em>. <a href="https://CRAN.R-project.org/package=sampling">https://CRAN.R-project.org/package=sampling</a>.</span>)</span>, and use the <code>svywatts</code> function to estimate the Watts index for each of those samples:</p>
-<div class="sourceCode" id="cb537"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb537-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-1" tabindex="-1"></a><span class="co"># define the number of monte carlo replicates</span></span>
-<span id="cb537-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-2" tabindex="-1"></a>mc.rep <span class="ot">&lt;-</span> <span class="dv">5000</span><span class="dt">L</span></span>
-<span id="cb537-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-3" tabindex="-1"></a></span>
-<span id="cb537-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-4" tabindex="-1"></a></span>
-<span id="cb537-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-5" tabindex="-1"></a><span class="co"># simulation function</span></span>
-<span id="cb537-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-6" tabindex="-1"></a>watts_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
-<span id="cb537-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-7" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
-<span id="cb537-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-8" tabindex="-1"></a>  </span>
-<span id="cb537-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-9" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
-<span id="cb537-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-10" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
-<span id="cb537-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-11" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
-<span id="cb537-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-12" tabindex="-1"></a>  </span>
-<span id="cb537-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-13" tabindex="-1"></a>  </span>
-<span id="cb537-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-14" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
-<span id="cb537-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-15" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
-<span id="cb537-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-16" tabindex="-1"></a>  </span>
-<span id="cb537-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-17" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
-<span id="cb537-18"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-18" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
-<span id="cb537-19"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-19" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
-<span id="cb537-20"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-20" tabindex="-1"></a>  </span>
-<span id="cb537-21"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-21" tabindex="-1"></a>  <span class="co"># select sample</span></span>
-<span id="cb537-22"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-22" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
-<span id="cb537-23"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-23" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
-<span id="cb537-24"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-24" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) ,] ,</span>
-<span id="cb537-25"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-25" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
-<span id="cb537-26"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-26" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
-<span id="cb537-27"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-27" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
-<span id="cb537-28"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-28" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
-<span id="cb537-29"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-29" tabindex="-1"></a>    )</span>
-<span id="cb537-30"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-30" tabindex="-1"></a>  </span>
-<span id="cb537-31"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-31" tabindex="-1"></a>  <span class="co"># collect data</span></span>
-<span id="cb537-32"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-32" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
-<span id="cb537-33"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-33" tabindex="-1"></a>  </span>
-<span id="cb537-34"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-34" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
-<span id="cb537-35"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-35" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
-<span id="cb537-36"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-36" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
-<span id="cb537-37"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-37" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
-<span id="cb537-38"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-38" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
-<span id="cb537-39"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-39" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
-<span id="cb537-40"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-40" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
-<span id="cb537-41"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-41" tabindex="-1"></a>    )</span>
-<span id="cb537-42"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-42" tabindex="-1"></a>  </span>
-<span id="cb537-43"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-43" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
-<span id="cb537-44"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-44" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
-<span id="cb537-45"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-45" tabindex="-1"></a>  </span>
-<span id="cb537-46"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-46" tabindex="-1"></a>  <span class="co"># filter positive incomes</span></span>
-<span id="cb537-47"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-47" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">subset</span>(this.desobj , eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb537-48"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-48" tabindex="-1"></a>  </span>
-<span id="cb537-49"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-49" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
-<span id="cb537-50"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-50" tabindex="-1"></a>  <span class="fu">svywatts</span>( <span class="sc">~</span> eqIncome , this.desobj , <span class="at">abs_thresh =</span> <span class="dv">10000</span>)</span>
-<span id="cb537-51"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-51" tabindex="-1"></a>  </span>
-<span id="cb537-52"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-52" tabindex="-1"></a>}</span>
-<span id="cb537-53"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-53" tabindex="-1"></a></span>
-<span id="cb537-54"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-54" tabindex="-1"></a><span class="co"># run replications</span></span>
-<span id="cb537-55"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-55" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb537-56"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-56" tabindex="-1"></a></span>
-<span id="cb537-57"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-57" tabindex="-1"></a>watts.estimate.list <span class="ot">&lt;-</span></span>
-<span id="cb537-58"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-58" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , watts_sim_fun)</span>
-<span id="cb537-59"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-59" tabindex="-1"></a></span>
-<span id="cb537-60"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb537-60" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
+<div class="sourceCode" id="cb538"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb538-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-1" tabindex="-1"></a><span class="co"># define the number of monte carlo replicates</span></span>
+<span id="cb538-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-2" tabindex="-1"></a>mc.rep <span class="ot">&lt;-</span> <span class="dv">5000</span><span class="dt">L</span></span>
+<span id="cb538-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-3" tabindex="-1"></a></span>
+<span id="cb538-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-4" tabindex="-1"></a></span>
+<span id="cb538-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-5" tabindex="-1"></a><span class="co"># simulation function</span></span>
+<span id="cb538-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-6" tabindex="-1"></a>watts_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
+<span id="cb538-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-7" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
+<span id="cb538-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-8" tabindex="-1"></a>  </span>
+<span id="cb538-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-9" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
+<span id="cb538-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-10" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
+<span id="cb538-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-11" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
+<span id="cb538-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-12" tabindex="-1"></a>  </span>
+<span id="cb538-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-13" tabindex="-1"></a>  </span>
+<span id="cb538-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-14" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
+<span id="cb538-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-15" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
+<span id="cb538-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-16" tabindex="-1"></a>  </span>
+<span id="cb538-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-17" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
+<span id="cb538-18"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-18" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
+<span id="cb538-19"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-19" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
+<span id="cb538-20"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-20" tabindex="-1"></a>  </span>
+<span id="cb538-21"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-21" tabindex="-1"></a>  <span class="co"># select sample</span></span>
+<span id="cb538-22"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-22" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
+<span id="cb538-23"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-23" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
+<span id="cb538-24"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-24" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) ,] ,</span>
+<span id="cb538-25"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-25" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
+<span id="cb538-26"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-26" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
+<span id="cb538-27"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-27" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
+<span id="cb538-28"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-28" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
+<span id="cb538-29"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-29" tabindex="-1"></a>    )</span>
+<span id="cb538-30"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-30" tabindex="-1"></a>  </span>
+<span id="cb538-31"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-31" tabindex="-1"></a>  <span class="co"># collect data</span></span>
+<span id="cb538-32"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-32" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
+<span id="cb538-33"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-33" tabindex="-1"></a>  </span>
+<span id="cb538-34"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-34" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
+<span id="cb538-35"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-35" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
+<span id="cb538-36"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-36" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
+<span id="cb538-37"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-37" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
+<span id="cb538-38"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-38" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
+<span id="cb538-39"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-39" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
+<span id="cb538-40"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-40" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
+<span id="cb538-41"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-41" tabindex="-1"></a>    )</span>
+<span id="cb538-42"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-42" tabindex="-1"></a>  </span>
+<span id="cb538-43"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-43" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
+<span id="cb538-44"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-44" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
+<span id="cb538-45"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-45" tabindex="-1"></a>  </span>
+<span id="cb538-46"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-46" tabindex="-1"></a>  <span class="co"># filter positive incomes</span></span>
+<span id="cb538-47"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-47" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">subset</span>(this.desobj , eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb538-48"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-48" tabindex="-1"></a>  </span>
+<span id="cb538-49"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-49" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
+<span id="cb538-50"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-50" tabindex="-1"></a>  <span class="fu">svywatts</span>( <span class="sc">~</span> eqIncome , this.desobj , <span class="at">abs_thresh =</span> <span class="dv">10000</span>)</span>
+<span id="cb538-51"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-51" tabindex="-1"></a>  </span>
+<span id="cb538-52"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-52" tabindex="-1"></a>}</span>
+<span id="cb538-53"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-53" tabindex="-1"></a></span>
+<span id="cb538-54"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-54" tabindex="-1"></a><span class="co"># run replications</span></span>
+<span id="cb538-55"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-55" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb538-56"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-56" tabindex="-1"></a></span>
+<span id="cb538-57"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-57" tabindex="-1"></a>watts.estimate.list <span class="ot">&lt;-</span></span>
+<span id="cb538-58"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-58" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , watts_sim_fun)</span>
+<span id="cb538-59"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-59" tabindex="-1"></a></span>
+<span id="cb538-60"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-60" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
 <p>Then, we evaluate the Percentage Relative Bias (PRB) of the Watts index estimator. Under this scenario, the PRB of the Watts index estimator is 0.3772%.</p>
-<div class="sourceCode" id="cb538"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb538-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index estimator</span></span>
-<span id="cb538-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
-<span id="cb538-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb538-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(watts.estimate.list , coef)))</span></code></pre></div>
+<div class="sourceCode" id="cb539"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb539-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb539-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index estimator</span></span>
+<span id="cb539-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb539-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
+<span id="cb539-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb539-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(watts.estimate.list , coef)))</span></code></pre></div>
 <pre><code>## [1] 0.05044329</code></pre>
-<div class="sourceCode" id="cb540"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb540-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb540-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
-<span id="cb540-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb540-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>) )</span></code></pre></div>
+<div class="sourceCode" id="cb541"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb541-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb541-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
+<span id="cb541-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb541-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>) )</span></code></pre></div>
 <pre><code>## [1] 0.377195</code></pre>
-<div class="sourceCode" id="cb542"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb542-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb542-1" tabindex="-1"></a><span class="fu">stopifnot</span>( <span class="fu">round</span>( percentage_relative_bias , <span class="dv">4</span> ) <span class="sc">==</span> <span class="fl">0.3772</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb543"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb543-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb543-1" tabindex="-1"></a><span class="fu">stopifnot</span>( <span class="fu">round</span>( percentage_relative_bias , <span class="dv">4</span> ) <span class="sc">==</span> <span class="fl">0.3772</span>)</span></code></pre></div>
 <p>For the variance estimator, we have:</p>
-<div class="sourceCode" id="cb543"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb543-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb543-1" tabindex="-1"></a><span class="co"># estimate the variance of the Watts index estimator</span></span>
-<span id="cb543-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb543-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
-<span id="cb543-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb543-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">sapply</span>(watts.estimate.list , coef)))</span></code></pre></div>
+<div class="sourceCode" id="cb544"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb544-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb544-1" tabindex="-1"></a><span class="co"># estimate the variance of the Watts index estimator</span></span>
+<span id="cb544-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb544-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
+<span id="cb544-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb544-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">sapply</span>(watts.estimate.list , coef)))</span></code></pre></div>
 <pre><code>## [1] 6.141434e-05</code></pre>
-<div class="sourceCode" id="cb545"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb545-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb545-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index variance estimator</span></span>
-<span id="cb545-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb545-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
-<span id="cb545-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb545-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(watts.estimate.list , vcov)))</span></code></pre></div>
+<div class="sourceCode" id="cb546"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb546-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb546-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index variance estimator</span></span>
+<span id="cb546-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb546-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
+<span id="cb546-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb546-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(watts.estimate.list , vcov)))</span></code></pre></div>
 <pre><code>## [1] 6.100902e-05</code></pre>
-<div class="sourceCode" id="cb547"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb547-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb547-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimator</span></span>
-<span id="cb547-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb547-2" tabindex="-1"></a>(percentage_relative_bias_variance <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb548"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb548-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb548-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimator</span></span>
+<span id="cb548-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb548-2" tabindex="-1"></a>(percentage_relative_bias_variance <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
 <pre><code>## [1] -0.6599717</code></pre>
-<div class="sourceCode" id="cb549"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb549-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb549-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(percentage_relative_bias_variance, <span class="dv">4</span>) <span class="sc">==</span> <span class="sc">-</span><span class="fl">0.6600</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb550"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb550-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb550-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">round</span>(percentage_relative_bias_variance, <span class="dv">4</span>) <span class="sc">==</span> <span class="sc">-</span><span class="fl">0.6600</span>)</span></code></pre></div>
 <p>Under this scenario, the PRB of the Watts index variance estimator is -0.6600%.</p>
 <p>Our simulations show that the Squared Bias of this estimator accounts for less than 0.1% of its Mean Squared Error:</p>
-<div class="sourceCode" id="cb550"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb550-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb550-1" tabindex="-1"></a>theta.bias2 <span class="ot">&lt;-</span> (theta.exp <span class="sc">-</span> theta.pop) <span class="sc">^</span> <span class="dv">2</span></span>
-<span id="cb550-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb550-2" tabindex="-1"></a>theta.mse <span class="ot">&lt;-</span> theta.bias2 <span class="sc">+</span> vartheta.popest</span>
-<span id="cb550-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb550-3" tabindex="-1"></a>(squared_bias_over_mse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.bias2 <span class="sc">/</span> theta.mse))</span></code></pre></div>
+<div class="sourceCode" id="cb551"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb551-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb551-1" tabindex="-1"></a>theta.bias2 <span class="ot">&lt;-</span> (theta.exp <span class="sc">-</span> theta.pop) <span class="sc">^</span> <span class="dv">2</span></span>
+<span id="cb551-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb551-2" tabindex="-1"></a>theta.mse <span class="ot">&lt;-</span> theta.bias2 <span class="sc">+</span> vartheta.popest</span>
+<span id="cb551-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb551-3" tabindex="-1"></a>(squared_bias_over_mse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.bias2 <span class="sc">/</span> theta.mse))</span></code></pre></div>
 <pre><code>## [1] 0.05847158</code></pre>
-<div class="sourceCode" id="cb552"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb552-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb552-1" tabindex="-1"></a><span class="fu">stopifnot</span>(squared_bias_over_mse <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb553"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb553-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-1" tabindex="-1"></a><span class="fu">stopifnot</span>(squared_bias_over_mse <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span></code></pre></div>
 <p>Next, we evaluate the Percentage Coverage Rate (PCR). In theory, under repeated sampling, the estimated 95% CIs should cover the population parameter approximately 95% of the time. We can evaluate that using:</p>
-<div class="sourceCode" id="cb553"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb553-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the Watts index</span></span>
-<span id="cb553-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
-<span id="cb553-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
-<span id="cb553-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-4" tabindex="-1"></a>  <span class="fu">sapply</span>(watts.estimate.list, <span class="cf">function</span>(this.stat)</span>
-<span id="cb553-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
-<span id="cb553-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
-<span id="cb553-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-7" tabindex="-1"></a></span>
-<span id="cb553-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
-<span id="cb553-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb553-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">mean</span>(est.coverage))</span></code></pre></div>
+<div class="sourceCode" id="cb554"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb554-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the Watts index</span></span>
+<span id="cb554-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
+<span id="cb554-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
+<span id="cb554-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-4" tabindex="-1"></a>  <span class="fu">sapply</span>(watts.estimate.list, <span class="cf">function</span>(this.stat)</span>
+<span id="cb554-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
+<span id="cb554-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
+<span id="cb554-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-7" tabindex="-1"></a></span>
+<span id="cb554-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
+<span id="cb554-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb554-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">mean</span>(est.coverage))</span></code></pre></div>
 <pre><code>## [1] 0.9268</code></pre>
-<div class="sourceCode" id="cb555"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb555-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb555-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(empirical_coverage  <span class="sc">-</span> <span class="fl">0.95</span>) <span class="sc">&lt;</span> <span class="fl">0.025</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb556"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb556-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(empirical_coverage  <span class="sc">-</span> <span class="fl">0.95</span>) <span class="sc">&lt;</span> <span class="fl">0.025</span>)</span></code></pre></div>
 <p>Our coverages are not too far from the nominal coverage level of 95%.</p>
 <p>For the Watts index decomposition, we start by computing the (true) population values of the components:</p>
-<div class="sourceCode" id="cb556"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb556-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-1" tabindex="-1"></a><span class="co"># compute population value of the Watts index decomposition</span></span>
-<span id="cb556-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-2" tabindex="-1"></a>inc.pos <span class="ot">&lt;-</span> eusilcP<span class="sc">$</span>eqIncome[eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
-<span id="cb556-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-3" tabindex="-1"></a>wdec1 <span class="ot">&lt;-</span></span>
-<span id="cb556-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-4" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">ifelse</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span>  inc.pos) , <span class="dv">0</span>) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb556-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-5" tabindex="-1"></a>wdec2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb556-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-6" tabindex="-1"></a>mu.poor <span class="ot">&lt;-</span> <span class="fu">mean</span>(inc.pos [inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span>])</span>
-<span id="cb556-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-7" tabindex="-1"></a>wdec3 <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span> mu.poor)</span>
-<span id="cb556-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-8" tabindex="-1"></a>wdec4 <span class="ot">&lt;-</span></span>
-<span id="cb556-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-9" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">mean</span>(<span class="fu">log</span>(inc.pos[inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span>] <span class="sc">/</span> mu.poor) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb556-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-10" tabindex="-1"></a>theta.pop <span class="ot">&lt;-</span></span>
-<span id="cb556-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-11" tabindex="-1"></a>  <span class="fu">c</span>(</span>
-<span id="cb556-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-12" tabindex="-1"></a>    <span class="st">&quot;watts&quot;</span> <span class="ot">=</span> wdec1 ,</span>
-<span id="cb556-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-13" tabindex="-1"></a>    <span class="st">&quot;fgt0&quot;</span> <span class="ot">=</span>  wdec2 ,</span>
-<span id="cb556-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-14" tabindex="-1"></a>    <span class="st">&quot;watts pov. gap ratio&quot;</span> <span class="ot">=</span> wdec3 ,</span>
-<span id="cb556-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-15" tabindex="-1"></a>    <span class="st">&quot;theil(poor)&quot;</span> <span class="ot">=</span>  wdec4</span>
-<span id="cb556-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-16" tabindex="-1"></a>  )</span>
-<span id="cb556-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb556-17" tabindex="-1"></a>theta.pop</span></code></pre></div>
+<div class="sourceCode" id="cb557"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb557-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-1" tabindex="-1"></a><span class="co"># compute population value of the Watts index decomposition</span></span>
+<span id="cb557-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-2" tabindex="-1"></a>inc.pos <span class="ot">&lt;-</span> eusilcP<span class="sc">$</span>eqIncome[eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
+<span id="cb557-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-3" tabindex="-1"></a>wdec1 <span class="ot">&lt;-</span></span>
+<span id="cb557-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-4" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">ifelse</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span>  inc.pos) , <span class="dv">0</span>) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb557-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-5" tabindex="-1"></a>wdec2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span> , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb557-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-6" tabindex="-1"></a>mu.poor <span class="ot">&lt;-</span> <span class="fu">mean</span>(inc.pos [inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span>])</span>
+<span id="cb557-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-7" tabindex="-1"></a>wdec3 <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">10000</span> <span class="sc">/</span> mu.poor)</span>
+<span id="cb557-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-8" tabindex="-1"></a>wdec4 <span class="ot">&lt;-</span></span>
+<span id="cb557-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-9" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">mean</span>(<span class="fu">log</span>(inc.pos[inc.pos <span class="sc">&lt;=</span> <span class="dv">10000</span>] <span class="sc">/</span> mu.poor) , <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb557-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-10" tabindex="-1"></a>theta.pop <span class="ot">&lt;-</span></span>
+<span id="cb557-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-11" tabindex="-1"></a>  <span class="fu">c</span>(</span>
+<span id="cb557-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-12" tabindex="-1"></a>    <span class="st">&quot;watts&quot;</span> <span class="ot">=</span> wdec1 ,</span>
+<span id="cb557-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-13" tabindex="-1"></a>    <span class="st">&quot;fgt0&quot;</span> <span class="ot">=</span>  wdec2 ,</span>
+<span id="cb557-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-14" tabindex="-1"></a>    <span class="st">&quot;watts pov. gap ratio&quot;</span> <span class="ot">=</span> wdec3 ,</span>
+<span id="cb557-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-15" tabindex="-1"></a>    <span class="st">&quot;theil(poor)&quot;</span> <span class="ot">=</span>  wdec4</span>
+<span id="cb557-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-16" tabindex="-1"></a>  )</span>
+<span id="cb557-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb557-17" tabindex="-1"></a>theta.pop</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##           0.05025374           0.11399096           0.33497664 
 ##          theil(poor) 
 ##           0.10588056</code></pre>
 <p>Then, using the same sampling strategy of the <code>svywatts</code>, we compute the <code>svywattsdec</code> for each sample:</p>
-<div class="sourceCode" id="cb558"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb558-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-1" tabindex="-1"></a><span class="co"># simulation function</span></span>
-<span id="cb558-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-2" tabindex="-1"></a>wattsdec_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
-<span id="cb558-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-3" tabindex="-1"></a>  </span>
-<span id="cb558-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
-<span id="cb558-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-5" tabindex="-1"></a>  </span>
-<span id="cb558-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-6" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
-<span id="cb558-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-7" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
-<span id="cb558-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-8" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
-<span id="cb558-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-9" tabindex="-1"></a>  </span>
-<span id="cb558-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-10" tabindex="-1"></a>  </span>
-<span id="cb558-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-11" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
-<span id="cb558-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-12" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
-<span id="cb558-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-13" tabindex="-1"></a>  </span>
-<span id="cb558-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-14" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
-<span id="cb558-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-15" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
-<span id="cb558-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-16" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
-<span id="cb558-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-17" tabindex="-1"></a>  </span>
-<span id="cb558-18"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-18" tabindex="-1"></a>  <span class="co"># select sample</span></span>
-<span id="cb558-19"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-19" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
-<span id="cb558-20"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-20" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
-<span id="cb558-21"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-21" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) , ] ,</span>
-<span id="cb558-22"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-22" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
-<span id="cb558-23"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-23" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
-<span id="cb558-24"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-24" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
-<span id="cb558-25"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-25" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
-<span id="cb558-26"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-26" tabindex="-1"></a>    )</span>
-<span id="cb558-27"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-27" tabindex="-1"></a>  </span>
-<span id="cb558-28"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-28" tabindex="-1"></a>  <span class="co"># collect data</span></span>
-<span id="cb558-29"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-29" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
-<span id="cb558-30"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-30" tabindex="-1"></a>  </span>
-<span id="cb558-31"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-31" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
-<span id="cb558-32"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-32" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
-<span id="cb558-33"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-33" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
-<span id="cb558-34"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-34" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
-<span id="cb558-35"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-35" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
-<span id="cb558-36"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-36" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
-<span id="cb558-37"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-37" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
-<span id="cb558-38"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-38" tabindex="-1"></a>    )</span>
-<span id="cb558-39"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-39" tabindex="-1"></a>  </span>
-<span id="cb558-40"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-40" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
-<span id="cb558-41"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-41" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
-<span id="cb558-42"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-42" tabindex="-1"></a>  </span>
-<span id="cb558-43"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-43" tabindex="-1"></a>  <span class="co"># filter positive incomes</span></span>
-<span id="cb558-44"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-44" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">subset</span>(this.desobj , eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb558-45"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-45" tabindex="-1"></a>  </span>
-<span id="cb558-46"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-46" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
-<span id="cb558-47"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-47" tabindex="-1"></a>  <span class="fu">svywattsdec</span>(<span class="sc">~</span> eqIncome , this.desobj , <span class="at">abs_thresh =</span> <span class="dv">10000</span>)</span>
-<span id="cb558-48"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-48" tabindex="-1"></a>  </span>
-<span id="cb558-49"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-49" tabindex="-1"></a>}</span>
-<span id="cb558-50"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-50" tabindex="-1"></a></span>
-<span id="cb558-51"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-51" tabindex="-1"></a><span class="co"># run replications</span></span>
-<span id="cb558-52"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-52" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb558-53"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-53" tabindex="-1"></a></span>
-<span id="cb558-54"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-54" tabindex="-1"></a>wattsdec.estimate.list <span class="ot">&lt;-</span></span>
-<span id="cb558-55"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-55" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , wattsdec_sim_fun)</span>
-<span id="cb558-56"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-56" tabindex="-1"></a></span>
-<span id="cb558-57"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb558-57" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
+<div class="sourceCode" id="cb559"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb559-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-1" tabindex="-1"></a><span class="co"># simulation function</span></span>
+<span id="cb559-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-2" tabindex="-1"></a>wattsdec_sim_fun <span class="ot">&lt;-</span> <span class="cf">function</span>(this.iter) {</span>
+<span id="cb559-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-3" tabindex="-1"></a>  </span>
+<span id="cb559-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-4" tabindex="-1"></a>  <span class="fu">set.seed</span>(this.iter)</span>
+<span id="cb559-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-5" tabindex="-1"></a>  </span>
+<span id="cb559-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-6" tabindex="-1"></a>  <span class="fu">library</span>(survey)</span>
+<span id="cb559-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-7" tabindex="-1"></a>  <span class="fu">library</span>(convey)</span>
+<span id="cb559-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-8" tabindex="-1"></a>  <span class="fu">library</span>(sampling)</span>
+<span id="cb559-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-9" tabindex="-1"></a>  </span>
+<span id="cb559-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-10" tabindex="-1"></a>  </span>
+<span id="cb559-11"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-11" tabindex="-1"></a>  <span class="co"># load pseudo population data</span></span>
+<span id="cb559-12"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-12" tabindex="-1"></a>  <span class="fu">data</span>(<span class="st">&quot;eusilcP&quot;</span> , <span class="at">package =</span> <span class="st">&quot;simPop&quot;</span>)</span>
+<span id="cb559-13"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-13" tabindex="-1"></a>  </span>
+<span id="cb559-14"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-14" tabindex="-1"></a>  <span class="co"># compute size-like variable for PPS sampling design</span></span>
+<span id="cb559-15"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-15" tabindex="-1"></a>  eusilcP<span class="sc">$</span>aux <span class="ot">&lt;-</span></span>
+<span id="cb559-16"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-16" tabindex="-1"></a>    <span class="fu">log</span>(<span class="fu">ifelse</span>(eusilcP<span class="sc">$</span>eqIncome <span class="sc">&gt;=</span> <span class="dv">1000</span> , eusilcP<span class="sc">$</span>eqIncome , <span class="dv">1000</span>))</span>
+<span id="cb559-17"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-17" tabindex="-1"></a>  </span>
+<span id="cb559-18"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-18" tabindex="-1"></a>  <span class="co"># select sample</span></span>
+<span id="cb559-19"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-19" tabindex="-1"></a>  tt <span class="ot">&lt;-</span></span>
+<span id="cb559-20"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-20" tabindex="-1"></a>    sampling<span class="sc">::</span><span class="fu">cluster</span>(</span>
+<span id="cb559-21"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-21" tabindex="-1"></a>      <span class="at">data =</span> eusilcP[<span class="fu">sample.int</span>(<span class="fu">nrow</span>(eusilcP) , <span class="fu">nrow</span>(eusilcP) , <span class="at">replace =</span> <span class="cn">FALSE</span>) , ] ,</span>
+<span id="cb559-22"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-22" tabindex="-1"></a>      <span class="at">clustername =</span> <span class="st">&quot;hid&quot;</span> ,</span>
+<span id="cb559-23"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-23" tabindex="-1"></a>      <span class="at">size =</span> <span class="dv">1000</span><span class="dt">L</span> ,</span>
+<span id="cb559-24"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-24" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;systematic&quot;</span> ,</span>
+<span id="cb559-25"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-25" tabindex="-1"></a>      <span class="at">pik =</span> eusilcP<span class="sc">$</span>aux</span>
+<span id="cb559-26"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-26" tabindex="-1"></a>    )</span>
+<span id="cb559-27"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-27" tabindex="-1"></a>  </span>
+<span id="cb559-28"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-28" tabindex="-1"></a>  <span class="co"># collect data</span></span>
+<span id="cb559-29"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-29" tabindex="-1"></a>  this.sample <span class="ot">&lt;-</span> <span class="fu">getdata</span>(eusilcP , tt)</span>
+<span id="cb559-30"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-30" tabindex="-1"></a>  </span>
+<span id="cb559-31"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-31" tabindex="-1"></a>  <span class="co"># create survey design object</span></span>
+<span id="cb559-32"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-32" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span></span>
+<span id="cb559-33"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-33" tabindex="-1"></a>    <span class="fu">svydesign</span>(</span>
+<span id="cb559-34"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-34" tabindex="-1"></a>      <span class="at">ids =</span> <span class="sc">~</span> hid ,</span>
+<span id="cb559-35"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-35" tabindex="-1"></a>      <span class="at">probs =</span> <span class="sc">~</span> Prob ,</span>
+<span id="cb559-36"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-36" tabindex="-1"></a>      <span class="at">data =</span> this.sample ,</span>
+<span id="cb559-37"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-37" tabindex="-1"></a>      <span class="at">nest =</span> <span class="cn">FALSE</span></span>
+<span id="cb559-38"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-38" tabindex="-1"></a>    )</span>
+<span id="cb559-39"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-39" tabindex="-1"></a>  </span>
+<span id="cb559-40"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-40" tabindex="-1"></a>  <span class="co"># prepare for convey functions</span></span>
+<span id="cb559-41"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-41" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">convey_prep</span>(this.desobj)</span>
+<span id="cb559-42"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-42" tabindex="-1"></a>  </span>
+<span id="cb559-43"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-43" tabindex="-1"></a>  <span class="co"># filter positive incomes</span></span>
+<span id="cb559-44"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-44" tabindex="-1"></a>  this.desobj <span class="ot">&lt;-</span> <span class="fu">subset</span>(this.desobj , eqIncome <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb559-45"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-45" tabindex="-1"></a>  </span>
+<span id="cb559-46"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-46" tabindex="-1"></a>  <span class="co"># compute estimates</span></span>
+<span id="cb559-47"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-47" tabindex="-1"></a>  <span class="fu">svywattsdec</span>(<span class="sc">~</span> eqIncome , this.desobj , <span class="at">abs_thresh =</span> <span class="dv">10000</span>)</span>
+<span id="cb559-48"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-48" tabindex="-1"></a>  </span>
+<span id="cb559-49"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-49" tabindex="-1"></a>}</span>
+<span id="cb559-50"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-50" tabindex="-1"></a></span>
+<span id="cb559-51"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-51" tabindex="-1"></a><span class="co"># run replications</span></span>
+<span id="cb559-52"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-52" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="fu">detectCores</span>() <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb559-53"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-53" tabindex="-1"></a></span>
+<span id="cb559-54"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-54" tabindex="-1"></a>wattsdec.estimate.list <span class="ot">&lt;-</span></span>
+<span id="cb559-55"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-55" tabindex="-1"></a>  <span class="fu">clusterApply</span>(cl, <span class="fu">seq_len</span>(mc.rep) , wattsdec_sim_fun)</span>
+<span id="cb559-56"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-56" tabindex="-1"></a></span>
+<span id="cb559-57"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-57" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div>
 <p>The PRB of each component is estimated using the code below. Notice that PRBs are relatively small, with absolute values below 1%, with the largest bias in the Theil index component.</p>
-<div class="sourceCode" id="cb559"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb559-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-1" tabindex="-1"></a><span class="co"># repeat true population values</span></span>
-<span id="cb559-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb559-2" tabindex="-1"></a>(theta.pop)</span></code></pre></div>
+<div class="sourceCode" id="cb560"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb560-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb560-1" tabindex="-1"></a><span class="co"># repeat true population values</span></span>
+<span id="cb560-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb560-2" tabindex="-1"></a>(theta.pop)</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##           0.05025374           0.11399096           0.33497664 
 ##          theil(poor) 
 ##           0.10588056</code></pre>
-<div class="sourceCode" id="cb561"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb561-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb561-1" tabindex="-1"></a><span class="co"># estimate the expected values of the components estimators</span></span>
-<span id="cb561-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb561-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
-<span id="cb561-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb561-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(wattsdec.estimate.list , coef)))</span></code></pre></div>
+<div class="sourceCode" id="cb562"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb562-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb562-1" tabindex="-1"></a><span class="co"># estimate the expected values of the components estimators</span></span>
+<span id="cb562-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb562-2" tabindex="-1"></a><span class="co"># using the average of the estimates</span></span>
+<span id="cb562-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb562-3" tabindex="-1"></a>(theta.exp <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(wattsdec.estimate.list , coef)))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##           0.05044329           0.11418992           0.33584759 
 ##          theil(poor) 
 ##           0.10584416</code></pre>
-<div class="sourceCode" id="cb563"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb563-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb563-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
-<span id="cb563-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb563-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb564"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb564-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb564-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias</span></span>
+<span id="cb564-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb564-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.exp <span class="sc">/</span> theta.pop <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##           0.37719501           0.17453750           0.26000223 
 ##          theil(poor) 
 ##          -0.03437576</code></pre>
-<div class="sourceCode" id="cb565"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb565-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb565-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(percentage_relative_bias) <span class="sc">&lt;</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb566"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb566-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(percentage_relative_bias) <span class="sc">&lt;</span> <span class="dv">1</span>)</span></code></pre></div>
 <p>For the variance estimators, we estimate the PRB using the code below.
 Note that the bias of the variance estimators is still relatively small, with absolute value of the Watts variance estimator’s PRB below 1% and all four components variance estimators below 5%.</p>
-<div class="sourceCode" id="cb566"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb566-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-1" tabindex="-1"></a><span class="co"># estimate the variance of the components estimators</span></span>
-<span id="cb566-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
-<span id="cb566-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span></span>
-<span id="cb566-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-4" tabindex="-1"></a>   <span class="fu">diag</span>(<span class="fu">var</span>(<span class="fu">t</span>(</span>
-<span id="cb566-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-5" tabindex="-1"></a>     <span class="fu">sapply</span>(wattsdec.estimate.list , coef)</span>
-<span id="cb566-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb566-6" tabindex="-1"></a>   ))))</span></code></pre></div>
+<div class="sourceCode" id="cb567"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb567-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-1" tabindex="-1"></a><span class="co"># estimate the variance of the components estimators</span></span>
+<span id="cb567-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-2" tabindex="-1"></a><span class="co"># using the empirical variance of the estimates</span></span>
+<span id="cb567-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-3" tabindex="-1"></a>(vartheta.popest <span class="ot">&lt;-</span></span>
+<span id="cb567-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-4" tabindex="-1"></a>   <span class="fu">diag</span>(<span class="fu">var</span>(<span class="fu">t</span>(</span>
+<span id="cb567-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-5" tabindex="-1"></a>     <span class="fu">sapply</span>(wattsdec.estimate.list , coef)</span>
+<span id="cb567-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb567-6" tabindex="-1"></a>   ))))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##         6.141434e-05         1.015260e-04         9.241259e-04 
 ##          theil(poor) 
 ##         1.108525e-03</code></pre>
-<div class="sourceCode" id="cb568"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb568-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index variance estimator</span></span>
-<span id="cb568-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
-<span id="cb568-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span></span>
-<span id="cb568-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-4" tabindex="-1"></a>    <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(wattsdec.estimate.list , <span class="cf">function</span>(z)</span>
-<span id="cb568-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-5" tabindex="-1"></a>      <span class="fu">diag</span>(<span class="fu">vcov</span>(</span>
-<span id="cb568-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-6" tabindex="-1"></a>        z</span>
-<span id="cb568-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb568-7" tabindex="-1"></a>      )))))</span></code></pre></div>
+<div class="sourceCode" id="cb569"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb569-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-1" tabindex="-1"></a><span class="co"># estimate the expected value of the Watts index variance estimator</span></span>
+<span id="cb569-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-2" tabindex="-1"></a><span class="co"># using the (estimated) expected value of the variance estimates</span></span>
+<span id="cb569-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-3" tabindex="-1"></a>(vartheta.exp <span class="ot">&lt;-</span></span>
+<span id="cb569-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-4" tabindex="-1"></a>    <span class="fu">rowMeans</span>(<span class="fu">sapply</span>(wattsdec.estimate.list , <span class="cf">function</span>(z)</span>
+<span id="cb569-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-5" tabindex="-1"></a>      <span class="fu">diag</span>(<span class="fu">vcov</span>(</span>
+<span id="cb569-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-6" tabindex="-1"></a>        z</span>
+<span id="cb569-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb569-7" tabindex="-1"></a>      )))))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##         6.100902e-05         1.013968e-04         9.613831e-04 
 ##          theil(poor) 
 ##         1.070018e-03</code></pre>
-<div class="sourceCode" id="cb570"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb570-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb570-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimators</span></span>
-<span id="cb570-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb570-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span></span>
-<span id="cb570-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb570-3" tabindex="-1"></a>    <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb571"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb571-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb571-1" tabindex="-1"></a><span class="co"># estimate the percentage relative bias of the variance estimators</span></span>
+<span id="cb571-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb571-2" tabindex="-1"></a>(percentage_relative_bias <span class="ot">&lt;-</span></span>
+<span id="cb571-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb571-3" tabindex="-1"></a>    <span class="dv">100</span> <span class="sc">*</span>  (vartheta.exp <span class="sc">/</span> vartheta.popest <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##           -0.6599717           -0.1273107            4.0316155 
 ##          theil(poor) 
 ##           -3.4736907</code></pre>
-<div class="sourceCode" id="cb572"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb572-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb572-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(percentage_relative_bias[<span class="dv">1</span>]) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> <span class="fu">all</span>(<span class="fu">abs</span>(percentage_relative_bias) <span class="sc">&lt;</span> <span class="dv">5</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb573"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb573-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb573-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(percentage_relative_bias[<span class="dv">1</span>]) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">&amp;</span> <span class="fu">all</span>(<span class="fu">abs</span>(percentage_relative_bias) <span class="sc">&lt;</span> <span class="dv">5</span>))</span></code></pre></div>
 <p>Regarding the MSE, the squared bias accounts for less than 0.1% of the MSE.
 This means that, with a good estimate of the variance, we should be able to have a good approximation for the MSE.</p>
-<div class="sourceCode" id="cb573"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb573-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb573-1" tabindex="-1"></a><span class="co"># estimate MSE</span></span>
-<span id="cb573-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb573-2" tabindex="-1"></a>theta.bias2 <span class="ot">&lt;-</span> (theta.exp <span class="sc">-</span> theta.pop) <span class="sc">^</span> <span class="dv">2</span></span>
-<span id="cb573-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb573-3" tabindex="-1"></a>(theta.mse <span class="ot">&lt;-</span> theta.bias2 <span class="sc">+</span> vartheta.popest)</span></code></pre></div>
+<div class="sourceCode" id="cb574"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb574-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb574-1" tabindex="-1"></a><span class="co"># estimate MSE</span></span>
+<span id="cb574-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb574-2" tabindex="-1"></a>theta.bias2 <span class="ot">&lt;-</span> (theta.exp <span class="sc">-</span> theta.pop) <span class="sc">^</span> <span class="dv">2</span></span>
+<span id="cb574-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb574-3" tabindex="-1"></a>(theta.mse <span class="ot">&lt;-</span> theta.bias2 <span class="sc">+</span> vartheta.popest)</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##         6.145027e-05         1.015656e-04         9.248844e-04 
 ##          theil(poor) 
 ##         1.108526e-03</code></pre>
-<div class="sourceCode" id="cb575"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb575-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb575-1" tabindex="-1"></a><span class="co"># squared bias component of the MSE</span></span>
-<span id="cb575-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb575-2" tabindex="-1"></a>(squared_bias_over_mse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.bias2 <span class="sc">/</span> theta.mse))</span></code></pre></div>
+<div class="sourceCode" id="cb576"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb576-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb576-1" tabindex="-1"></a><span class="co"># squared bias component of the MSE</span></span>
+<span id="cb576-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb576-2" tabindex="-1"></a>(squared_bias_over_mse <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> (theta.bias2 <span class="sc">/</span> theta.mse))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##         0.0584715789         0.0389737000         0.0820154610 
 ##          theil(poor) 
 ##         0.0001195063</code></pre>
-<div class="sourceCode" id="cb577"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb577-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb577-1" tabindex="-1"></a><span class="fu">stopifnot</span>(squared_bias_over_mse <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb578"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb578-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-1" tabindex="-1"></a><span class="fu">stopifnot</span>(squared_bias_over_mse <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span></code></pre></div>
 <p>However, the CIs based on the normal approximation might not work very well for some components. The code below shows that coverage rate for the Theil index component differs significantly from the 95% nominal coverage rate.</p>
-<div class="sourceCode" id="cb578"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb578-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the Watts index</span></span>
-<span id="cb578-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
-<span id="cb578-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
-<span id="cb578-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-4" tabindex="-1"></a>  <span class="fu">sapply</span>(wattsdec.estimate.list, <span class="cf">function</span>(this.stat)</span>
-<span id="cb578-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
-<span id="cb578-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
-<span id="cb578-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-7" tabindex="-1"></a></span>
-<span id="cb578-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
-<span id="cb578-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb578-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(est.coverage))</span></code></pre></div>
+<div class="sourceCode" id="cb579"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb579-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-1" tabindex="-1"></a><span class="co"># estimate confidence intervals of the Watts index</span></span>
+<span id="cb579-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-2" tabindex="-1"></a><span class="co"># for each of the samples</span></span>
+<span id="cb579-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-3" tabindex="-1"></a>est.coverage <span class="ot">&lt;-</span></span>
+<span id="cb579-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-4" tabindex="-1"></a>  <span class="fu">sapply</span>(wattsdec.estimate.list, <span class="cf">function</span>(this.stat)</span>
+<span id="cb579-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-5" tabindex="-1"></a>    <span class="fu">confint</span>(this.stat)[, <span class="dv">1</span>] <span class="sc">&lt;=</span> theta.pop <span class="sc">&amp;</span></span>
+<span id="cb579-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-6" tabindex="-1"></a>      <span class="fu">confint</span>(this.stat)[, <span class="dv">2</span>] <span class="sc">&gt;=</span> theta.pop)</span>
+<span id="cb579-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-7" tabindex="-1"></a></span>
+<span id="cb579-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-8" tabindex="-1"></a><span class="co"># evaluate empirical coverage</span></span>
+<span id="cb579-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb579-9" tabindex="-1"></a>(empirical_coverage <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(est.coverage))</span></code></pre></div>
 <pre><code>##                watts                 fgt0 watts pov. gap ratio 
 ##               0.9268               0.9494               0.9476 
 ##          theil(poor) 
 ##               0.8452</code></pre>
-<div class="sourceCode" id="cb580"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb580-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb580-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(empirical_coverage <span class="sc">-</span> <span class="fl">0.95</span>) <span class="sc">&lt;</span> <span class="fl">0.15</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb581"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb581-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(empirical_coverage <span class="sc">-</span> <span class="fl">0.95</span>) <span class="sc">&lt;</span> <span class="fl">0.15</span>)</span></code></pre></div>
 <p>One of the reasons for this is that the sample might not be large enough for the CLT to hold. The distribution of the estimator shows substantial asymmetry, which is a problem for the normal approximation.</p>
-<div class="sourceCode" id="cb581"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb581-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-1" tabindex="-1"></a><span class="fu">hist</span>(</span>
-<span id="cb581-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-2" tabindex="-1"></a>  <span class="fu">sapply</span>(wattsdec.estimate.list , coef)[<span class="dv">4</span>, ] ,</span>
-<span id="cb581-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-3" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">&quot;Histogram of Theil component estimator&quot;</span> ,</span>
-<span id="cb581-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-4" tabindex="-1"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">30</span>) ,</span>
-<span id="cb581-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-5" tabindex="-1"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span> , <span class="dv">1500</span>) ,</span>
-<span id="cb581-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-6" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&quot;Estimate&quot;</span></span>
-<span id="cb581-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb581-7" tabindex="-1"></a>)</span></code></pre></div>
-<p><img src="context_files/figure-html/unnamed-chunk-226-1.png" alt="" width="672"  /></p>
+<div class="sourceCode" id="cb582"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb582-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-1" tabindex="-1"></a><span class="fu">hist</span>(</span>
+<span id="cb582-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-2" tabindex="-1"></a>  <span class="fu">sapply</span>(wattsdec.estimate.list , coef)[<span class="dv">4</span>, ] ,</span>
+<span id="cb582-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-3" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">&quot;Histogram of Theil component estimator&quot;</span> ,</span>
+<span id="cb582-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-4" tabindex="-1"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">30</span>) ,</span>
+<span id="cb582-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-5" tabindex="-1"></a>  <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span> , <span class="dv">1500</span>) ,</span>
+<span id="cb582-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-6" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&quot;Estimate&quot;</span></span>
+<span id="cb582-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-7" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="context_files/figure-html/unnamed-chunk-230-1.png" alt="" width="672" /></p>
 <p>For additional usage examples of <code>svywatts</code> and <code>svywattsdec</code>, type <code>?convey::svywatts</code> or <code>?convey::svywattsdec</code> in the <code>R</code> console.</p>
 </div>
 <div id="real-world-examples-7" class="section level3" number="3.7.2">
@@ -625,132 +626,132 @@ This means that, with a good estimate of the variance, we should be able to have
 <p>To understand the construction of each survey design object and respective variables of interest, please refer to <a href="https://www.convey-r.org/1.4-current-population-survey---annual-social-and-economic-supplement-cps-asec.html">section 1.4</a> for CPS-ASEC, <a href="https://www.convey-r.org/1.5-pesquisa-nacional-por-amostra-de-domic%C3%ADlios-cont%C3%ADnua-pnad-cont%C3%ADnua.html">section 1.5</a> for PNAD Contínua, and <a href="https://www.convey-r.org/1.6-survey-of-consumer-finances-scf.html">section 1.6</a> for SCF.</p>
 <div id="cps-asec-household-income-7" class="section level4" number="3.7.2.1">
 <h4><span class="header-section-number">3.7.2.1</span> CPS-ASEC Household Income</h4>
-<div class="sourceCode" id="cb582"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb582-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb582-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
-<span id="cb582-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-3" tabindex="-1"></a>  <span class="sc">~</span> htotval ,</span>
-<span id="cb582-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_household_design , htotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb582-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb582-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb582-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb582-7" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb583"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb583-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb583-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
+<span id="cb583-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-3" tabindex="-1"></a>  <span class="sc">~</span> htotval ,</span>
+<span id="cb583-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_household_design , htotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb583-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb583-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb583-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb583-7" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           watts     SE
 ## htotval 0.26073 0.0039</code></pre>
-<div class="sourceCode" id="cb584"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb584-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb584-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-2" tabindex="-1"></a>  <span class="sc">~</span> htotval ,</span>
-<span id="cb584-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb584-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_household_design , htotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb584-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-5" tabindex="-1"></a>  svywatts ,</span>
-<span id="cb584-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb584-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb584-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb584-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb585"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb585-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb585-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-2" tabindex="-1"></a>  <span class="sc">~</span> htotval ,</span>
+<span id="cb585-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb585-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_household_design , htotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb585-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-5" tabindex="-1"></a>  svywatts ,</span>
+<span id="cb585-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb585-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb585-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb585-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex   htotval  se.htotval
 ## male     male 0.2106960 0.004981898
 ## female female 0.3114605 0.005625188</code></pre>
 </div>
 <div id="cps-asec-family-income-7" class="section level4" number="3.7.2.2">
 <h4><span class="header-section-number">3.7.2.2</span> CPS-ASEC Family Income</h4>
-<div class="sourceCode" id="cb586"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb586-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb586-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
-<span id="cb586-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-3" tabindex="-1"></a>  <span class="sc">~</span> ftotval ,</span>
-<span id="cb586-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_family_design , ftotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb586-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb586-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb586-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb586-7" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb587"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb587-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb587-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
+<span id="cb587-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-3" tabindex="-1"></a>  <span class="sc">~</span> ftotval ,</span>
+<span id="cb587-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_family_design , ftotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb587-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb587-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb587-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb587-7" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           watts     SE
 ## ftotval 0.21674 0.0042</code></pre>
-<div class="sourceCode" id="cb588"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb588-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb588-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-2" tabindex="-1"></a>  <span class="sc">~</span> ftotval ,</span>
-<span id="cb588-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb588-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_family_design , ftotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb588-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-5" tabindex="-1"></a>  svywatts ,</span>
-<span id="cb588-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb588-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb588-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb588-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb589"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb589-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb589-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-2" tabindex="-1"></a>  <span class="sc">~</span> ftotval ,</span>
+<span id="cb589-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb589-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_family_design , ftotval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb589-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-5" tabindex="-1"></a>  svywatts ,</span>
+<span id="cb589-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb589-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb589-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb589-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex   ftotval  se.ftotval
 ## male     male 0.1654803 0.005194409
 ## female female 0.2715401 0.006634637</code></pre>
 </div>
 <div id="cps-asec-worker-earnings-7" class="section level4" number="3.7.2.3">
 <h4><span class="header-section-number">3.7.2.3</span> CPS-ASEC Worker Earnings</h4>
-<div class="sourceCode" id="cb590"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb590-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb590-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
-<span id="cb590-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-3" tabindex="-1"></a>  <span class="sc">~</span> pearnval ,</span>
-<span id="cb590-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_ftfy_worker_design , pearnval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb590-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb590-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb590-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb590-7" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb591"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb591-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb591-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
+<span id="cb591-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-3" tabindex="-1"></a>  <span class="sc">~</span> pearnval ,</span>
+<span id="cb591-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_ftfy_worker_design , pearnval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb591-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-5" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb591-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-6" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb591-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb591-7" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##             watts     SE
 ## pearnval 0.093127 0.0027</code></pre>
-<div class="sourceCode" id="cb592"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb592-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb592-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-2" tabindex="-1"></a>  <span class="sc">~</span> pearnval ,</span>
-<span id="cb592-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb592-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_ftfy_worker_design , pearnval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb592-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-5" tabindex="-1"></a>  svywatts ,</span>
-<span id="cb592-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb592-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb592-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb592-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb593"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb593-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb593-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-2" tabindex="-1"></a>  <span class="sc">~</span> pearnval ,</span>
+<span id="cb593-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb593-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-4" tabindex="-1"></a>  <span class="fu">subset</span>(cps_ftfy_worker_design , pearnval <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb593-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-5" tabindex="-1"></a>  svywatts ,</span>
+<span id="cb593-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb593-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb593-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb593-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex   pearnval se.pearnval
 ## male     male 0.07845019 0.002912855
 ## female female 0.11217786 0.003676221</code></pre>
 </div>
 <div id="pnad-contínua-per-capita-income-7" class="section level4" number="3.7.2.4">
 <h4><span class="header-section-number">3.7.2.4</span> PNAD Contínua Per Capita Income</h4>
-<div class="sourceCode" id="cb594"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb594-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb594-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
-<span id="cb594-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-3" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb594-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_per_capita_income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb594-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-5" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb594-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb594-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb594-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb594-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb595"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb595-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb595-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
+<span id="cb595-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-3" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb595-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_per_capita_income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb595-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-5" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb595-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb595-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb595-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb595-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##                              watts     SE
 ## deflated_per_capita_income 0.16485 0.0018</code></pre>
-<div class="sourceCode" id="cb596"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb596-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb596-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
-<span id="cb596-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb596-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_per_capita_income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb596-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-5" tabindex="-1"></a>  svywatts ,</span>
-<span id="cb596-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb596-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-7" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb596-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-8" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb596-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb596-9" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb597"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb597-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb597-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_per_capita_income ,</span>
+<span id="cb597-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb597-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_per_capita_income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb597-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-5" tabindex="-1"></a>  svywatts ,</span>
+<span id="cb597-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb597-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-7" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb597-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-8" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb597-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb597-9" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex deflated_per_capita_income se.deflated_per_capita_income
 ## male     male                  0.1597976                   0.001809271
 ## female female                  0.1696693                   0.002041966</code></pre>
 </div>
 <div id="pnad-contínua-worker-earnings-7" class="section level4" number="3.7.2.5">
 <h4><span class="header-section-number">3.7.2.5</span> PNAD Contínua Worker Earnings</h4>
-<div class="sourceCode" id="cb598"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb598-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb598-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
-<span id="cb598-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-3" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
-<span id="cb598-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_labor_income <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb598-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-5" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb598-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb598-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb598-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb598-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb599"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb599-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb599-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-2" tabindex="-1"></a><span class="fu">svywatts</span>(</span>
+<span id="cb599-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-3" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
+<span id="cb599-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_labor_income <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb599-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-5" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb599-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-6" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb599-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-7" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb599-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb599-8" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##                         watts     SE
 ## deflated_labor_income 0.12445 0.0015</code></pre>
-<div class="sourceCode" id="cb600"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb600-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
-<span id="cb600-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
-<span id="cb600-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
-<span id="cb600-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_labor_income <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
-<span id="cb600-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-5" tabindex="-1"></a>  svywatts ,</span>
-<span id="cb600-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
-<span id="cb600-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-7" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb600-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-8" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb600-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb600-9" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb601"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb601-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-1" tabindex="-1"></a><span class="fu">svyby</span>(</span>
+<span id="cb601-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-2" tabindex="-1"></a>  <span class="sc">~</span> deflated_labor_income ,</span>
+<span id="cb601-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-3" tabindex="-1"></a>  <span class="sc">~</span> sex ,</span>
+<span id="cb601-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-4" tabindex="-1"></a>  <span class="fu">subset</span>(pnadc_design , deflated_labor_income <span class="sc">&gt;</span> <span class="dv">0</span>) ,</span>
+<span id="cb601-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-5" tabindex="-1"></a>  svywatts ,</span>
+<span id="cb601-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-6" tabindex="-1"></a>  <span class="at">na.rm =</span> <span class="cn">TRUE</span> ,</span>
+<span id="cb601-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-7" tabindex="-1"></a>  <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb601-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-8" tabindex="-1"></a>  <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb601-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb601-9" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>##           sex deflated_labor_income se.deflated_labor_income
 ## male     male             0.0978362              0.001555099
 ## female female             0.1603598              0.002385508</code></pre>
 </div>
 <div id="scf-family-net-worth-7" class="section level4" number="3.7.2.6">
 <h4><span class="header-section-number">3.7.2.6</span> SCF Family Net Worth</h4>
-<div class="sourceCode" id="cb602"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb602-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb602-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-2" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
-<span id="cb602-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-3" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , networth <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb602-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-4" tabindex="-1"></a>  <span class="fu">svywatts</span>(<span class="sc">~</span> networth ,</span>
-<span id="cb602-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-5" tabindex="-1"></a>           <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb602-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-6" tabindex="-1"></a>           <span class="at">thresh =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb602-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb602-7" tabindex="-1"></a>))</span></code></pre></div>
+<div class="sourceCode" id="cb603"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb603-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb603-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-2" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
+<span id="cb603-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-3" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , networth <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb603-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-4" tabindex="-1"></a>  <span class="fu">svywatts</span>(<span class="sc">~</span> networth ,</span>
+<span id="cb603-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-5" tabindex="-1"></a>           <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb603-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-6" tabindex="-1"></a>           <span class="at">thresh =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb603-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb603-7" tabindex="-1"></a>))</span></code></pre></div>
 <pre><code>## Warning in subset.svyimputationList(scf_design, networth &gt; 0): subset differed
 ## between imputations</code></pre>
 <pre><code>## Multiple imputation results:
@@ -759,17 +760,17 @@ This means that, with a good estimate of the variance, we should be able to have
 ##       scf_MIcombine(with(subset(scf_design, networth &gt; 0), svywatts(~networth, 
 ##     type_thresh = &quot;relq&quot;, thresh = TRUE)))
 ##            results         se
-## networth 0.7106835 0.01838314</code></pre>
-<div class="sourceCode" id="cb605"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb605-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
-<span id="cb605-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-2" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , networth <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb605-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-3" tabindex="-1"></a>  <span class="fu">svyby</span>(</span>
-<span id="cb605-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-4" tabindex="-1"></a>    <span class="sc">~</span> networth,</span>
-<span id="cb605-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-5" tabindex="-1"></a>    <span class="sc">~</span> hhsex ,</span>
-<span id="cb605-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-6" tabindex="-1"></a>    svywatts ,</span>
-<span id="cb605-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-7" tabindex="-1"></a>    <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb605-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-8" tabindex="-1"></a>    <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb605-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-9" tabindex="-1"></a>  )</span>
-<span id="cb605-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb605-10" tabindex="-1"></a>))</span></code></pre></div>
+## networth 0.7370522 0.02023569</code></pre>
+<div class="sourceCode" id="cb606"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb606-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
+<span id="cb606-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-2" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , networth <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb606-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-3" tabindex="-1"></a>  <span class="fu">svyby</span>(</span>
+<span id="cb606-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-4" tabindex="-1"></a>    <span class="sc">~</span> networth,</span>
+<span id="cb606-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-5" tabindex="-1"></a>    <span class="sc">~</span> hhsex ,</span>
+<span id="cb606-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-6" tabindex="-1"></a>    svywatts ,</span>
+<span id="cb606-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-7" tabindex="-1"></a>    <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb606-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-8" tabindex="-1"></a>    <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb606-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-9" tabindex="-1"></a>  )</span>
+<span id="cb606-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb606-10" tabindex="-1"></a>))</span></code></pre></div>
 <pre><code>## Warning in subset.svyimputationList(scf_design, networth &gt; 0): subset differed
 ## between imputations</code></pre>
 <pre><code>## Multiple imputation results:
@@ -778,18 +779,18 @@ This means that, with a good estimate of the variance, we should be able to have
 ##       scf_MIcombine(with(subset(scf_design, networth &gt; 0), svyby(~networth, 
 ##     ~hhsex, svywatts, type_thresh = &quot;relq&quot;, thresh = TRUE)))
 ##          results         se
-## male   0.5760892 0.02023008
-## female 1.0990047 0.05335615</code></pre>
+## male   0.5225338 0.01932438
+## female 1.3208146 0.05405609</code></pre>
 </div>
 <div id="scf-family-income-7" class="section level4" number="3.7.2.7">
 <h4><span class="header-section-number">3.7.2.7</span> SCF Family Income</h4>
-<div class="sourceCode" id="cb608"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb608-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
-<span id="cb608-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-2" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
-<span id="cb608-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-3" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb608-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-4" tabindex="-1"></a>  <span class="fu">svywatts</span>(<span class="sc">~</span> income,</span>
-<span id="cb608-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-5" tabindex="-1"></a>           <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb608-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-6" tabindex="-1"></a>           <span class="at">thresh =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb608-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb608-7" tabindex="-1"></a>))</span></code></pre></div>
+<div class="sourceCode" id="cb609"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb609-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-1" tabindex="-1"></a><span class="co"># poverty threshold equal to arpt</span></span>
+<span id="cb609-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-2" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
+<span id="cb609-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-3" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb609-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-4" tabindex="-1"></a>  <span class="fu">svywatts</span>(<span class="sc">~</span> income,</span>
+<span id="cb609-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-5" tabindex="-1"></a>           <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb609-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-6" tabindex="-1"></a>           <span class="at">thresh =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb609-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb609-7" tabindex="-1"></a>))</span></code></pre></div>
 <pre><code>## Warning in subset.svyimputationList(scf_design, income &gt; 0): subset differed
 ## between imputations</code></pre>
 <pre><code>## Multiple imputation results:
@@ -797,18 +798,18 @@ This means that, with a good estimate of the variance, we should be able to have
 ##     thresh = TRUE))
 ##       scf_MIcombine(with(subset(scf_design, income &gt; 0), svywatts(~income, 
 ##     type_thresh = &quot;relq&quot;, thresh = TRUE)))
-##         results          se
-## income 0.186413 0.006355222</code></pre>
-<div class="sourceCode" id="cb611"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb611-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
-<span id="cb611-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-2" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb611-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-3" tabindex="-1"></a>  <span class="fu">svyby</span>(</span>
-<span id="cb611-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-4" tabindex="-1"></a>    <span class="sc">~</span> income,</span>
-<span id="cb611-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-5" tabindex="-1"></a>    <span class="sc">~</span> hhsex ,</span>
-<span id="cb611-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-6" tabindex="-1"></a>    svywatts,</span>
-<span id="cb611-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-7" tabindex="-1"></a>    <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
-<span id="cb611-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-8" tabindex="-1"></a>    <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
-<span id="cb611-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-9" tabindex="-1"></a>  )</span>
-<span id="cb611-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb611-10" tabindex="-1"></a>))</span></code></pre></div>
+##          results          se
+## income 0.1848431 0.005950608</code></pre>
+<div class="sourceCode" id="cb612"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb612-1"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-1" tabindex="-1"></a><span class="fu">scf_MIcombine</span>(<span class="fu">with</span>(</span>
+<span id="cb612-2"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-2" tabindex="-1"></a>  <span class="fu">subset</span>(scf_design , income <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb612-3"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-3" tabindex="-1"></a>  <span class="fu">svyby</span>(</span>
+<span id="cb612-4"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-4" tabindex="-1"></a>    <span class="sc">~</span> income,</span>
+<span id="cb612-5"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-5" tabindex="-1"></a>    <span class="sc">~</span> hhsex ,</span>
+<span id="cb612-6"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-6" tabindex="-1"></a>    svywatts,</span>
+<span id="cb612-7"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-7" tabindex="-1"></a>    <span class="at">type_thresh =</span> <span class="st">&quot;relq&quot;</span>,</span>
+<span id="cb612-8"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-8" tabindex="-1"></a>    <span class="at">thresh =</span> <span class="cn">TRUE</span></span>
+<span id="cb612-9"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-9" tabindex="-1"></a>  )</span>
+<span id="cb612-10"><a href="3.7-watts-poverty-measure-svywatts-svywattsdec.html#cb612-10" tabindex="-1"></a>))</span></code></pre></div>
 <pre><code>## Warning in subset.svyimputationList(scf_design, income &gt; 0): subset differed
 ## between imputations</code></pre>
 <pre><code>## Multiple imputation results:
@@ -817,8 +818,8 @@ This means that, with a good estimate of the variance, we should be able to have
 ##       scf_MIcombine(with(subset(scf_design, income &gt; 0), svyby(~income, 
 ##     ~hhsex, svywatts, type_thresh = &quot;relq&quot;, thresh = TRUE)))
 ##          results          se
-## male   0.1179988 0.005570734
-## female 0.3627752 0.016543597</code></pre>
+## male   0.1131685 0.005746761
+## female 0.3590358 0.014443458</code></pre>
 
 </div>
 </div>
