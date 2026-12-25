@@ -692,8 +692,8 @@ svygini( ~ pearnval , cps_ftfy_worker_design)
 ```
 
 
-```{r results='hide', echo=FALSE}
-rm( cps_design ) ; gc()
+```{r results='hide', echo=FALSE, cache=FALSE}
+rm( cps_design , sub_cps_design , glm_result ) ; gc()
 ```
 
 
@@ -802,6 +802,10 @@ pnadc_design <-
     repweights = "v1032[0-9]{3}" ,
     mse = TRUE
   )
+```
+
+```{r remove-pnadc-table, results='hide', echo=FALSE, cache=FALSE}
+rm( pnadc_df ) ; gc()
 ```
 
 Run the `convey_prep()` function on the full design:
@@ -1118,8 +1122,8 @@ stopifnot(round(cv(pnadc_earnings_gini), 3) == 0.007)
 
 
 
-```{r results='hide', echo=FALSE}
-rm( pnadc_df ) ; gc()
+```{r results='hide', echo=FALSE, cache=FALSE}
+rm( sub_pnadc_design , glm_result ) ; gc()
 ```
 
 
@@ -1195,12 +1199,12 @@ scf_dta_import <-
   function(this_url) {
     this_tf <- tempfile()
     
-    download.file(this_url, this_tf, mode = 'wb')
-
-	this_dta <- unzip(this_tf, exdir = tempdir())
-		
-	this_tbl <- read_dta(this_dta)
-
+    download.file(this_url , this_tf , mode = 'wb')
+    
+    this_dta <- unzip(this_tf , exdir = tempdir())
+    
+    this_tbl <- read_dta(this_dta)
+    
     this_df <- data.frame(this_tbl)
     
     file.remove(this_tf)
@@ -1215,13 +1219,13 @@ Download and import the full, summary extract, and replicate weights tables:
 
 ```{r results='hide', message=FALSE, warning=FALSE}
 scf_df <-
-  scf_dta_import("https://www.federalreserve.gov/econres/files/scf2022s.zip")
+  scf_dta_import("https://www.federalreserve.gov/econres/files/scf2025s.zip")
 
 ext_df <-
-  scf_dta_import("https://www.federalreserve.gov/econres/files/scfp2022s.zip")
+  scf_dta_import("https://www.federalreserve.gov/econres/files/scfp2025s.zip")
 
 scf_rw_df <-
-  scf_dta_import("https://www.federalreserve.gov/econres/files/scf2022rw1s.zip")
+  scf_dta_import("https://www.federalreserve.gov/econres/files/scf2025rw1s.zip")
 ```
 
 Confirm both the full public data and the summary extract contain five records per family:
@@ -1335,21 +1339,21 @@ Run the `convey_prep()` function on the full design:
 scf_design$designs <- lapply(scf_design$designs , convey_prep)
 ```
 
-The summary extract has all amounts in 2025 dollars. This example matches the "Table 4" tab's cell Y6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
+This example matches the "Table 4" tab's cell Y6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_nominal_historical.xlsx):
 
 ```{r results='hide', message=FALSE, warning=FALSE}
 mean_net_worth <-
   scf_MIcombine(with(scf_design , svymean(~ networth)))
 
-stopifnot(round(coef(mean_net_worth) / 1000 , 2) == 1159.45)
+stopifnot(round(coef(mean_net_worth) / 1000 , 1) == 1232)
 ```
 
-This example comes within $500 of the standard error of mean net worth of 2022 from Table 2 of the [Federal Reserve Bulletin](https://www.federalreserve.gov/publications/files/scf26.pdf), displaying the minor differences between the [Internal Data](https://www.federalreserve.gov/econres/files/scf2025_tables_internal_real_historical.xlsx) and [Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
+This example comes within $500 of the standard error of mean net worth from Table 2 of the [Federal Reserve Bulletin](https://www.federalreserve.gov/publications/files/scf26.pdf#page=18), displaying the minor differences between the [Internal Data](https://www.federalreserve.gov/econres/files/scf2025_tables_internal_nominal_historical.xlsx) and [Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_nominal_historical.xlsx):
 ```{r results='hide', message=FALSE, warning=FALSE}
-stopifnot(abs(25.4 - round(SE(mean_net_worth) / 1000 , 1)) < 0.5)
+stopifnot(abs(31.0 - round(SE(mean_net_worth) / 1000 , 1)) < 0.5)
 ```
 
-This example matches the "Table 4" tab's cell X6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_real_historical.xlsx):
+This example matches the "Table 4" tab's cell X6 of the [Excel Based on Public Data](https://www.federalreserve.gov/econres/files/scf2025_tables_public_nominal_historical.xlsx):
 
 ```{r results='hide', message=FALSE, warning=FALSE}
 # compute quantile with all five implicates stacked (not the recommended technique)
@@ -1359,7 +1363,7 @@ fake_design <-
 median_net_worth_incorrect_errors <-
   svyquantile(~ networth , fake_design , 0.5)
 
-stopifnot(round(coef(median_net_worth_incorrect_errors) / 1000 , 2) == 210.89)
+stopifnot(round(coef(median_net_worth_incorrect_errors) / 1000 , 2) == 216.1)
 ```
 
 
@@ -1538,6 +1542,10 @@ glm_result <-
                      svyglm(networth ~ married + edcl)))
 
 summary(glm_result)
+```
+
+```{r remove-scf-extras, results='hide', echo=FALSE, cache=FALSE}
+rm( sub_scf_design , glm_result ) ; gc()
 ```
 
 
