@@ -57,7 +57,7 @@ the convex-FGT class (T2), defined at the population level as:
 
 $$
 \begin{aligned}
-R^{Cha}_\gamma &= \frac{1}{N} \sum_{k \in U} \bigg[( 1 - \bigg( \frac{z_r}{y_k}\bigg)^\gamma \bigg] \delta( y_k \geq z_r ) , \quad \gamma > 0 \\
+R^{Cha}_\gamma &= \frac{1}{N} \sum_{k \in U} \bigg[ 1 - \bigg( \frac{z_r}{y_k}\bigg)^\gamma \bigg] \delta( y_k \geq z_r ) , \quad \gamma > 0 \\
 R^{FGT,T1}_\gamma &= \frac{1}{N} \sum_{k \in U} \bigg( \frac{y_k - z_r}{y_k} \bigg)^\gamma \delta( y_k \geq z_r ) , \quad \gamma \in [0,1) \\
 R^{FGT,T2}_\gamma &= \frac{1}{N} \sum_{k \in U} \bigg( \frac{y_k - z_r}{z_r} \bigg)^\gamma \delta( y_k \geq z_r ) , \quad \gamma > 1 \\
 \end{aligned}
@@ -68,7 +68,7 @@ To estimate these measures, @brz2014 proposed the estimators
 
 $$
 \begin{aligned}
-\widehat{R}^{Cha}_\gamma &= \frac{1}{\widehat{N}} \sum_{k \in s} w_k \bigg[( 1 - \bigg( \frac{z_r}{y_k}\bigg)^\gamma \bigg] \delta( y_k \geq z_r ) , \quad \gamma > 0 \\
+\widehat{R}^{Cha}_\gamma &= \frac{1}{\widehat{N}} \sum_{k \in s} w_k \bigg[ 1 - \bigg( \frac{z_r}{y_k}\bigg)^\gamma \bigg] \delta( y_k \geq z_r ) , \quad \gamma > 0 \\
 \widehat{R}^{FGT,T1}_\gamma &= \frac{1}{\widehat{N}} \sum_{k \in s} w_k \bigg( \frac{y_k - z_r}{y_k} \bigg)^\gamma \delta( y_k \geq z_r ) , \quad \gamma \in [0,1) \\
 \widehat{R}^{FGT,T2}_\gamma &= \frac{1}{\widehat{N}} \sum_{k \in s} w_k \bigg( \frac{y_k - z_r}{z_r} \bigg)^\gamma \delta( y_k \geq z_r ) , \quad \gamma > 1 \\
 \end{aligned}
@@ -131,12 +131,12 @@ cha.scores <-
     ifelse(y > rho , (1 - (rho / y) ^ b) , 0)
 fgtt2.scores <-
   function(y , g , rho)
-    ifelse(y > rho , (y / rho - 1) ^ a , 0)
+    ifelse(y > rho , (y / rho - 1) ^ g , 0)
 median.fp <- quantile(pop.df$y1 , .50)
 rho.fp <- 3 * median.fp
 rHC.fp <- mean(pop.df$y1 > rho.fp)
 rCha.fp <- mean(cha.scores(pop.df$y1  , cha.beta , rho.fp))
-rFGTT2.fp <- mean(cha.scores(pop.df$y1  , fgt.alpha , rho.fp))
+rFGTT2.fp <- mean(fgtt2.scores(pop.df$y1  , fgt.alpha , rho.fp))
 ```
 
 For our sampling design, we select $n = 1000$ units using multinomial sampling, 
@@ -278,7 +278,7 @@ stopifnot(round(
   2
 ) == 1.05)
 
-stopifnot(round(sim.compile(rhc.list, rHC.fp)["pcr"] , 4) == 0.9524)
+stopifnot(round(sim.compile(rhc.list, rHC.fp)["pcr"] , 4) == 0.9446)
 ```
 
 Under this approach, the squared bias accounts for approx. 0.07% of the MSE, indicating 
@@ -286,7 +286,7 @@ that the MSE of the estimator is reasonably approximated by its variance. Additi
 the ratio between the expected value of the variance estimator and the empirical 
 variance is approx. 1.05, indicating that the variance estimates are expected to 
 be a (slightly conservative, but) good approximation of the empirical variance. 
-Finally, the estimated percent coverage rate of 95.24% is close to the nominal 
+Finally, the estimated percent coverage rate of 94.46% is close to the nominal 
 level of 95%, indicating that the confidence intervals are approximately valid.
 
 For the Chakravarty measure, we have:
@@ -324,25 +324,82 @@ sim.compile(rfgtt2.list, rFGTT2.fp)
 
 stopifnot(round(
   sim.compile(rfgtt2.list, rFGTT2.fp)["theta.bias2"] / sim.compile(rfgtt2.list, rFGTT2.fp)["theta.hat.mse"] ,
-  2
-) == 0.26)
+  4
+) == 0.0006)
 
 stopifnot(round(
   sim.compile(rfgtt2.list, rFGTT2.fp)["theta.varhat"] / sim.compile(rfgtt2.list, rFGTT2.fp)["theta.empvar"] ,
   2
 ) == 1)
 
-stopifnot(round(sim.compile(rfgtt2.list, rFGTT2.fp)["pcr"] , 4) == 0.5212)
+stopifnot(round(sim.compile(rfgtt2.list, rFGTT2.fp)["pcr"] , 4) == 0.6404)
 ```
 
-Under this approach, the squared bias is approx 26% of the MSE, indicating that 
-the *bias is substantial*. The ratio between the expected value of the variance 
-estimator and the empirical variance is approx. 1.00, indicating that the variance 
-estimates are expected to be a good approximation of the empirical variance (but 
-not of the MSE!). Finally, the estimated percent coverage rate of 52.12% is far 
-from the nominal level of 95%, indicating that the confidence intervals are invalid. 
-This comes from the fact that the estimator is very sensitive to the extreme values 
-and is the reason why @brz2014 does not recommend using convex richness measures.
+Under this approach, the squared bias is approx. 0.06% of the MSE, and the ratio between 
+the expected value of the variance estimator and the empirical variance is approx. 1.00. 
+On average, then, both the estimator and its variance estimator behave well. However, the 
+estimated percent coverage rate of 64.04% is far from the nominal level of 95%, indicating 
+that *the confidence intervals are invalid*. The sampling distribution of the estimator 
+shows why:
+
+```{r fgtt2-distribution, fig.width=7, fig.height=4.5}
+# collect the estimates
+fgtt2.est <- sapply(rfgtt2.list , coef)
+
+# plot the sampling distribution, up to 0.5
+hist(
+  fgtt2.est[fgtt2.est <= .5] ,
+  breaks = seq(0 , .5 , .01) ,
+  freq = FALSE ,
+  col = "#257de0" ,
+  border = "white" ,
+  main = "Convex FGT richness measure: estimates from 5000 samples" ,
+  xlab = paste0("estimate (" , sum(fgtt2.est > .5) , " estimates above 0.5 not shown)")
+)
+
+# normal distribution with the same mean and variance
+curve(
+  dnorm(x , mean(fgtt2.est) , sd(fgtt2.est)) ,
+  add = TRUE ,
+  lwd = 2 ,
+  col = "#f47230"
+)
+
+# finite population value
+abline(v = rFGTT2.fp , lty = 2 , lwd = 1.5)
+
+legend(
+  "topright" ,
+  legend = c("estimates" , "normal distribution, same mean and variance" , "population value") ,
+  col = c("#257de0" , "#f47230" , "black") ,
+  lwd = c(8 , 2 , 1.5) ,
+  lty = c(1 , 1 , 2) ,
+  bty = "n"
+)
+```
+
+The distribution is very skewed to the right, unlike the normal distribution that the 
+confidence intervals assume. The estimator is very sensitive to the extreme values: most 
+samples do not include the few largest incomes of the population and underestimate the 
+measure, while the few samples that include them produce very large estimates. Samples 
+with low estimates also have low variance estimates, so their confidence intervals are 
+too short. In fact, all the intervals that miss the population value are below it:
+
+```{r}
+# proportion of estimates below the population value
+mean(fgtt2.est < rFGTT2.fp)
+
+# proportion of confidence intervals entirely below and entirely above the population value
+fgtt2.ci <- t(sapply(rfgtt2.list , confint))
+c(below = mean(fgtt2.ci[, 2] < rFGTT2.fp) ,
+  above = mean(fgtt2.ci[, 1] > rFGTT2.fp))
+```
+
+This agrees with the simulations in @brz2014 [Section IV, Table 2, p. 1604], where the 
+performance of the asymptotic inference for convex richness measures "is very poor", with 
+the sensitivity to extreme incomes as one of the possible reasons. For this reason, the 
+paper recommends that convex measures "should be used cautiously in empirical work on 
+measuring richness" [@brz2014, Section VI, p. 1606].
 
 
 For additional usage examples of `svyrich`, type `?convey::svyrich` in the `R` console.
